@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://nzoylzpbmrskhmrkgwxp.supabase.co; base-uri 'self';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="theme-color" content="#F97316" />
   <title>All Destinations from Bandikui | BandikuiCabs</title>
@@ -140,18 +140,25 @@
     Book Cab Form
   </a>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="../assets/js/data.js"></script>
+<script src="../assets/js/supabase-client.js"></script>
 <script src="../assets/js/global.js"></script>
 <script>
 (function(){
   var DATA = window.BC_DATA;
+  var sb = window.BC_SB;
   var esc = window.BC_UTIL.escapeHtml;
   var cat = "all", q = "";
+  var placesList = DATA.destinations.slice();
   var grid = document.getElementById("dest-grid");
   function render(){
-    var list = DATA.destinations.filter(function(d){
-      if (cat !== "all" && d.category !== cat) return false;
-      if (q && !(d.name + " " + d.desc + " " + d.tag).toLowerCase().includes(q)) return false;
+    var list = placesList.filter(function(d){
+      var c = (d.category || d.type || "").toLowerCase();
+      var tags = Array.isArray(d.tags) ? d.tags.join(" ").toLowerCase() : "";
+      if (cat !== "all" && c !== cat && !tags.includes(cat) && !(cat === "temple" && tags.includes("religious")) && !(cat === "wildlife" && tags.includes("nature"))) return false;
+      var text = (d.name + " " + (d.desc || d.desc_text || "") + " " + (d.tag || d.type || "")).toLowerCase();
+      if (q && !text.includes(q)) return false;
       return true;
     });
     if (!list.length){
@@ -159,15 +166,18 @@
       return;
     }
     grid.innerHTML = list.map(function(d){
-      var est = Math.max(300, d.km * 11 * (d.category === "city" ? 1 : 2));
+      var c = (d.category || "").toLowerCase();
+      var est = Math.max(300, (d.km || 20) * 11 * (c === "city" ? 1 : 2));
+      var tagText = d.tag ? (d.tag + " • " + (d.highlight || "Popular")) : (d.type || "Destination");
+      var descText = d.desc || d.desc_text || "";
       return '<div class="bc-card" style="display:flex;flex-direction:column;justify-content:space-between;">' +
         '<div>' +
-          '<span class="bc-tag">' + esc(d.tag) + ' &bull; ' + esc(d.highlight) + '</span>' +
+          '<span class="bc-tag">' + esc(tagText) + '</span>' +
           '<h3>' + esc(d.name) + '</h3>' +
-          '<div style="font-size:13px;font-weight:700;color:#16a34a;margin:6px 0 10px;">' + esc(d.km) + ' km &bull; ' + esc(d.duration) + ' &bull; From Rs.' + est.toLocaleString("en-IN") + '</div>' +
-          '<p style="margin-bottom:16px;">' + esc(d.desc) + '</p>' +
+          '<div style="font-size:13px;font-weight:700;color:#16a34a;margin:6px 0 10px;">' + esc(d.km) + ' km' + (d.duration ? ' &bull; ' + esc(d.duration) : '') + ' &bull; From Rs.' + est.toLocaleString("en-IN") + '</div>' +
+          '<p style="margin-bottom:16px;">' + esc(descText) + '</p>' +
         '</div>' +
-        '<a class="bc-btn bc-btn-saffron" href="book-cab.html?dest=' + encodeURIComponent(d.id) + '" style="width:100%;padding:10px;">Book This Route &rarr;</a>' +
+        '<a class="bc-btn bc-btn-saffron" href="book-cab.html?dest=' + encodeURIComponent(d.name) + '" style="width:100%;padding:10px;">Book This Route &rarr;</a>' +
       '</div>';
     }).join("");
   }
@@ -183,6 +193,18 @@
     render();
   });
   render();
+  if (sb) {
+    sb.from("places").select("*").order("name").then(function(res){
+      if (res && !res.error && res.data && res.data.length) {
+        var seen = {};
+        var merged = [];
+        res.data.forEach(function(p){ seen[p.name.toLowerCase()] = true; merged.push(p); });
+        DATA.destinations.forEach(function(d){ if (!seen[d.name.toLowerCase()]) merged.push(d); });
+        placesList = merged;
+        render();
+      }
+    });
+  }
 })();
 </script>
 </body>

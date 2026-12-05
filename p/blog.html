@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://nzoylzpbmrskhmrkgwxp.supabase.co; base-uri 'self';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="theme-color" content="#F97316" />
   <title>14 Travel & Cab Guides | BandikuiCabs</title>
@@ -141,11 +141,14 @@
     Book Cab Form
   </a>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="../assets/js/data.js"></script>
+<script src="../assets/js/supabase-client.js"></script>
 <script src="../assets/js/global.js"></script>
 <script>
 (function(){
-  var guides = window.BC_DATA.guides || [];
+  var guides = (window.BC_DATA.guides || []).slice();
+  var sb = window.BC_SB;
   var esc = window.BC_UTIL.escapeHtml;
   var cat = "All", q = "";
   var grid = document.getElementById("blog-grid");
@@ -160,13 +163,14 @@
       return;
     }
     grid.innerHTML = list.map(function(g){
+      var href = g.externalLink ? g.externalLink : ("../posts/" + encodeURIComponent(g.slug));
       return '<article class="bc-card" style="display:flex;flex-direction:column;justify-content:space-between;">' +
         '<div>' +
-          '<span class="bc-tag">' + esc(g.category) + ' &bull; ' + esc(g.readTime) + '</span>' +
-          '<h3 style="margin-bottom:8px;"><a href="../posts/' + encodeURIComponent(g.slug) + '">' + esc(g.title) + '</a></h3>' +
+          '<span class="bc-tag">' + esc(g.category) + ' &bull; ' + esc(g.readTime || "Guide") + '</span>' +
+          '<h3 style="margin-bottom:8px;"><a href="' + href + '">' + esc(g.title) + '</a></h3>' +
           '<p style="margin-bottom:16px;">' + esc(g.excerpt) + '</p>' +
         '</div>' +
-        '<a class="bc-btn bc-btn-cobalt" href="../posts/' + encodeURIComponent(g.slug) + '" style="width:100%;padding:10px;">Read Guide &rarr;</a>' +
+        '<a class="bc-btn bc-btn-cobalt" href="' + href + '" style="width:100%;padding:10px;">Read Guide &rarr;</a>' +
       '</article>';
     }).join("");
   }
@@ -182,6 +186,23 @@
     render();
   });
   render();
+  if (sb) {
+    sb.from("manual_posts").select("*").order("created_at", { ascending: false }).then(function(res){
+      if (res && !res.error && res.data && res.data.length) {
+        res.data.forEach(function(p){
+          guides.unshift({
+            slug: "",
+            externalLink: p.link || "#",
+            title: p.title,
+            category: Array.isArray(p.category) ? p.category[0] : (p.category || "Travel Tips"),
+            readTime: p.post_date || "New",
+            excerpt: p.snippet || ""
+          });
+        });
+        render();
+      }
+    });
+  }
 })();
 </script>
 </body>
