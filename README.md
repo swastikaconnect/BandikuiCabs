@@ -1,28 +1,14 @@
-# BandikuiCabs
+# BandikuiCabs — Official Website (v2.0)
 
-Official static website for **BandikuiCabs** — Bandikui, Dausa's trusted cab & taxi booking service, ready for **GitHub Pages**.
+Modern, original, zero-backend static web application for **BandikuiCabs** (`swastikaconnect/BandikuiCabs`), hosted on **GitHub Pages**.
 
-- **Brand:** BandikuiCabs (Bandikui Cabs)
-- **Founder & CEO:** Mr. Nirmal Sharma
-- **Location:** Taxi Stand, Bandikui, Dausa, Rajasthan — 303313
-- **Call / WhatsApp:** [+91 75976 92374](tel:+917597692374)
-- **Email:** nkspandit063@gmail.com
-- **Expected GitHub Pages URL:** `https://swastikaconnect.github.io/BandikuiCabs/`
+- **Live Website:** https://swastikaconnect.github.io/BandikuiCabs/
+- **Call / WhatsApp Dispatch:** +91 75976 92374
+- **Email:** swastika.connect@gmail.com
+- **Location:** Near Railway Station & Taxi Stand, Bandikui, Dausa, Rajasthan 303313
 
-## Pages Included
-- `index.html` — Homepage (10-Min Instant Arrival, Fleet, Founder's Vision, How It Works, Popular Routes, FAQ, Customer Reviews, Floating WhatsApp Widget)
-- `p/book-cab.html` — 3-step Online Cab Booking & Live Booking Tracker
-- `p/destinations.html` — Top Destinations Near Bandikui with category filters
-- `p/blog.html` & `posts/` — Travel guides, routes, and fare guides
-- `p/better-alternative-to-ola-uber-in.html` — Why Choose BandikuiCabs over Ola/Uber
-- `p/bandikui-to-mehandipur-balaji-taxi.html` — Bandikui to Mehandipur Balaji Taxi Guide
-- `p/about.html`, `p/contact.html`, `p/privacy.html`, `p/terms.html`
-
-## Deploy on GitHub Pages (with `BandikuiCabs` in Name & URL)
-1. On GitHub, open **Settings** of your repository (or create a new repository named **`BandikuiCabs`** under `swastikaconnect` / rename `RajYatra` to **`BandikuiCabs`**).
-2. Push this `main` branch to `https://github.com/swastikaconnect/BandikuiCabs.git`.
-3. Go to **Settings → Pages → Build and deployment**:
-   - **Source:** Deploy from a branch
-   - **Branch:** `main` / `/ (root)`
-4. Your site will go live at:
-   `https://swastikaconnect.github.io/BandikuiCabs/`
+## Highlights
+- **Hero Instant Fare Calculator & Quick Book** directly on the homepage.
+- **Independent Serverless Booking & Tracking** (`localStorage` booking slips + instant WhatsApp dispatch — zero external database dependency).
+- **Unified Design System** (`assets/css/global.css`), central catalog (`assets/js/data.js`), and original SVG branding (`assets/img/logo.svg`).
+- **6 Original Route & Travel Guides** covering Mehndipur Balaji, Abhaneri Chand Baori, Bhangarh Fort, Khatu Shyam Ji, Sariska Tiger Reserve, and Jaipur/Delhi Airport transfers.
