@@ -304,7 +304,7 @@
     }).catch(function () {});
   }
 
-  // Floating Bilingual WhatsApp Concierge Widget
+  // Floating Bilingual WhatsApp Concierge Widget v2 (3 Tabs: Check Fare, Chat, Quick Book)
   if (!document.getElementById("bc-wa-widget")) {
     var waSvg = '<svg viewBox="0 0 32 32"><path fill="#fff" d="M16.001 3C9.373 3 4 8.373 4 15c0 2.386.702 4.61 1.912 6.474L4 29l7.727-1.876A11.94 11.94 0 0 0 16.001 27C22.628 27 28 21.627 28 15S22.628 3 16.001 3Zm6.995 16.478c-.29.816-1.44 1.5-2.354 1.696-.626.132-1.443.238-4.195-.9-3.523-1.457-5.79-5.036-5.966-5.269-.171-.234-1.44-1.914-1.44-3.653 0-1.738.913-2.593 1.238-2.95.29-.318.63-.397.842-.397.211 0 .422.002.607.011.195.01.457-.074.715.545.29.699.983 2.412 1.069 2.587.086.176.144.381.029.615-.115.234-.172.38-.343.585-.171.205-.36.457-.514.615-.171.176-.35.367-.15.72.2.352.887 1.464 1.905 2.372 1.309 1.167 2.412 1.529 2.766 1.7.354.176.56.147.769-.088.211-.234.9-1.05 1.14-1.41.24-.36.48-.3.81-.18.33.117 2.096.988 2.457 1.167.36.176.6.264.688.41.086.147.086.85-.204 1.667Z"/></svg>';
     var widget = document.createElement("div");
@@ -313,34 +313,61 @@
       '<div id="bc-teaser">' +
         '<button id="bc-teaser-close" aria-label="Close hint">&#10005;</button>' +
         '<div id="bc-teaser-avatar">WA</div>' +
-        '<div><p>WhatsApp Text / WA Call</p><div class="bc-teaser-sub">24/7 Dispatch: +91 75976 92374</div></div>' +
+        '<div><p id="bc-teaser-text">Ask about fare, AC or timing &mdash; WhatsApp Text / WA Call</p><div class="bc-teaser-sub" id="bc-teaser-sub">24/7 Dispatch: +91 75976 92374</div></div>' +
       '</div>' +
       '<div id="bc-wa-card" role="dialog" aria-label="BandikuiCabs WhatsApp Assistant">' +
         '<div id="bc-wa-card-head">' +
           '<button id="bc-wa-close" aria-label="Close">&#10005;</button>' +
           '<div id="bc-head-avatar">BC</div>' +
-          '<div><div style="font-weight:800;font-size:15px;">BandikuiCabs WhatsApp</div><div style="font-size:11px;opacity:.92;">Text or WA Call &bull; +91 75976 92374</div></div>' +
+          '<div><div style="font-weight:800;font-size:15px;">BandikuiCabs WhatsApp</div><div style="font-size:11px;opacity:.92;" id="bc-wa-subhead">Text or WA Call &bull; +91 75976 92374</div></div>' +
         '</div>' +
         '<div id="bc-lang-select">' +
-          '<p style="text-align:center;font-size:13px;font-weight:700;color:#0d1321;">Select Language / \u092d\u093e\u0937\u093e \u091a\u0941\u0928\u0947\u0902</p>' +
+          '<p style="text-align:center;font-size:13px;font-weight:700;color:#0d1321;">Choose language / \u092d\u093e\u0937\u093e \u091a\u0941\u0928\u0947\u0902</p>' +
           '<button type="button" class="bc-lang-btn" data-lang="en">English</button>' +
           '<button type="button" class="bc-lang-btn" data-lang="hi">\u0939\u093f\u0928\u094d\u0926\u0940</button>' +
         '</div>' +
         '<div id="bc-body">' +
+          '<div style="display:flex;justify-content:flex-end;padding:6px 14px 0;"><button type="button" id="bc-wa-lang-switch" style="background:none;border:none;font-size:11px;color:#64748b;text-decoration:underline;">Change language</button></div>' +
           '<div id="bc-tabs">' +
             '<button type="button" class="bc-active" data-pane="fare" id="bc-t-fare">Check Fare</button>' +
+            '<button type="button" data-pane="chat" id="bc-t-chat">Chat</button>' +
             '<button type="button" data-pane="book" id="bc-t-book">Quick Book</button>' +
           '</div>' +
           '<div id="bc-panes">' +
             '<div id="bc-p-fare">' +
-              '<div class="bc-form-group"><label>From</label><input class="bc-input" id="bc-w-from" value="Bandikui" maxlength="80" /></div>' +
-              '<div class="bc-form-group"><label>Destination</label><input class="bc-input" id="bc-w-to" placeholder="e.g. Mehndipur Balaji / Jaipur" maxlength="80" /></div>' +
+              '<div class="bc-quick-tags" style="margin-top:0;margin-bottom:10px;">' +
+                '<button type="button" class="bc-loc-tag" data-w-route="Bandikui|Mehndipur Balaji">Bandikui &rarr; Mehndipur</button>' +
+                '<button type="button" class="bc-loc-tag" data-w-route="Bandikui|Jaipur">Bandikui &rarr; Jaipur</button>' +
+                '<button type="button" class="bc-loc-tag" data-w-route="Bandikui|Abhaneri">Bandikui &rarr; Abhaneri</button>' +
+                '<button type="button" class="bc-loc-tag" data-w-route="Bandikui|Dausa">Bandikui &rarr; Dausa</button>' +
+              '</div>' +
+              '<div class="bc-form-group"><label id="bc-lbl-from">From</label><input class="bc-input" id="bc-w-from" value="Bandikui" maxlength="80" /></div>' +
+              '<div class="bc-form-group"><label id="bc-lbl-to">Destination</label><input class="bc-input" id="bc-w-to" placeholder="e.g. Mehndipur Balaji / Jaipur" maxlength="80" /></div>' +
               '<button type="button" class="bc-wa-submit" id="bc-w-fare-go">' + waSvg + '<span id="bc-b-fare">Get Fare on WhatsApp</span></button>' +
             '</div>' +
+            '<div id="bc-p-chat" style="display:none;">' +
+              '<div class="bc-quick-tags" id="bc-w-chat-chips" style="margin-top:0;margin-bottom:10px;">' +
+                '<button type="button" class="bc-loc-tag" data-q-en="Is AC available in the cab?" data-q-hi="\u0917\u093e\u0921\u093c\u0940 \u092e\u0947\u0902 AC \u0939\u0948 \u0915\u094d\u092f\u093e?">AC available?</button>' +
+                '<button type="button" class="bc-loc-tag" data-q-en="How long will it take to get a cab right now?" data-q-hi="\u0905\u092d\u0940 \u0915\u0948\u092c \u092e\u093f\u0932\u0928\u0947 \u092e\u0947\u0902 \u0915\u093f\u0924\u0928\u0940 \u0926\u0947\u0930 \u0932\u0917\u0947\u0917\u0940?">Wait time now?</button>' +
+                '<button type="button" class="bc-loc-tag" data-q-en="Is a cab available for an outstation trip?" data-q-hi="\u0906\u0909\u091f\u0938\u094d\u091f\u0947\u0936\u0928 \u091f\u094d\u0930\u093f\u092a \u0915\u0947 \u0932\u093f\u090f \u0917\u093e\u0921\u093c\u0940 \u0909\u092a\u0932\u092c\u094d\u0927 \u0939\u0948 \u0915\u094d\u092f\u093e?">Outstation?</button>' +
+                '<button type="button" class="bc-loc-tag" data-q-en="How much luggage space is there?" data-q-hi="\u0938\u093e\u092e\u093e\u0928 \u0915\u0940 \u091c\u0917\u0939 \u0915\u093f\u0924\u0928\u0940 \u0939\u0948?">Luggage space?</button>' +
+              '</div>' +
+              '<div class="bc-form-group"><label id="bc-lbl-msg">Your Message</label><textarea class="bc-input" id="bc-w-chat-msg" rows="3" placeholder="Type your question..." maxlength="240"></textarea></div>' +
+              '<button type="button" class="bc-wa-submit" id="bc-w-chat-go">' + waSvg + '<span id="bc-b-chat">Send on WhatsApp</span></button>' +
+            '</div>' +
             '<div id="bc-p-book" style="display:none;">' +
-              '<div class="bc-form-group"><label>Your Name</label><input class="bc-input" id="bc-w-name" placeholder="Full Name" maxlength="60" /></div>' +
-              '<div class="bc-form-group"><label>Pickup</label><input class="bc-input" id="bc-w-pick" value="Bandikui Railway Station" maxlength="100" /></div>' +
-              '<div class="bc-form-group"><label>Drop</label><input class="bc-input" id="bc-w-drop" placeholder="Destination" maxlength="100" /></div>' +
+              '<div style="display:flex;gap:6px;margin-bottom:10px;" id="bc-w-type-row">' +
+                '<button type="button" class="bc-loc-tag active" data-w-btype="Instant (10 Min)" style="flex:1;justify-content:center;">Instant</button>' +
+                '<button type="button" class="bc-loc-tag" data-w-btype="Scheduled" style="flex:1;justify-content:center;">Scheduled</button>' +
+              '</div>' +
+              '<div class="bc-form-group"><label id="bc-lbl-name">Your Name</label><input class="bc-input" id="bc-w-name" placeholder="Full Name" maxlength="60" /></div>' +
+              '<div class="bc-form-group"><label id="bc-lbl-pick">Pickup</label><input class="bc-input" id="bc-w-pick" value="Bandikui Railway Station" maxlength="100" /></div>' +
+              '<div class="bc-form-group"><label id="bc-lbl-drop">Drop</label><input class="bc-input" id="bc-w-drop" placeholder="Destination" maxlength="100" /></div>' +
+              '<div class="bc-grid-2" id="bc-w-sched-row" style="display:none;margin-bottom:10px;">' +
+                '<div class="bc-form-group" style="margin:0;"><label>Date</label><input class="bc-input" id="bc-w-date" type="date" style="padding:9px;" /></div>' +
+                '<div class="bc-form-group" style="margin:0;"><label>Time</label><input class="bc-input" id="bc-w-time" type="time" style="padding:9px;" /></div>' +
+              '</div>' +
+              '<div class="bc-form-group"><label id="bc-lbl-cab">Cab Type</label><select class="bc-select" id="bc-w-cab"><option>Mini / Hatchback</option><option selected>Premium Sedan</option><option>SUV (Innova / Ertiga)</option></select></div>' +
               '<button type="button" class="bc-wa-submit" id="bc-w-book-go">' + waSvg + '<span id="bc-b-book">Send Request on WhatsApp</span></button>' +
             '</div>' +
           '</div>' +
@@ -364,17 +391,29 @@
     closeBtn.addEventListener("click", function () { widget.classList.remove("bc-open"); });
 
     var lang = "en";
+    var wBookType = "Instant (10 Min)";
+
+    function applyWidgetLang(selected) {
+      lang = selected;
+      var hi = lang === "hi";
+      document.getElementById("bc-t-fare").textContent = hi ? "\u0915\u093f\u0930\u093e\u092f\u093e" : "Check Fare";
+      document.getElementById("bc-t-chat").textContent = hi ? "\u091a\u0948\u091f" : "Chat";
+      document.getElementById("bc-t-book").textContent = hi ? "\u0915\u0948\u092c \u092c\u0941\u0915" : "Quick Book";
+      document.getElementById("bc-b-fare").textContent = hi ? "WhatsApp \u092a\u0930 \u0915\u093f\u0930\u093e\u092f\u093e \u092a\u0942\u091b\u0947\u0902" : "Get Fare on WhatsApp";
+      document.getElementById("bc-b-chat").textContent = hi ? "WhatsApp \u092a\u0930 \u092d\u0947\u091c\u0947\u0902" : "Send on WhatsApp";
+      document.getElementById("bc-b-book").textContent = hi ? "WhatsApp \u092a\u0930 \u092c\u0941\u0915\u093f\u0902\u0917 \u092d\u0947\u091c\u0947\u0902" : "Send Request on WhatsApp";
+      document.getElementById("bc-wa-lang-switch").textContent = hi ? "\u092d\u093e\u0937\u093e \u092c\u0926\u0932\u0947\u0902" : "Change language";
+    }
+
     widget.querySelectorAll(".bc-lang-btn").forEach(function (b) {
       b.addEventListener("click", function () {
-        lang = b.getAttribute("data-lang");
-        if (lang === "hi") {
-          document.getElementById("bc-t-fare").textContent = "\u0915\u093f\u0930\u093e\u092f\u093e \u091c\u093e\u0928\u0947\u0902";
-          document.getElementById("bc-t-book").textContent = "\u0915\u0948\u092c \u092c\u0941\u0915 \u0915\u0930\u0947\u0902";
-          document.getElementById("bc-b-fare").textContent = "WhatsApp \u092a\u0930 \u0915\u093f\u0930\u093e\u092f\u093e \u092a\u0942\u091b\u0947\u0902";
-          document.getElementById("bc-b-book").textContent = "WhatsApp \u092a\u0930 \u092c\u0941\u0915\u093f\u0902\u0917 \u092d\u0947\u091c\u0947\u0902";
-        }
+        applyWidgetLang(b.getAttribute("data-lang"));
         widget.classList.add("bc-lang-picked");
       });
+    });
+
+    document.getElementById("bc-wa-lang-switch").addEventListener("click", function () {
+      widget.classList.remove("bc-lang-picked");
     });
 
     var tabs = widget.querySelectorAll("#bc-tabs button");
@@ -384,13 +423,51 @@
         t.classList.add("bc-active");
         var p = t.getAttribute("data-pane");
         document.getElementById("bc-p-fare").style.display = p === "fare" ? "block" : "none";
+        document.getElementById("bc-p-chat").style.display = p === "chat" ? "block" : "none";
         document.getElementById("bc-p-book").style.display = p === "book" ? "block" : "none";
       });
     });
 
+    var wFrom = document.getElementById("bc-w-from");
+    var wTo = document.getElementById("bc-w-to");
+    var wPick = document.getElementById("bc-w-pick");
+    var wDrop = document.getElementById("bc-w-drop");
+
+    if (wFrom && wPick) wFrom.addEventListener("input", function () { wPick.value = wFrom.value; });
+    if (wTo && wDrop) wTo.addEventListener("input", function () { wDrop.value = wTo.value; });
+
+    widget.querySelectorAll("[data-w-route]").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        var parts = chip.getAttribute("data-w-route").split("|");
+        if (parts.length === 2) {
+          wFrom.value = parts[0];
+          wTo.value = parts[1];
+          wPick.value = parts[0];
+          wDrop.value = parts[1];
+        }
+      });
+    });
+
+    widget.querySelectorAll("#bc-w-chat-chips [data-q-en]").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        var q = chip.getAttribute(lang === "hi" ? "data-q-hi" : "data-q-en");
+        var box = document.getElementById("bc-w-chat-msg");
+        box.value = q;
+        box.focus();
+      });
+    });
+
+    widget.querySelectorAll("[data-w-btype]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        wBookType = btn.getAttribute("data-w-btype");
+        widget.querySelectorAll("[data-w-btype]").forEach(function (b) { b.classList.toggle("active", b === btn); });
+        document.getElementById("bc-w-sched-row").style.display = wBookType === "Scheduled" ? "grid" : "none";
+      });
+    });
+
     document.getElementById("bc-w-fare-go").addEventListener("click", function () {
-      var from = (document.getElementById("bc-w-from").value || "Bandikui").trim();
-      var to = document.getElementById("bc-w-to").value.trim();
+      var from = (wFrom.value || "Bandikui").trim();
+      var to = wTo.value.trim();
       if (!to) { alert(lang === "hi" ? "\u0915\u0943\u092a\u092f\u093e \u0917\u0902\u0924\u0935\u094d\u092f \u0938\u094d\u0925\u093e\u0928 \u0932\u093f\u0916\u0947\u0902\u0964" : "Please enter a destination."); return; }
       var msg = lang === "hi"
         ? "\u0928\u092e\u0938\u094d\u0924\u0947 BandikuiCabs! " + from + " \u0938\u0947 " + to + " \u0915\u093e \u0915\u093f\u0930\u093e\u092f\u093e \u0915\u093f\u0924\u0928\u093e \u0939\u094b\u0917\u093e?"
@@ -398,13 +475,52 @@
       window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
     });
 
+    document.getElementById("bc-w-chat-go").addEventListener("click", function () {
+      var typed = document.getElementById("bc-w-chat-msg").value.trim();
+      var msg = typed
+        ? ("Namaste BandikuiCabs! " + typed)
+        : (lang === "hi" ? "\u0928\u092e\u0938\u094d\u0924\u0947 BandikuiCabs! \u092e\u0941\u091d\u0947 \u0915\u0948\u092c \u0915\u093f\u0930\u093e\u092f\u0947 \u0914\u0930 \u0938\u092e\u092f \u0915\u0940 \u091c\u093e\u0928\u0915\u093e\u0930\u0940 \u091a\u093e\u0939\u093f\u090f\u0964" : "Namaste BandikuiCabs! I'd like details about fare, AC and pickup timing.");
+      window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
+    });
+
     document.getElementById("bc-w-book-go").addEventListener("click", function () {
       var name = document.getElementById("bc-w-name").value.trim();
-      var pick = document.getElementById("bc-w-pick").value.trim();
-      var drop = document.getElementById("bc-w-drop").value.trim();
+      var pick = wPick.value.trim();
+      var drop = wDrop.value.trim();
+      var cab = document.getElementById("bc-w-cab").value;
+      var dVal = document.getElementById("bc-w-date").value;
+      var tVal = document.getElementById("bc-w-time").value;
       if (!name || !pick || !drop) { alert(lang === "hi" ? "\u0915\u0943\u092a\u092f\u093e \u0938\u092d\u0940 \u091c\u093e\u0928\u0915\u093e\u0930\u0940 \u092d\u0930\u0947\u0902\u0964" : "Please enter name, pickup and drop."); return; }
-      var msg = "Namaste BandikuiCabs! Quick Cab Booking:\nName: " + name + "\nPickup: " + pick + "\nDrop: " + drop;
+      var msg = "Namaste BandikuiCabs! Quick Cab Booking:\nName: " + name + "\nType: " + wBookType + (wBookType === "Scheduled" ? ("\nDate/Time: " + (dVal || "-") + " " + (tVal || "-")) : "") + "\nPickup: " + pick + "\nDrop: " + drop + "\nCab: " + cab;
       window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
     });
   }
+
+  // PWA Install Banner (from BandikuiCabs.App manifest experience)
+  var deferredPrompt = null;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return;
+    if (document.getElementById("bc-pwa-banner")) return;
+
+    var banner = document.createElement("div");
+    banner.id = "bc-pwa-banner";
+    banner.style.cssText = "position:fixed;bottom:84px;left:16px;z-index:990;background:#fff;border:1.5px solid #e2e8f0;border-radius:16px;padding:12px 14px;box-shadow:0 14px 32px rgba(13,19,33,.16);display:flex;align-items:center;gap:12px;max-width:330px;";
+    banner.innerHTML =
+      '<div style="width:38px;height:38px;border-radius:10px;background:#0d1321;color:#facc15;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">BC</div>' +
+      '<div style="flex:1;"><strong style="display:block;font-size:13.5px;color:#0d1321;">BandikuiCabs App</strong><span style="font-size:11.5px;color:#64748b;">Install for 1-tap booking</span></div>' +
+      '<button type="button" id="bc-pwa-install" style="background:#f97316;color:#fff;border:none;padding:7px 13px;border-radius:9999px;font-size:12px;font-weight:700;">Install</button>' +
+      '<button type="button" id="bc-pwa-close" aria-label="Dismiss" style="background:none;border:none;color:#94a3b8;font-size:16px;padding:2px;">&#10005;</button>';
+    document.body.appendChild(banner);
+
+    document.getElementById("bc-pwa-install").addEventListener("click", function () {
+      banner.remove();
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(function () { deferredPrompt = null; });
+      }
+    });
+    document.getElementById("bc-pwa-close").addEventListener("click", function () { banner.remove(); });
+  });
 })();

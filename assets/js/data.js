@@ -1,12 +1,13 @@
 window.BC_DATA = {
   brand: "BandikuiCabs",
+  founder: "Mr. Nirmal Sharma",
   domain: "https://bandikuicabs.in",
   phoneDisplay: "+91 75976 92374",
   phoneRaw: "7597692374",
   whatsapp: "917597692374",
   email: "nkspandit063@gmail.com",
   address: "Near Railway Station & Taxi Stand, Bandikui, Dausa, Rajasthan 303313",
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Bandikui+Railway+Station+Rajasthan+303313",
+  mapsUrl: "https://maps.app.goo.gl/t37sC3Nw535McnMA7",
 
   fleet: [
     {
