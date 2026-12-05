@@ -3,10 +3,10 @@
   var esc = (window.BC_UTIL && window.BC_UTIL.escapeHtml) || function (s) { return String(s || ""); };
   if (!DATA) return;
 
-  var STORAGE_KEY = "bandikuicabs_bookings_v3";
+  var STORAGE_KEY = "bandikuicabs_bookings_v4";
   var state = {
     rideMode: "instant",
-    tripType: "round",
+    tripType: "sameday",
     cabId: "sedan",
     ac: true,
     destKm: 0
@@ -20,14 +20,24 @@
   var elName = document.getElementById("bk-name");
   var elPhone = document.getElementById("bk-phone");
   var elPickup = document.getElementById("bk-pickup");
+  var elTrainWrap = document.getElementById("bk-train-wrap");
+  var elTrain = document.getElementById("bk-train");
   var elDest = document.getElementById("bk-dest");
   var elDestList = document.getElementById("bk-dest-options");
   var elDateRow = document.getElementById("bk-schedule-fields");
   var elDate = document.getElementById("bk-date");
-  var elTime = document.getElementById("bk-time");
+  var elTimeHour = document.getElementById("bk-hour");
+  var elTimeMin = document.getElementById("bk-min");
+  var elTimeAmpm = document.getElementById("bk-ampm");
+  var elWaitWrap = document.getElementById("bk-wait-wrap");
+  var elWait = document.getElementById("bk-wait");
+  var elReturnWrap = document.getElementById("bk-return-wrap");
+  var elReturnDate = document.getElementById("bk-return-date");
   var elPax = document.getElementById("bk-pax");
+  var elBags = document.getElementById("bk-bags");
   var elNotes = document.getElementById("bk-notes");
   var elFleetGrid = document.getElementById("bk-fleet-grid");
+  var elPaxHint = document.getElementById("bk-pax-hint");
   var elEstFare = document.getElementById("bk-est-fare");
   var elEstNote = document.getElementById("bk-est-note");
   var elForm = document.getElementById("bk-booking-form");
@@ -56,18 +66,52 @@
   });
 
   var today = new Date().toISOString().split("T")[0];
-  if (elDate) {
-    elDate.min = today;
-    elDate.value = today;
+  if (elDate) { elDate.min = today; elDate.value = today; }
+  if (elReturnDate) { elReturnDate.min = today; elReturnDate.value = today; }
+
+  // Pickup quick presets
+  document.querySelectorAll("[data-pickup-preset]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      elPickup.value = btn.getAttribute("data-pickup-preset");
+      toggleTrainField();
+    });
+  });
+
+  function toggleTrainField() {
+    var p = (elPickup.value || "").toLowerCase();
+    var isStation = p.includes("station") || p.includes("junction") || p.includes("platform");
+    if (elTrainWrap) elTrainWrap.style.display = isStation ? "block" : "none";
+  }
+  elPickup.addEventListener("input", toggleTrainField);
+  toggleTrainField();
+
+  function recommendedCabForPax(paxCount) {
+    if (paxCount >= 8) return "tempo";
+    if (paxCount >= 5) return "suv";
+    return null;
   }
 
   function renderFleetChoices() {
+    var paxCount = parseInt(elPax.value || "2", 10) || 2;
+    var recId = recommendedCabForPax(paxCount);
+
+    if (recId === "tempo" && state.cabId !== "tempo") state.cabId = "tempo";
+    else if (recId === "suv" && (state.cabId === "hatchback" || state.cabId === "sedan")) state.cabId = "suv";
+
+    if (elPaxHint) {
+      if (paxCount >= 8) elPaxHint.textContent = "8+ passengers: Tempo Traveller automatically recommended for comfortable seating.";
+      else if (paxCount >= 5) elPaxHint.textContent = "5–7 passengers: 7-Seater SUV (Ertiga / Innova) recommended.";
+      else elPaxHint.textContent = "";
+    }
+
     elFleetGrid.innerHTML = DATA.fleet.map(function (f) {
       var rate = state.ac ? f.acRate : f.nonAcRate;
       var sel = state.cabId === f.id ? "selected" : "";
+      var tooSmall = paxCount > f.maxPax;
+      var badge = f.id === recId ? '<span class="bc-rec-pill">Best Fit</span>' : "";
       return (
-        '<button type="button" class="bc-choice-card ' + sel + '" data-cab="' + esc(f.id) + '">' +
-          '<strong>' + esc(f.shortName) + '</strong>' +
+        '<button type="button" class="bc-choice-card ' + sel + '" data-cab="' + esc(f.id) + '" style="' + (tooSmall ? "opacity:0.55;" : "") + '">' +
+          '<strong>' + esc(f.shortName) + badge + '</strong>' +
           '<span>' + esc(f.seats) + ' &bull; Rs.' + rate + '/km</span>' +
         '</button>'
       );
@@ -81,6 +125,11 @@
       });
     });
   }
+
+  elPax.addEventListener("change", function () {
+    renderFleetChoices();
+    updateFareSummary();
+  });
 
   function resolveDestinationKm(val) {
     var q = (val || "").trim().toLowerCase();
@@ -96,17 +145,24 @@
     var km = resolveDestinationKm(elDest.value);
     state.destKm = km;
 
+    var tripLabel = state.tripType === "oneway" ? "One-Way Drop" : (state.tripType === "multiday" ? "Multi-Day Outstation" : "Same-Day Return");
+
     if (km > 0) {
-      var mult = state.tripType === "round" ? 2 : 1;
+      var mult = state.tripType === "oneway" ? 1 : 2;
       var total = Math.max(cab.minFare, km * mult * rate);
       elEstFare.textContent = "Rs." + total.toLocaleString("en-IN");
-      elEstNote.textContent = (km * mult) + " km (" + (state.tripType === "round" ? "Round Trip" : "One Way") + ") @ Rs." + rate + "/km • Negotiable with driver";
+      elEstNote.textContent = (km * mult) + " km (" + tripLabel + ") @ Rs." + rate + "/km • Zero advance needed";
       return total;
     }
 
     elEstFare.textContent = "Rs." + rate + "/km";
-    elEstNote.textContent = "Custom destination • Exact fare confirmed directly on WhatsApp";
+    elEstNote.textContent = "Custom destination (" + tripLabel + ") • Exact quote on WhatsApp";
     return 0;
+  }
+
+  function syncTripControls() {
+    elWaitWrap.style.display = state.tripType === "sameday" ? "block" : "none";
+    elReturnWrap.style.display = state.tripType === "multiday" ? "block" : "none";
   }
 
   document.querySelectorAll("[data-ride-mode]").forEach(function (btn) {
@@ -121,6 +177,7 @@
     btn.addEventListener("click", function () {
       state.tripType = btn.getAttribute("data-trip-type");
       document.querySelectorAll("[data-trip-type]").forEach(function (b) { b.classList.toggle("selected", b === btn); });
+      syncTripControls();
       updateFareSummary();
     });
   });
@@ -150,20 +207,25 @@
   }
 
   function formatWhatsAppSlip(b) {
-    return (
-      "*BANDIKUICABS BOOKING REQUEST (" + b.id + ")*\n\n" +
-      "Passenger: " + b.name + "\n" +
-      "Phone: " + b.phone + "\n" +
-      "Pickup: " + b.pickup + "\n" +
-      "Drop: " + b.destination + "\n" +
-      "Ride Type: " + (b.rideMode === "instant" ? "Instant (10-Min Pickup)" : "Scheduled: " + b.schedule) + "\n" +
-      "Trip: " + (b.tripType === "round" ? "Round Trip" : "One Way") + "\n" +
-      "Vehicle: " + b.cabName + " (" + (b.ac ? "AC" : "Non-AC") + ")\n" +
-      "Passengers: " + b.passengers + "\n" +
-      "Estimated Fare: " + b.fareText +
-      (b.notes ? "\nNotes: " + b.notes : "") +
-      "\n\nPlease confirm cab & driver availability."
-    );
+    var lines = [
+      "*BANDIKUICABS BOOKING (" + b.id + ")*",
+      "",
+      "Name: " + b.name,
+      "WhatsApp / Phone: " + b.phone,
+      "Pickup: " + b.pickup
+    ];
+    if (b.train) lines.push("Train No.: " + b.train);
+    lines.push("Destination: " + b.destination);
+    lines.push("Pickup Time: " + b.schedule);
+    lines.push("Trip Type: " + b.tripLabel);
+    if (b.waiting) lines.push("Waiting Duration: " + b.waiting);
+    if (b.returnDate) lines.push("Return Date: " + b.returnDate);
+    lines.push("Vehicle: " + b.cabName + " (" + (b.ac ? "AC" : "Non-AC") + ")");
+    lines.push("Passengers: " + b.passengers + " | Luggage: " + b.bags);
+    lines.push("Estimated Fare: " + b.fareText);
+    if (b.notes) lines.push("Special Notes: " + b.notes);
+    lines.push("", "Please confirm cab availability & driver details on WhatsApp.");
+    return lines.join("\n");
   }
 
   elForm.addEventListener("submit", function (e) {
@@ -174,35 +236,43 @@
     var dest = elDest.value.trim().slice(0, 120);
 
     if (!name || !/^[6-9]\d{9}$/.test(phone) || !pickup || !dest) {
-      alert("Please enter your name, a valid 10-digit Indian mobile number, pickup, and destination.");
+      alert("Please enter your name, a valid 10-digit WhatsApp/mobile number, pickup point, and destination.");
       return;
     }
 
     var cab = DATA.fleet.find(function (f) { return f.id === state.cabId; }) || DATA.fleet[1];
     var est = updateFareSummary();
     var id = "BC-" + Math.floor(1000 + Math.random() * 9000);
+    var timeLabel = (elTimeHour.value || "08") + ":" + (elTimeMin.value || "00") + " " + (elTimeAmpm.value || "AM");
     var scheduleStr = state.rideMode === "scheduled"
-      ? ((elDate.value || today) + " at " + (elTime.value || "09:00"))
-      : "Instant (Within 10 mins)";
+      ? ((elDate.value || today) + " at " + timeLabel)
+      : "Urgent Pickup (10–15 mins)";
 
-    var paxVal = Math.max(1, Math.min(17, parseInt(elPax.value || "2", 10) || 2));
+    var tripLabel = state.tripType === "oneway"
+      ? "One-Way Drop"
+      : (state.tripType === "multiday" ? "Multi-Day Outstation" : "Same-Day Return");
 
     var booking = {
       id: id,
       name: name,
       phone: phone,
       pickup: pickup,
+      train: (elTrain && elTrainWrap.style.display !== "none") ? elTrain.value.trim().slice(0, 50) : "",
       destination: dest,
       rideMode: state.rideMode,
       schedule: scheduleStr,
       tripType: state.tripType,
+      tripLabel: tripLabel,
+      waiting: state.tripType === "sameday" ? elWait.value : "",
+      returnDate: state.tripType === "multiday" ? elReturnDate.value : "",
       cabId: cab.id,
       cabName: cab.shortName,
       ac: state.ac,
-      passengers: String(paxVal),
+      passengers: elPax.value,
+      bags: elBags ? elBags.value : "Normal",
       notes: (elNotes.value || "").trim().slice(0, 140),
       fareText: est ? ("Rs." + est.toLocaleString("en-IN")) : elEstFare.textContent + " (Quote)",
-      status: "Requested via WhatsApp",
+      status: "Sent to WhatsApp",
       createdAt: new Date().toLocaleString("en-IN")
     };
 
@@ -227,28 +297,27 @@
 
     if (!matches.length) {
       elTrackResults.innerHTML =
-        '<div class="bc-callout">No bookings saved on this device' +
+        '<div class="bc-callout">No saved slips found on this device' +
         (filterPhone ? " for " + esc(filterPhone) : "") +
-        '. Submit a booking or message us directly on <a href="https://wa.me/' + DATA.whatsapp + '" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">WhatsApp (+91 75976 92374)</a>.</div>';
+        '. Book above or message directly on <a href="https://wa.me/' + DATA.whatsapp + '" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">WhatsApp (+91 75976 92374)</a>.</div>';
       return;
     }
 
     elTrackResults.innerHTML = matches.map(function (b) {
-      var waUrl = "https://wa.me/" + DATA.whatsapp + "?text=" + encodeURIComponent("Hi BandikuiCabs, checking status for my booking " + b.id + " (" + b.pickup + " -> " + b.destination + ").");
+      var waUrl = "https://wa.me/" + DATA.whatsapp + "?text=" + encodeURIComponent("Namaste BandikuiCabs, checking update for booking " + b.id + " (" + b.pickup + " -> " + b.destination + ").");
       return (
         '<div class="bc-booking-slip">' +
           '<div class="bc-slip-head">' +
             '<strong>' + esc(b.pickup) + ' &rarr; ' + esc(b.destination) + '</strong>' +
             '<span class="bc-slip-id">' + esc(b.id) + '</span>' +
           '</div>' +
-          '<div style="font-size:13.5px;color:#475569;margin-bottom:12px;">' +
-            '<div><strong>Vehicle:</strong> ' + esc(b.cabName) + ' (' + (b.ac ? 'AC' : 'Non-AC') + ') &bull; <strong>Est. Fare:</strong> ' + esc(b.fareText) + '</div>' +
-            '<div><strong>Schedule:</strong> ' + esc(b.schedule) + ' &bull; <strong>Status:</strong> ' + esc(b.status) + '</div>' +
-            '<div><strong>Booked:</strong> ' + esc(b.createdAt) + '</div>' +
+          '<div style="font-size:13.5px;color:#334155;margin-bottom:12px;">' +
+            '<div><strong>Vehicle:</strong> ' + esc(b.cabName) + ' (' + (b.ac ? 'AC' : 'Non-AC') + ') &bull; <strong>Trip:</strong> ' + esc(b.tripLabel || "Round") + '</div>' +
+            '<div><strong>Schedule:</strong> ' + esc(b.schedule) + ' &bull; <strong>Est. Fare:</strong> ' + esc(b.fareText) + '</div>' +
+            '<div><strong>Saved:</strong> ' + esc(b.createdAt) + '</div>' +
           '</div>' +
           '<div style="display:flex;flex-wrap:wrap;gap:10px;">' +
-            '<a class="bc-btn bc-btn-dark" href="tel:+91' + DATA.phoneRaw + '" style="padding:9px 16px;font-size:13px;">Call Dispatch</a>' +
-            '<a class="bc-btn bc-btn-wa" href="' + waUrl + '" target="_blank" rel="noopener noreferrer" style="padding:9px 16px;font-size:13px;">WhatsApp Update</a>' +
+            '<a class="bc-btn bc-btn-wa" href="' + waUrl + '" target="_blank" rel="noopener noreferrer" style="padding:9px 16px;font-size:13px;">WhatsApp Status / Edit</a>' +
           '</div>' +
         '</div>'
       );
@@ -266,7 +335,7 @@
     });
     elDest.value = match ? match.name : cleaned;
   }
-  if (params.get("pickup")) elPickup.value = params.get("pickup").trim().slice(0, 120);
+  if (params.get("pickup")) { elPickup.value = params.get("pickup").trim().slice(0, 120); toggleTrainField(); }
   if (params.get("cab") && DATA.fleet.some(function (f) { return f.id === params.get("cab"); })) {
     state.cabId = params.get("cab");
   }
@@ -284,6 +353,7 @@
   document.querySelectorAll("[data-ac-pref]").forEach(function (b) {
     b.classList.toggle("selected", (b.getAttribute("data-ac-pref") === "ac") === state.ac);
   });
+  syncTripControls();
 
   try {
     var lastPhone = localStorage.getItem("bc_last_phone");

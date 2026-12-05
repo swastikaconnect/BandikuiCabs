@@ -1,13 +1,14 @@
-# BandikuiCabs — Official Website (v3.0)
+# BandikuiCabs (`bandikuicabs.in`)
 
-Modern, 3D-animated, security-hardened static web application for **BandikuiCabs** (`swastikaconnect/BandikuiCabs`), hosted on **GitHub Pages**.
+Official static website for **BandikuiCabs** — WhatsApp-first cab booking platform for Bandikui, Dausa, and Rajasthan.
 
-- **Live Website:** https://swastikaconnect.github.io/BandikuiCabs/
-- **Call / WhatsApp Dispatch:** +91 75976 92374
+- **Custom Domain Configured:** `https://bandikuicabs.in/` (canonical, Open Graph, `sitemap.xml`, `robots.txt`)
+- **GitHub Pages Preview URL:** `https://swastikaconnect.github.io/BandikuiCabs/`
+- **WhatsApp Text & Call Dispatch:** +91 75976 92374
 - **Email:** swastika.connect@gmail.com
-- **Location:** Near Railway Station & Taxi Stand, Bandikui, Dausa, Rajasthan 303313
 
-## Security & Architecture
-- **Zero Secrets in Repository:** No Supabase credentials, service keys, or external DB URLs are exposed in this public repo.
-- **Hardened Frontend:** Content Security Policy (`CSP`), `rel="noopener noreferrer"` on external links, strict input validation, and XSS-safe HTML escaping (`BC_UTIL.escapeHtml`).
-- **Optional Live Database Guide:** See `security/supabase-rls-and-proxy.md` to connect your Supabase database safely via Row Level Security (RLS) + a Cloudflare Worker / Supabase Edge Function proxy so your `supabase.co` URL and customer/driver numbers stay protected.
+## Connecting Custom Domain (`bandikuicabs.in`) to GitHub Pages
+1. In your domain registrar DNS for `bandikuicabs.in`, add:
+   - `A` records pointing `@` to GitHub Pages IPs (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`)
+   - `CNAME` record for `www` pointing to `swastikaconnect.github.io`
+2. In GitHub repo **Settings → Pages → Custom domain**, enter `bandikuicabs.in`, click **Save**, and enable **Enforce HTTPS**.
