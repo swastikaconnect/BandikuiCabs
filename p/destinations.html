@@ -167,18 +167,20 @@
     }
     grid.innerHTML = list.map(function(d){
       var c = (d.category || "").toLowerCase();
+      var tripParam = c === "city" ? "oneway" : "sameday";
       var est = Math.max(300, (d.km || 20) * 11 * (c === "city" ? 1 : 2));
       var tagText = d.tag ? (d.tag + " • " + (d.highlight || "Popular")) : (d.type || "Destination");
       var descText = d.desc || d.desc_text || "";
-      return '<div class="bc-card" style="display:flex;flex-direction:column;justify-content:space-between;">' +
+      var href = "book-cab.html?dest=" + encodeURIComponent(d.name) + "&km=" + encodeURIComponent(d.km || 0) + "&trip=" + tripParam;
+      return '<a class="bc-card" href="' + href + '" style="display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;">' +
         '<div>' +
-          '<span class="bc-tag">' + esc(tagText) + '</span>' +
+          '<span class="bc-tag bc-tag-link">' + esc(tagText) + '</span>' +
           '<h3>' + esc(d.name) + '</h3>' +
           '<div style="font-size:13px;font-weight:700;color:#16a34a;margin:6px 0 10px;">' + esc(d.km) + ' km' + (d.duration ? ' &bull; ' + esc(d.duration) : '') + ' &bull; From Rs.' + est.toLocaleString("en-IN") + '</div>' +
           '<p style="margin-bottom:16px;">' + esc(descText) + '</p>' +
         '</div>' +
-        '<a class="bc-btn bc-btn-volt" href="book-cab.html?dest=' + encodeURIComponent(d.name) + '" style="width:100%;padding:10px;">Book This Route &rarr;</a>' +
-      '</div>';
+        '<span class="bc-btn bc-btn-volt" style="width:100%;padding:10px;">Tap to Auto-Fill &amp; Book &rarr;</span>' +
+      '</a>';
     }).join("");
   }
   document.querySelectorAll("#dest-chips .bc-chip-btn").forEach(function(b){

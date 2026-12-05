@@ -153,16 +153,84 @@
         tab.classList.add("active");
         activeMode = tab.getAttribute("data-mode");
         if (activeMode === "outstation") tripSel.value = "round";
+        var prevText = routeSel.options[routeSel.selectedIndex] ? routeSel.options[routeSel.selectedIndex].textContent.split(" (")[0].toLowerCase() : "";
         populateDestDropdown();
+        if (prevText) {
+          var keepMatch = livePlaces.find(function (d) { return d.name.toLowerCase().indexOf(prevText) !== -1; });
+          if (keepMatch) routeSel.value = String(keepMatch.id);
+        }
+        syncHeroLocTags();
         updateQuickFare();
       });
     });
 
+    function syncHeroLocTags() {
+      var pVal = (pickupInput.value || "").toLowerCase();
+      document.querySelectorAll("[data-qc-pickup]").forEach(function (btn) {
+        var pv = btn.getAttribute("data-qc-pickup").toLowerCase();
+        btn.classList.toggle("active", pVal === pv || pVal.indexOf(pv.split(" ")[0]) !== -1);
+      });
+      var selText = routeSel.options[routeSel.selectedIndex] ? routeSel.options[routeSel.selectedIndex].textContent.toLowerCase() : "";
+      document.querySelectorAll("[data-qc-dest]").forEach(function (btn) {
+        var dv = btn.getAttribute("data-qc-dest").toLowerCase();
+        btn.classList.toggle("active", selText.indexOf(dv) !== -1);
+      });
+    }
+
+    function fillHeroDestination(placeQuery) {
+      var q = String(placeQuery || "").toLowerCase().trim();
+      if (!q) return;
+      if (activeMode === "packages") {
+        activeMode = "daily";
+        modeTabs.forEach(function (t) { t.classList.toggle("active", t.getAttribute("data-mode") === "daily"); });
+        populateDestDropdown();
+      }
+      var match = livePlaces.find(function (d) {
+        var dn = d.name.toLowerCase();
+        return String(d.id).toLowerCase() === q || dn === q || dn.indexOf(q) !== -1;
+      });
+      if (match) {
+        routeSel.value = String(match.id);
+      } else {
+        routeSel.value = "custom";
+      }
+      syncHeroLocTags();
+      updateQuickFare();
+    }
+
     populateDestDropdown();
+    syncHeroLocTags();
     updateQuickFare();
 
     [routeSel, cabSel, acSel, tripSel].forEach(function (el) {
-      el.addEventListener("change", updateQuickFare);
+      el.addEventListener("change", function () {
+        syncHeroLocTags();
+        updateQuickFare();
+      });
+    });
+
+    if (pickupInput) {
+      pickupInput.addEventListener("input", syncHeroLocTags);
+    }
+
+    document.querySelectorAll("[data-qc-pickup]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        pickupInput.value = btn.getAttribute("data-qc-pickup");
+        syncHeroLocTags();
+      });
+    });
+
+    document.querySelectorAll("[data-qc-dest]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        fillHeroDestination(btn.getAttribute("data-qc-dest"));
+      });
+    });
+
+    document.querySelectorAll("[data-hero-dest]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        fillHeroDestination(el.getAttribute("data-hero-dest"));
+        if (qcForm) qcForm.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
     });
 
     if (waBtn) {
@@ -220,7 +288,13 @@
           livePackages = results[1].data;
           renderPackages(livePackages);
         }
+        var prevText = routeSel.options[routeSel.selectedIndex] ? routeSel.options[routeSel.selectedIndex].textContent.split(" (")[0].toLowerCase() : "";
         populateDestDropdown();
+        if (prevText) {
+          var keepMatch = livePlaces.find(function (d) { return d.name.toLowerCase().indexOf(prevText) !== -1; });
+          if (keepMatch) routeSel.value = String(keepMatch.id);
+        }
+        syncHeroLocTags();
         updateQuickFare();
       }).catch(function () {});
     }
