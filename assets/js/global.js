@@ -304,6 +304,65 @@
     }).catch(function () {});
   }
 
+  // Homepage Tabbed Explore Switch (Top Routes vs Curated Packages)
+  var exploreTabs = document.querySelectorAll(".bc-explore-tab");
+  if (exploreTabs.length) {
+    exploreTabs.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var target = btn.getAttribute("data-explore");
+        exploreTabs.forEach(function (b) { b.classList.toggle("active", b === btn); });
+        var pRoutes = document.getElementById("bc-pane-routes");
+        var pPkgs = document.getElementById("bc-pane-packages");
+        if (pRoutes) pRoutes.style.display = target === "routes" ? "block" : "none";
+        if (pPkgs) pPkgs.style.display = target === "packages" ? "block" : "none";
+      });
+    });
+  }
+
+  // Homepage Live Online Drivers Strip (Supabase vehicles)
+  var liveDriversGrid = document.getElementById("bc-live-drivers-grid");
+  var liveCountBadge = document.getElementById("bc-live-count-badge");
+  if (liveDriversGrid && sb) {
+    var AVATAR_COLORS = ["#2563eb", "#16a34a", "#f59e0b", "#7c3aed", "#e11d48", "#0891b2"];
+    sb.from("vehicles")
+      .select("id,driver,model,year,type,has_ac,seats,base_km,ac_km,available,rating,trips,badge")
+      .then(function (res) {
+        if (res.error || !res.data || !res.data.length) return;
+        var list = res.data.slice().sort(function (a, b) {
+          if (a.available !== b.available) return a.available ? -1 : 1;
+          return (b.rating || 0) - (a.rating || 0);
+        });
+        var onlineCnt = list.filter(function (v) { return v.available; }).length;
+        if (liveCountBadge) {
+          liveCountBadge.textContent = onlineCnt + " Driver" + (onlineCnt === 1 ? "" : "s") + " Online Now";
+        }
+        liveDriversGrid.innerHTML = list.slice(0, 4).map(function (v) {
+          var init = (v.driver || "D").charAt(0).toUpperCase();
+          var bg = AVATAR_COLORS[(v.driver || "D").charCodeAt(0) % AVATAR_COLORS.length];
+          var rate = (v.has_ac && v.ac_km > 0) ? v.ac_km : v.base_km;
+          var cls = "sedan";
+          var txt = ((v.type || "") + " " + (v.model || "")).toLowerCase();
+          if (txt.indexOf("tempo") !== -1 || (v.seats || 0) >= 10) cls = "tempo";
+          else if (txt.indexOf("suv") !== -1 || txt.indexOf("ertiga") !== -1 || txt.indexOf("innova") !== -1 || (v.seats || 0) >= 6) cls = "suv";
+          else if (txt.indexOf("hatch") !== -1 || txt.indexOf("swift") !== -1 || txt.indexOf("wagon") !== -1) cls = "hatchback";
+
+          return (
+            '<a class="bc-mini-driver" href="p/book-cab.html?cab=' + encodeURIComponent(cls) + '">' +
+              '<div class="bc-mini-left">' +
+                '<div class="bc-mini-avatar" style="background:' + bg + ';">' + escapeHtml(init) + '</div>' +
+                '<div style="min-width:0;">' +
+                  '<div class="bc-mini-name">' + escapeHtml(v.driver) + (v.badge ? ' <span style="color:#2563eb;">&#10004;</span>' : '') + '</div>' +
+                  '<div class="bc-mini-meta">' + escapeHtml(v.model) + ' &bull; Rs.' + escapeHtml(rate) + '/km</div>' +
+                '</div>' +
+              '</div>' +
+              '<span class="bc-online-pill" style="' + (v.available ? "" : "background:#fefce8;color:#a16207;border-color:#fde047;") + '">' + (v.available ? "Online" : "Book") + '</span>' +
+            '</a>'
+          );
+        }).join("");
+      })
+      .catch(function () {});
+  }
+
   // Floating Bilingual WhatsApp Concierge Widget v2 (3 Tabs: Check Fare, Chat, Quick Book)
   if (!document.getElementById("bc-wa-widget")) {
     var waSvg = '<svg viewBox="0 0 32 32"><path fill="#fff" d="M16.001 3C9.373 3 4 8.373 4 15c0 2.386.702 4.61 1.912 6.474L4 29l7.727-1.876A11.94 11.94 0 0 0 16.001 27C22.628 27 28 21.627 28 15S22.628 3 16.001 3Zm6.995 16.478c-.29.816-1.44 1.5-2.354 1.696-.626.132-1.443.238-4.195-.9-3.523-1.457-5.79-5.036-5.966-5.269-.171-.234-1.44-1.914-1.44-3.653 0-1.738.913-2.593 1.238-2.95.29-.318.63-.397.842-.397.211 0 .422.002.607.011.195.01.457-.074.715.545.29.699.983 2.412 1.069 2.587.086.176.144.381.029.615-.115.234-.172.38-.343.585-.171.205-.36.457-.514.615-.171.176-.35.367-.15.72.2.352.887 1.464 1.905 2.372 1.309 1.167 2.412 1.529 2.766 1.7.354.176.56.147.769-.088.211-.234.9-1.05 1.14-1.41.24-.36.48-.3.81-.18.33.117 2.096.988 2.457 1.167.36.176.6.264.688.41.086.147.086.85-.204 1.667Z"/></svg>';

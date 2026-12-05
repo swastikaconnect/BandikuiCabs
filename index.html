@@ -49,12 +49,10 @@
     </a>
     <nav class="bc-nav-links" aria-label="Main navigation">
       <a class="bc-nav-link active" href="index.html">Home</a>
-          <a class="bc-nav-link" href="p/book-cab.html">Book Cab</a>
-          <a class="bc-nav-link" href="p/destinations.html">Destinations</a>
-          <a class="bc-nav-link" href="p/better-alternative-to-ola-uber-in.html">Why Us</a>
-          <a class="bc-nav-link" href="p/blog.html">Travel Guides</a>
-          <a class="bc-nav-link" href="p/about.html">About & Vision</a>
-          <a class="bc-nav-link" href="p/contact.html">Contact</a>
+      <a class="bc-nav-link" href="p/book-cab.html">Book Cab</a>
+      <a class="bc-nav-link" href="p/book-cab.html#track">Track Ride</a>
+      <a class="bc-nav-link" href="p/destinations.html">Destinations</a>
+      <a class="bc-nav-link" href="p/blog.html">Travel Guides</a>
     </nav>
     <div class="bc-nav-actions">
       <a class="bc-nav-wa" href="https://wa.me/917597692374?text=Namaste%20BandikuiCabs%21%20Mujhe%20cab%20book%20karni%20hai%20/%20fare%20jaanna%20hai." target="_blank" rel="noopener noreferrer">
@@ -183,12 +181,6 @@
         <div class="bc-float-hud bc-hud-1">&#9889; 10-Min Station Arrival &bull; &#9733; 5.0 (1000+ Riders)</div>
         <div class="bc-float-hud bc-hud-2">&#128172; No Recharge? WhatsApp Text/Call!</div>
       </div>
-
-      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px;">
-        <a class="bc-btn bc-btn-volt" href="p/book-cab.html?bookingType=instant" style="padding:11px 18px;font-size:13.5px;">&#9889; Instant Booking (10 Min)</a>
-        <a class="bc-btn bc-btn-outline" href="p/book-cab.html?bookingType=scheduled" style="padding:11px 18px;font-size:13.5px;">Advance Booking &rarr;</a>
-        <span style="font-size:13px;font-weight:700;color:#334155;">&#9733;&#9733;&#9733;&#9733;&#9733; 5.0 (1000+ Riders)</span>
-      </div>
     </div>
   </div>
 </section>
@@ -202,41 +194,31 @@
   </div>
 </div>
 
-<!-- Why Choose Us (4 Feature Cards) -->
-<section class="bc-section">
+<!-- Live Online Drivers Strip (Synced from Supabase vehicles) -->
+<section class="bc-live-strip">
   <div class="bc-container">
-    <div class="bc-section-head">
-      <span class="bc-eyebrow">Why Choose Us</span>
-      <h2>The Most Reliable Ride in Bandikui</h2>
-      <p>We prioritize your safety, comfort, and time—delivering metro-grade reliability right from Bandikui Junction.</p>
+    <div class="bc-live-strip-head">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="bc-dot-live"></span>
+        <strong style="font-family:'Space Grotesk',sans-serif;font-size:17px;color:#0d1321;">Verified Fleet Live in Bandikui</strong>
+        <span class="bc-online-pill" id="bc-live-count-badge">Checking Live Drivers...</span>
+      </div>
+      <a href="p/book-cab.html" style="font-size:13.5px;font-weight:700;color:#0d1321;text-decoration:underline;">View All Drivers &rarr;</a>
     </div>
-    <div class="bc-cards-4">
-      <div class="bc-card">
-        <div class="bc-icon-box"><i data-lucide="timer"></i></div>
-        <h3>Instant 10 Min Arrival</h3>
-        <p>Signature local pickup near Railway Station, Agra Phatak, and Taxi Stand within ~10 minutes.</p>
-      </div>
-      <div class="bc-card">
-        <div class="bc-icon-box"><i data-lucide="car"></i></div>
-        <h3>Clean &amp; Sanitized Cabs</h3>
-        <p>Regularly inspected, air-conditioned Sedans, Hatchbacks, SUVs, and Tempo Travellers.</p>
-      </div>
-      <div class="bc-card">
-        <div class="bc-icon-box"><i data-lucide="shield-check"></i></div>
-        <h3>Verified Local Drivers</h3>
-        <p>Courteous, background-verified Bandikui drivers who know temple &amp; highway shortcuts.</p>
-      </div>
-      <div class="bc-card">
-        <div class="bc-icon-box"><i data-lucide="map-pin"></i></div>
-        <h3>Outstation &amp; Airports</h3>
-        <p>Fixed-rate transfers to Mehndipur Balaji, Abhaneri, Jaipur (JAI), Delhi (DEL), and Agra.</p>
-      </div>
+    <div class="bc-live-drivers-grid" id="bc-live-drivers-grid">
+      <a class="bc-mini-driver" href="p/book-cab.html?cab=sedan">
+        <div class="bc-mini-left">
+          <div class="bc-mini-avatar" style="background:#0d1321;color:#facc15;">BC</div>
+          <div><div class="bc-mini-name">Bandikui Station Dispatch</div><div class="bc-mini-meta">Sedan / SUV &bull; From Rs.11/km</div></div>
+        </div>
+        <span class="bc-online-pill">10-Min Ready</span>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- Fleet Section -->
-<section class="bc-section">
+<!-- Fleet Section (Canvas Backdrop) -->
+<section class="bc-section bc-section-canvas">
   <div class="bc-container">
     <div class="bc-section-head">
       <span class="bc-eyebrow">Our Fleet</span>
@@ -252,7 +234,7 @@
         </div>
         <div>
           <div class="bc-fleet-rates"><div><small>Non-AC</small><strong>Rs.11/km</strong></div><div><small>With AC</small><strong>Rs.12/km</strong></div></div>
-          <a class="bc-btn bc-btn-volt" href="p/book-cab.html?cab=hatchback" style="width:100%;padding:10px;">Book Hatchback</a>
+          <a class="bc-btn bc-btn-volt" href="p/book-cab.html?cab=hatchback" style="width:100%;padding:10px;">Select Hatchback</a>
         </div>
       </div>
 
@@ -264,7 +246,7 @@
         </div>
         <div>
           <div class="bc-fleet-rates"><div><small>Non-AC</small><strong>Rs.12/km</strong></div><div><small>With AC</small><strong>Rs.14/km</strong></div></div>
-          <a class="bc-btn bc-btn-ink" href="p/book-cab.html?cab=sedan" style="width:100%;padding:10px;">Book Sedan</a>
+          <a class="bc-btn bc-btn-volt" href="p/book-cab.html?cab=sedan" style="width:100%;padding:10px;">Select Sedan</a>
         </div>
       </div>
 
@@ -276,7 +258,7 @@
         </div>
         <div>
           <div class="bc-fleet-rates"><div><small>Non-AC</small><strong>Rs.15/km</strong></div><div><small>With AC</small><strong>Rs.17/km</strong></div></div>
-          <a class="bc-btn bc-btn-volt" href="p/book-cab.html?cab=suv" style="width:100%;padding:10px;">Book SUV</a>
+          <a class="bc-btn bc-btn-volt" href="p/book-cab.html?cab=suv" style="width:100%;padding:10px;">Select SUV</a>
         </div>
       </div>
 
@@ -288,22 +270,94 @@
         </div>
         <div>
           <div class="bc-fleet-rates"><div><small>Non-AC</small><strong>Rs.21/km</strong></div><div><small>With AC</small><strong>Rs.24/km</strong></div></div>
-          <a class="bc-btn bc-btn-ink" href="p/book-cab.html?cab=tempo" style="width:100%;padding:10px;">Book Traveller</a>
+          <a class="bc-btn bc-btn-volt" href="p/book-cab.html?cab=tempo" style="width:100%;padding:10px;">Select Traveller</a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Live Packages Synced From Supabase -->
+<!-- Tabbed Popular Routes & Curated Packages (Warm Backdrop) -->
 <section class="bc-section bc-section-warm">
   <div class="bc-container">
     <div class="bc-section-head">
-      <span class="bc-eyebrow">Curated Packages</span>
-      <h2>Popular Darshan &amp; Heritage Circuits</h2>
-      <p>Ready-made round-trip itineraries with patient driver waiting included. Synced live with our dispatch database.</p>
+      <span class="bc-eyebrow">Tap Any Route to Auto-Fill Booking</span>
+      <h2>Popular Routes &amp; Darshan Packages</h2>
+      <p>Click any destination or tour circuit below to open our 3-step booking wizard pre-filled with distance &amp; tariff.</p>
+      <div class="bc-explore-tabs">
+        <button type="button" class="bc-explore-tab active" data-explore="routes">Top Routes</button>
+        <button type="button" class="bc-explore-tab" data-explore="packages">Darshan Packages</button>
+      </div>
     </div>
-    <div class="bc-cards-2" id="bc-packages-grid"></div>
+
+    <div id="bc-pane-routes">
+      <div class="bc-cards-3">
+        <a class="bc-route-card" href="p/book-cab.html?dest=Mehndipur%20Balaji&km=38"><div class="bc-route-left"><div class="bc-route-pin"><i data-lucide="map-pin"></i></div><div><div class="bc-route-title">Mehndipur Balaji</div><div class="bc-route-meta">38 km &bull; ~45 mins &bull; Same-Day Return</div></div></div><div class="bc-route-price"><strong>From Rs.836</strong><span>Book &rarr;</span></div></a>
+        <a class="bc-route-card" href="p/book-cab.html?dest=Abhaneri&km=18"><div class="bc-route-left"><div class="bc-route-pin"><i data-lucide="landmark"></i></div><div><div class="bc-route-title">Abhaneri Chand Baori</div><div class="bc-route-meta">18 km &bull; ~25 mins &bull; Heritage</div></div></div><div class="bc-route-price"><strong>From Rs.396</strong><span>Book &rarr;</span></div></a>
+        <a class="bc-route-card" href="p/book-cab.html?dest=Jaipur&km=95"><div class="bc-route-left"><div class="bc-route-pin"><i data-lucide="plane"></i></div><div><div class="bc-route-title">Jaipur City &amp; Airport</div><div class="bc-route-meta">95 km &bull; ~1 hr 50 min &bull; NH-21</div></div></div><div class="bc-route-price"><strong>From Rs.1,045</strong><span>Book &rarr;</span></div></a>
+        <a class="bc-route-card" href="p/book-cab.html?dest=Bhangarh&km=62"><div class="bc-route-left"><div class="bc-route-pin"><i data-lucide="castle"></i></div><div><div class="bc-route-title">Bhangarh Fort</div><div class="bc-route-meta">62 km &bull; ~1 hr 25 min &bull; Day Tour</div></div></div><div class="bc-route-price"><strong>From Rs.1,364</strong><span>Book &rarr;</span></div></a>
+        <a class="bc-route-card" href="p/book-cab.html?dest=Sariska&km=88"><div class="bc-route-left"><div class="bc-route-pin"><i data-lucide="trees"></i></div><div><div class="bc-route-title">Sariska Tiger Reserve</div><div class="bc-route-meta">88 km &bull; ~1 hr 55 min &bull; Safari Gate</div></div></div><div class="bc-route-price"><strong>From Rs.1,936</strong><span>Book &rarr;</span></div></a>
+        <a class="bc-route-card" href="p/book-cab.html?dest=Khatu%20Shyam%20Ji&km=165"><div class="bc-route-left"><div class="bc-route-pin"><i data-lucide="sparkles"></i></div><div><div class="bc-route-title">Khatu Shyam Ji</div><div class="bc-route-meta">165 km &bull; ~3 hr 15 min &bull; Yatra</div></div></div><div class="bc-route-price"><strong>From Rs.3,630</strong><span>Book &rarr;</span></div></a>
+      </div>
+    </div>
+
+    <div id="bc-pane-packages" style="display:none;">
+      <div class="bc-cards-2" id="bc-packages-grid"></div>
+    </div>
+
+    <div style="text-align:center;margin-top:26px;">
+      <a class="bc-btn bc-btn-ink" href="p/destinations.html">Explore All 13+ Destinations &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Us & How It Works (Combined Trust Section - White Backdrop) -->
+<section class="bc-section">
+  <div class="bc-container">
+    <div class="bc-section-head">
+      <span class="bc-eyebrow">Why BandikuiCabs</span>
+      <h2>The Most Reliable Ride in Bandikui</h2>
+      <p>Fast 10-minute arrivals, transparent fares, and 3 simple booking steps.</p>
+    </div>
+    <div class="bc-cards-4" style="margin-bottom:32px;">
+      <div class="bc-card">
+        <div class="bc-icon-box"><i data-lucide="timer"></i></div>
+        <h3>Instant 10 Min Arrival</h3>
+        <p>Quick pickup near Railway Station, Agra Phatak &amp; Taxi Stand.</p>
+      </div>
+      <div class="bc-card">
+        <div class="bc-icon-box"><i data-lucide="car"></i></div>
+        <h3>Clean &amp; AC Cabs</h3>
+        <p>Inspected Hatchbacks, Sedans, SUVs &amp; Tempo Travellers.</p>
+      </div>
+      <div class="bc-card">
+        <div class="bc-icon-box"><i data-lucide="shield-check"></i></div>
+        <h3>Verified Local Drivers</h3>
+        <p>Background-checked Bandikui drivers who know temple &amp; highway shortcuts.</p>
+      </div>
+      <div class="bc-card">
+        <div class="bc-icon-box"><i data-lucide="message-circle"></i></div>
+        <h3>WhatsApp First</h3>
+        <p>Text or WhatsApp Call +91 75976 92374—works even without voice recharge.</p>
+      </div>
+    </div>
+    <div class="bc-cards-3">
+      <div class="bc-step-card">
+        <div class="bc-step-num">1</div>
+        <h3>Tap Route &amp; Book</h3>
+        <p style="font-size:14.5px;color:#475569;margin-top:6px;">Select Instant (10 Min) or Scheduled pickup and choose your destination.</p>
+      </div>
+      <div class="bc-step-card">
+        <div class="bc-step-num">2</div>
+        <h3>Driver Assigned Live</h3>
+        <p style="font-size:14.5px;color:#475569;margin-top:6px;">Pick a verified Bandikui driver and confirm directly on WhatsApp.</p>
+      </div>
+      <div class="bc-step-card">
+        <div class="bc-step-num">3</div>
+        <h3>Safe Ride &amp; Direct Pay</h3>
+        <p style="font-size:14.5px;color:#475569;margin-top:6px;">Zero surge or advance—pay directly via UPI or Cash after the ride.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -342,79 +396,26 @@
   </div>
 </section>
 
-<!-- Popular Routes -->
+<!-- Reviews & FAQ (White Backdrop) -->
 <section class="bc-section">
-  <div class="bc-container">
-    <div class="bc-section-head">
-      <span class="bc-eyebrow">Point-to-Point Routes</span>
-      <h2>Most Booked Destinations from Bandikui</h2>
-    </div>
-    <div class="bc-cards-3">
-      <a class="bc-route-card" href="p/book-cab.html?dest=Mehndipur%20Balaji&km=38"><div class="bc-route-left"><div class="bc-route-pin"><i data-lucide="map-pin"></i></div><div><div class="bc-route-title">Mehndipur Balaji</div><div class="bc-route-meta">38 km &bull; ~45 mins &bull; Same-Day Return</div></div></div><div class="bc-route-price"><strong>From Rs.836</strong><span>Book &rarr;</span></div></a>
-      <a class="bc-route-card" href="p/book-cab.html?dest=Abhaneri&km=18"><div class="bc-route-left"><div class="bc-route-pin"><i data-lucide="landmark"></i></div><div><div class="bc-route-title">Abhaneri Chand Baori</div><div class="bc-route-meta">18 km &bull; ~25 mins &bull; Heritage</div></div></div><div class="bc-route-price"><strong>From Rs.396</strong><span>Book &rarr;</span></div></a>
-      <a class="bc-route-card" href="p/book-cab.html?dest=Jaipur&km=95"><div class="bc-route-left"><div class="bc-route-pin"><i data-lucide="plane"></i></div><div><div class="bc-route-title">Jaipur City &amp; Airport</div><div class="bc-route-meta">95 km &bull; ~1 hr 50 min &bull; NH-21</div></div></div><div class="bc-route-price"><strong>From Rs.1,045</strong><span>Book &rarr;</span></div></a>
-      <a class="bc-route-card" href="p/book-cab.html?dest=Bhangarh&km=62"><div class="bc-route-left"><div class="bc-route-pin"><i data-lucide="castle"></i></div><div><div class="bc-route-title">Bhangarh Fort</div><div class="bc-route-meta">62 km &bull; ~1 hr 25 min &bull; Day Tour</div></div></div><div class="bc-route-price"><strong>From Rs.1,364</strong><span>Book &rarr;</span></div></a>
-      <a class="bc-route-card" href="p/book-cab.html?dest=Sariska&km=88"><div class="bc-route-left"><div class="bc-route-pin"><i data-lucide="trees"></i></div><div><div class="bc-route-title">Sariska Tiger Reserve</div><div class="bc-route-meta">88 km &bull; ~1 hr 55 min &bull; Safari Gate</div></div></div><div class="bc-route-price"><strong>From Rs.1,936</strong><span>Book &rarr;</span></div></a>
-      <a class="bc-route-card" href="p/book-cab.html?dest=Khatu%20Shyam%20Ji&km=165"><div class="bc-route-left"><div class="bc-route-pin"><i data-lucide="sparkles"></i></div><div><div class="bc-route-title">Khatu Shyam Ji</div><div class="bc-route-meta">165 km &bull; ~3 hr 15 min &bull; Yatra</div></div></div><div class="bc-route-price"><strong>From Rs.3,630</strong><span>Book &rarr;</span></div></a>
-    </div>
-    <div style="text-align:center;margin-top:28px;">
-      <a class="bc-btn bc-btn-cobalt" href="p/destinations.html">Explore All Destinations &rarr;</a>
-    </div>
-  </div>
-</section>
-
-<!-- How It Works (3 Easy Steps) -->
-<section class="bc-section">
-  <div class="bc-container">
-    <div class="bc-section-head">
-      <span class="bc-eyebrow">Easy Process</span>
-      <h2>How BandikuiCabs Works</h2>
-      <p>From tapping your destination to sitting comfortably inside your cab—all in 3 transparent steps.</p>
-    </div>
-    <div class="bc-cards-3">
-      <div class="bc-step-card">
-        <div class="bc-step-num">1</div>
-        <h3>Tap Route &amp; Book</h3>
-        <p style="font-size:14.5px;color:#475569;margin-top:6px;">Select Instant (10 Min) or Scheduled pickup, tap any destination tag, or book directly via WhatsApp.</p>
-      </div>
-      <div class="bc-step-card">
-        <div class="bc-step-num">2</div>
-        <h3>Driver Assigned Live</h3>
-        <p style="font-size:14.5px;color:#475569;margin-top:6px;">Pick a verified Bandikui driver right on screen or get confirmation &amp; agreed fare lock on +91 75976 92374.</p>
-      </div>
-      <div class="bc-step-card">
-        <div class="bc-step-num">3</div>
-        <h3>Safe Ride &amp; Direct Pay</h3>
-        <p style="font-size:14.5px;color:#475569;margin-top:6px;">Hop in at Station Gate / Taxi Stand and pay via UPI or Cash after a smooth, zero-surge journey.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Reviews & FAQ -->
-<section class="bc-section bc-section-canvas">
   <div class="bc-container">
     <div class="bc-section-head">
       <span class="bc-eyebrow">Rider Stories</span>
       <h2>Trusted Across Bandikui, Dausa &amp; Visiting Devotees</h2>
     </div>
-    <div class="bc-cards-3">
+    <div class="bc-cards-3" style="margin-bottom:44px;">
       <div class="bc-card"><div class="bc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="bc-review-quote">"Our train reached Bandikui Junction at 4:40 AM. The driver was waiting outside with a spotless Dzire for Mehndipur Balaji darshan and waited patiently for our return."</p><div class="bc-reviewer"><div class="bc-avatar">AK</div><div><strong style="display:block;">Amit Khandelwal</strong><small style="color:#64748b;">Devotee from Agra</small></div></div></div>
       <div class="bc-card"><div class="bc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="bc-review-quote">"Booked the Heritage Circuit package for Abhaneri Chand Baori and Bhangarh Fort. Transparent rate, courteous driver, and zero hidden charges."</p><div class="bc-reviewer"><div class="bc-avatar">SG</div><div><strong style="display:block;">Sneha Gupta</strong><small style="color:#64748b;">Jaipur Family Trip</small></div></div></div>
       <div class="bc-card"><div class="bc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="bc-review-quote">"My phone had no outgoing call balance at the station—just messaged 7597692374 on WhatsApp and got a cab in 8 minutes. Super convenient!"</p><div class="bc-reviewer"><div class="bc-avatar">RV</div><div><strong style="display:block;">Rajesh Verma</strong><small style="color:#64748b;">Bandikui Resident</small></div></div></div>
     </div>
-  </div>
-</section>
 
-<section class="bc-section">
-  <div class="bc-container">
-    <div class="bc-section-head">
+    <div class="bc-section-head" style="margin-bottom:24px;">
       <span class="bc-eyebrow">FAQ</span>
-      <h2>Common Questions</h2>
+      <h2 style="font-size:clamp(24px,3.2vw,32px);">Common Questions</h2>
     </div>
     <div class="bc-faq-list">
       <div class="bc-faq-item"><button class="bc-faq-q" type="button">Can I book even if my SIM doesn't have voice recharge? <i data-lucide="chevron-down"></i></button><div class="bc-faq-a">Yes! Simply tap WhatsApp Book or message/WhatsApp Call +91 75976 92374 using mobile data or station Wi-Fi—our dispatch confirms right on WhatsApp.</div></div>
-      <div class="bc-faq-item"><button class="bc-faq-q" type="button">How do I track my booking status online? <i data-lucide="chevron-down"></i></button><div class="bc-faq-a">Open Book Cab &rarr; Track Booking, enter your 10-digit phone number, and view live Pending / Confirmed status directly from our database.</div></div>
+      <div class="bc-faq-item"><button class="bc-faq-q" type="button">How do I track my booking status online? <i data-lucide="chevron-down"></i></button><div class="bc-faq-a">Open Track Ride, enter your 10-digit phone number, and view live Pending / Confirmed status directly from our database.</div></div>
       <div class="bc-faq-item"><button class="bc-faq-q" type="button">Do you provide same-day waiting at Mehndipur Balaji or Abhaneri? <i data-lucide="chevron-down"></i></button><div class="bc-faq-a">Yes. Select Same-Day Return or pick one of our Darshan/Heritage Packages—our driver waits comfortably while your family completes darshan.</div></div>
     </div>
   </div>
