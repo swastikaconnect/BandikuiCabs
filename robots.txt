@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://swastikaconnect.github.io/BandikuiCabs/sitemap.xml

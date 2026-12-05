@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#EA580C" />
+  <title>Travel Blog & Guides | BandikuiCabs</title>
+  <meta name="description" content="Read BandikuiCabs travel guides, routes, fares, and temple tour tips around Bandikui, Dausa, and Rajasthan." />
+  <link rel="canonical" href="https://swastikaconnect.github.io/BandikuiCabs/p/blog.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://swastikaconnect.github.io/BandikuiCabs/p/blog.html" />
+  <meta property="og:title" content="Travel Blog & Guides | BandikuiCabs" />
+  <meta property="og:description" content="Read BandikuiCabs travel guides, routes, fares, and temple tour tips around Bandikui, Dausa, and Rajasthan." />
+  <link rel="icon" href="https://blogger.googleusercontent.com/img/a/AVvXsEhJmeQYJav-6alqIxc2hdFsGPKkCmtrgeE_RZ-sCVaTUIY_IHuSTzzYNVe-s0NCiHeWHHURYA3WK7s0G2G7BMXF1jiMBTOLhavobcXtx5JOAmJKnsHXZE_JMSK8y6bKEODsuncs2w7FEN89h7u0NYCnA4F3uTU_Zedmh6V6sa6qVWTr8GUTUVfVtYZlEoY" type="image/png" />
+  <link rel="apple-touch-icon" href="https://blogger.googleusercontent.com/img/a/AVvXsEhJmeQYJav-6alqIxc2hdFsGPKkCmtrgeE_RZ-sCVaTUIY_IHuSTzzYNVe-s0NCiHeWHHURYA3WK7s0G2G7BMXF1jiMBTOLhavobcXtx5JOAmJKnsHXZE_JMSK8y6bKEODsuncs2w7FEN89h7u0NYCnA4F3uTU_Zedmh6V6sa6qVWTr8GUTUVfVtYZlEoY" />
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@500;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+</head>
+<body class="is-page">
+<header id="global-header">
+  <div id="hc-page">
+    <nav class="hc-nav">
+      <div class="hc-nav-container">
+        <a class="hc-brand" href="../index.html">
+          <div class="hc-brand-icon"><i data-lucide="car-taxi-front"></i></div>
+          <div class="hc-brand-text">Bandikui<span>Cabs</span></div>
+        </a>
+        <div class="hc-nav-links">
+          <a class="hc-nav-link" href="../index.html">Home</a>
+<a class="hc-nav-link" href="../p/book-cab.html">Book A Cab</a>
+<a class="hc-nav-link" href="../p/book-cab.html#track">Track Your Booking</a>
+<a class="hc-nav-link" href="../p/destinations.html">Top Destinations</a>
+<a class="hc-nav-link active" href="../p/blog.html">Read Our Blog</a>
+<a class="hc-nav-link" href="../p/better-alternative-to-ola-uber-in.html">Why BandikuiCabs vs Ola/Uber</a>
+<a class="hc-nav-link" href="../p/about.html">About Us</a>
+<a class="hc-nav-link" href="../p/contact.html">Contact Us</a>
+        </div>
+        <button class="hc-mobile-menu-btn" aria-label="Toggle Menu">
+          <i data-lucide="menu"></i>
+        </button>
+        <div class="hc-mobile-nav" id="hc-mobile-nav">
+          <a href="../index.html">Home</a>
+<a href="../p/book-cab.html">Book A Cab</a>
+<a href="../p/book-cab.html#track">Track Your Booking</a>
+<a href="../p/destinations.html">Top Destinations</a>
+<a href="../p/blog.html">Read Our Blog</a>
+<a href="../p/better-alternative-to-ola-uber-in.html">Why BandikuiCabs vs Ola/Uber</a>
+<a href="../p/about.html">About Us</a>
+<a href="../p/contact.html">Contact Us</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+<main>
+<!--============================================================
+     BANDIKUI CABS &#8212; BLOG PAGE
+     Paste into Blogger &#8594; Pages &#8594; New Page &#8594; HTML mode
+     ============================================================-->
+
+<link href="https://fonts.googleapis.com" rel="preconnect"></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Playfair+Display:wght@700;900&amp;display=swap" rel="stylesheet"></link>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+
+<style>
+/* CSS Reset and Variables */
+#bk-blog *,#bk-blog *::before,#bk-blog *::after{box-sizing:border-box;margin:0;padding:0}
+#bk-blog{
+  --brand:#eab308; /* Yellow-500 */
+  --brand-dark:#ca8a04; /* Yellow-600 */
+  --brand-light:#fef08a; /* Yellow-200 */
+  --border:#E5E7EB;--text:#111827;--text-2:#374151;--text-3:#6B7280;--bg:#F9FAFB;
+  --shadow-lg:0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
+  font-family:'Inter',sans-serif;color:var(--text);background:var(--bg);line-height:1.55;font-size:15px;-webkit-font-smoothing:antialiased;
+}
+#bk-blog a{color:inherit;text-decoration:none}
+@keyframes bkFadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Hero Section */
+#bk-blog .static-hero{background:var(--brand);padding:80px 24px 64px;text-align:center;color:#111827;position:relative;overflow:hidden;border-bottom:1px solid #eab308;}
+#bk-blog .static-hero h1{font-family:'Playfair Display',serif;font-size:clamp(36px,5vw,60px);font-weight:900;margin-bottom:16px;position:relative;z-index:1;letter-spacing:-1px;text-shadow: 0 1px 2px rgba(0,0,0,0.05);}
+#bk-blog .static-hero p{color:#713f12;font-size:18px;max-width:600px;margin:0 auto;position:relative;z-index:1;font-weight:500;}
+
+/* Container & Layout */
+#bk-blog .container{max-width:1400px;margin:0 auto;padding:32px 24px}
+
+/* Controls: Filters & Sorting */
+#bk-blog .controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:32px;}
+#bk-blog .search-wrapper{position:relative;width:100%;max-width:280px;flex-shrink:0;}
+#bk-blog .search-wrapper svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#9ca3af;pointer-events:none;}
+#bk-blog .search-input{width:100%;padding:10px 12px 10px 36px;border:1px solid #E5E7EB;border-radius:8px;background:#fff;font-size:14px;color:#111827;outline:none;transition:all .2s;}
+#bk-blog .search-input:focus{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand-light);}
+#bk-blog .filters-container{display:flex;flex-wrap:wrap;align-items:center;gap:16px;flex:1;}
+#bk-blog .categories-row{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:8px;margin-bottom:-8px;}
+#bk-blog .category-btn{padding:8px 16px;border-radius:99px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all .2s;border:1px solid #E5E7EB;background:#fff;color:#374151;}
+#bk-blog .category-btn.active{background:#111827;color:#fff;border-color:#111827;box-shadow:0 4px 6px -1px rgba(0,0,0,.1);}
+#bk-blog .category-btn:not(.active):hover{background:#fefce8;border-color:#fde047;color:#713f12;}
+#bk-blog .sort-dropdown{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:1px;}
+#bk-blog .sort-select{padding:10px 12px;border:1px solid #E5E7EB;border-radius:8px;background:#fff;font-size:14px;font-weight:500;color:#111827;cursor:pointer;outline:none;}
+#bk-blog .sort-select:focus{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand-light);}
+
+/* Grid & Cards */
+#bk-blog .blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:32px;}
+#bk-blog .blog-card{background:#fff;border:1px solid #f3f4f6;border-radius:16px;overflow:hidden;transition:all .3s ease;display:flex;flex-direction:column;animation:bkFadeUp .5s ease backwards;position:relative;}
+#bk-blog .blog-card:hover{box-shadow:0 25px 50px -12px rgba(234, 179, 8, 0.15);border-color:#fef08a;transform:translateY(-6px)}
+#bk-blog .blog-thumb-wrap{width:100%;aspect-ratio:16/9;background:#f3f4f6;position:relative;overflow:hidden;}
+#bk-blog .blog-thumb-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease-out;}
+#bk-blog .blog-card:hover .blog-thumb-wrap img{transform:scale(1.05);}
+
+/* Badge */
+#bk-blog .cat-badge{position:absolute;top:12px;left:12px;background:rgba(255,255,255,0.9);backdrop-filter:blur(4px);padding:4px 10px;border-radius:6px;font-size:10px;font-weight:700;text-transform:uppercase;color:#111827;letter-spacing:1px;box-shadow:0 1px 3px rgba(0,0,0,0.1);z-index:2;}
+
+/* Card Contents */
+#bk-blog .blog-body{padding:20px;flex:1;display:flex;flex-direction:column;}
+#bk-blog .blog-date{font-size:11px;color:#9ca3af;font-weight:700;margin-bottom:12px;text-transform:uppercase;letter-spacing:1px;display:flex;align-items:center;gap:6px;}
+#bk-blog .blog-date svg{width:14px;height:14px;}
+#bk-blog .blog-title{font-weight:700;font-size:18px;color:var(--text);margin-bottom:10px;line-height:1.4;font-family:'Playfair Display',serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;transition:color .2s;}
+#bk-blog .blog-title a:hover{text-decoration:underline;}
+#bk-blog .blog-card:hover .blog-title{color:var(--brand-dark);}
+#bk-blog .blog-snippet{font-size:13.5px;color:var(--text-3);line-height:1.6;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+
+/* Footer of Card */
+#bk-blog .blog-footer{margin-top:20px;padding-top:16px;border-top:1px solid #f3f4f6;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:10;}
+#bk-blog .blog-readmore{font-size:12px;font-weight:700;color:#111827;background:var(--brand);padding:8px 16px;border-radius:99px;text-transform:uppercase;letter-spacing:.5px;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:all .2s;text-decoration:none;flex:1;min-width:120px;max-width:max-content;}
+#bk-blog .blog-readmore.disabled{background:#f3f4f6;color:#9ca3af;cursor:default;}
+#bk-blog .blog-readmore:not(.disabled):hover{background:#eab308;color:#111827;}
+
+/* Share Buttons */
+#bk-blog .share-btns{display:flex;gap:8px;position:relative;z-index:20;flex:1;justify-content:flex-end;min-width:120px;}
+#bk-blog .share-btn{height:36px;border-radius:99px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:all .2s;text-decoration:none;border:1px solid transparent;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;}
+#bk-blog .share-btn svg{width:14px;height:14px;fill:currentColor;}
+#bk-blog .share-btn.wa{color:#25D366;}
+#bk-blog .share-btn.wa:hover{color:#20BE5B;}
+
+/* Empty State */
+#bk-blog .empty-state{width:100%;padding:100px 20px;text-align:center;background:#fff;border:2px dashed #E5E7EB;border-radius:24px;grid-column:1/-1;}
+#bk-blog .empty-state p{font-size:16px;font-weight:600;color:#6b7280;}
+
+@media (max-width: 768px) {
+  #bk-blog .search-wrapper { max-width: 100%; }
+  #bk-blog .filters-container { flex-wrap: wrap; }
+  #bk-blog .sort-dropdown { margin-left: 0; width: 100%; justify-content: space-between; margin-top: 8px; }
+  #bk-blog .blog-readmore { max-width: none; }
+}
+</style>
+
+<div id="bk-blog">
+  <div class="static-hero">
+    <h1>Bandikui Cabs Blog</h1>
+    <p>Travel guides, local stories, and updates from Bandikui &amp; beyond</p>
+  </div>
+  
+  <div class="container">
+    <div class="controls">
+      <div class="search-wrapper">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" class="search-input" id="bk-search-input" placeholder="Search posts...">
+      </div>
+      <div class="filters-container">
+        <div class="categories-wrapper" style="flex:1; min-width:0;">
+          <div class="categories-row" id="bk-cat-row">
+            <!-- Categories will be rendered here -->
+          </div>
+        </div>
+        <div class="sort-dropdown" style="margin-left:auto; flex-shrink:0;">
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg> Sort by:
+          <select class="sort-select" id="bk-sort-select">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    
+    <div class="blog-grid" id="bk-blog-grid">
+      <div class="empty-state"><p>Loading latest posts...</p></div>
+    </div>
+    <div id="bk-load-more-container" style="display:none; text-align:center; margin-top:40px;">
+      <button id="bk-load-more-btn" style="padding:12px 32px; background:#fff; border:2px solid #E5E7EB; color:#111827; font-weight:700; border-radius:99px; cursor:pointer; transition:all .2s;">Load More Posts</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const SUPABASE_URL = 'https://nzoylzpbmrskhmrkgwxp.supabase.co';
+  const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im56b3lsenBibXJza2htcmtnd3hwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE4NTkzNDQsImV4cCI6MjA5NzQzNTM0NH0.TSxm-Lb_QVQnoKFJn4tRGAUib4Mosiu7xayCbWWeMFs';
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  const BLOGGER_BASE = '../index.html';
+  const MAX_BLOGGER_POSTS = 48;
+  const DEFAULT_IMG = 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&q=80&w=1600';
+
+  let allPosts = [];
+  let currentCategory = 'All';
+  let currentSort = 'newest';
+  let searchQuery = '';
+  let visibleCount = 12;
+
+  async function fetchBloggerPosts(){
+    try{
+      const res = await fetch('../assets/data/posts.json');
+      if(!res.ok) return [];
+      const items = await res.json();
+      return items.map(e => ({
+        title: e.title,
+        snippet: e.snippet || '',
+        link: e.link || '#',
+        thumb: e.thumb || '',
+        dateObj: e.dateISO ? new Date(e.dateISO) : null,
+        dateLabel: e.dateLabel || '',
+        source: 'static',
+        categories: e.categories || []
+      }));
+    }catch(err){
+      console.error('Posts Load Error:', err);
+      return [];
+    }
+  }
+
+  async function fetchManualPosts(){
+    const { data, error } = await sb.from('manual_posts').select('*').order('created_at', { ascending: false });
+    if(error || !data) return [];
+    return data.map(p => {
+      let cats = [];
+      if(p.category) cats = Array.isArray(p.category) ? p.category : p.category.split(',').map(c=>c.trim());
+      else if(p.categories) cats = Array.isArray(p.categories) ? p.categories : p.categories.split(',').map(c=>c.trim());
+      
+      return {
+        title: p.title,
+        snippet: p.snippet || '',
+        link: p.link || '#',
+        thumb: p.thumb || p.image_url || '',
+        dateObj: p.created_at ? new Date(p.created_at) : null,
+        dateLabel: p.post_date || '',
+        source: 'manual',
+        categories: cats
+      }
+    });
+  }
+
+  function renderCategories() {
+    const row = document.getElementById('bk-cat-row');
+    const catSet = new Set();
+    allPosts.forEach(p => p.categories.forEach(c => { if(c) catSet.add(c) }));
+    const uniqueCats = ['All', ...Array.from(catSet)];
+
+    row.innerHTML = uniqueCats.map(cat => 
+      `<button class="category-btn ${cat === currentCategory ? 'active' : ''}" onclick="window.bkSetCategory('${cat.replace(/'/g,"\\'")}')">${cat}</button>`
+    ).join('');
+  }
+
+  window.bkSetCategory = function(cat) {
+    currentCategory = cat;
+    visibleCount = 12;
+    renderCategories();
+    renderGrid();
+  }
+
+  document.getElementById('bk-sort-select').addEventListener('change', function(e){
+    currentSort = e.target.value;
+    visibleCount = 12;
+    renderGrid();
+  });
+
+  document.getElementById('bk-search-input').addEventListener('input', function(e){
+    searchQuery = e.target.value.toLowerCase();
+    visibleCount = 12;
+    renderGrid();
+  });
+
+  document.getElementById('bk-load-more-btn').addEventListener('click', function(e){
+    visibleCount += 12;
+    renderGrid();
+  });
+
+  function renderGrid() {
+    const grid = document.getElementById('bk-blog-grid');
+    
+    // Filter
+    let filtered = allPosts.filter(p => currentCategory === 'All' || p.categories.includes(currentCategory));
+    
+    if (searchQuery.trim() !== '') {
+      filtered = filtered.filter(p => 
+        p.title.toLowerCase().includes(searchQuery) || 
+        p.snippet.toLowerCase().includes(searchQuery)
+      );
+    }
+    
+    // Sort
+    filtered.sort((a,b) => {
+      const timeA = a.dateObj ? a.dateObj.getTime() : 0;
+      const timeB = b.dateObj ? b.dateObj.getTime() : 0;
+      return currentSort === 'newest' ? timeB - timeA : timeA - timeB;
+    });
+
+    if(filtered.length === 0){
+      grid.innerHTML = '<div class="empty-state"><p>No blog posts found for this category.</p></div>';
+      document.getElementById('bk-load-more-container').style.display = 'none';
+      return;
+    }
+
+    const currentSlice = filtered.slice(0, visibleCount);
+
+    grid.innerHTML = currentSlice.map((p,i) => {
+      const waLink = "https://api.whatsapp.com/send?text=" + encodeURIComponent("*" + p.title + "*\n\n" + new URL(p.link, window.location.href).href);
+      
+      return `
+      <div class="blog-card" style="animation-delay:${Math.min(i*0.05, 0.5)}s">
+        <div class="blog-thumb-wrap">
+          ${p.link !== '#' ? `<a href="${p.link}" style="position:absolute; inset:0; z-index:10;"><img src="${p.thumb || DEFAULT_IMG}" loading="lazy" alt=""/></a>` : `<img src="${p.thumb || DEFAULT_IMG}" loading="lazy" alt=""/>`}
+          ${p.categories && p.categories[0] ? `<div class="cat-badge pointer-events-none">${p.categories[0]}</div>` : ''}
+        </div>
+        <div class="blog-body">
+          ${p.dateLabel ? `<div class="blog-date">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            ${p.dateLabel}
+          </div>` : ''}
+          <div class="blog-title">
+            ${p.link !== '#' ? `<a href="${p.link}" style="text-decoration:none; color:inherit; pointer-events:auto;" onmouseover="this.style.textDecoration='underline';" onmouseout="this.style.textDecoration='none';">${p.title}</a>` : p.title}
+          </div>
+          <div class="blog-snippet">${p.snippet}${p.snippet.length >= 150 ? '...' : ''}</div>
+          
+          <div class="blog-footer">
+            ${p.link !== '#' ? `
+            <a href="${p.link}" class="blog-readmore">Read Post 
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            ` : `
+            <div class="blog-readmore">Read Post 
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </div>
+            `}
+            ${p.link !== '#' ? `
+            <div class="share-btns">
+              <a href="${waLink}" target="_blank" class="share-btn wa" title="Share on WhatsApp">
+                <span style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:1px;">Share</span>
+                <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              </a>
+            </div>
+            ` : ''}
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+
+    if (visibleCount < filtered.length) {
+      document.getElementById('bk-load-more-container').style.display = 'block';
+    } else {
+      document.getElementById('bk-load-more-container').style.display = 'none';
+    }
+  }
+
+  async function init() {
+    const [bPosts, mPosts] = await Promise.all([fetchBloggerPosts(), fetchManualPosts()]);
+    allPosts = [...bPosts, ...mPosts];
+    renderCategories();
+    renderGrid();
+  }
+
+  init();
+})();
+</script>
+</main>
+<div id="hc-page">
+  <footer class="hc-footer">
+    <div class="hc-footer-inner">
+      <div>
+        <div class="hc-f-brand">
+          <div class="hc-brand-icon" style="padding:6px;border-radius:6px;background:#eab308;color:#111827"><i data-lucide="car-taxi-front" style="width:18px;height:18px"></i></div>
+          <span>Bandikui<span>Cabs</span></span>
+        </div>
+        <p class="hc-f-p">Premium cab booking service providing instant 10-minute arrivals, outstation travel, and local rides with top-tier comfort and safety.</p>
+        <div style="margin-top:20px;font-size:14px">
+          <div style="color:#6b7280;margin-bottom:4px">Founder &amp; CEO</div>
+          <div style="color:#fff;font-weight:600;font-size:16px">Mr. Nirmal Sharma</div>
+        </div>
+      </div>
+      <div>
+        <h4 class="hc-footer-title">Quick Links</h4>
+        <ul class="hc-f-links">
+          <li><a href="../p/book-cab.html">Book Cab</a></li>
+          <li><a href="../p/destinations.html">Destinations</a></li>
+          <li><a href="../p/blog.html">Blog</a></li>
+          <li><a href="../p/about.html">About Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="hc-footer-title">Legal</h4>
+        <ul class="hc-f-links">
+          <li><a href="../p/terms.html">Terms of Service</a></li>
+          <li><a href="../p/privacy.html">Privacy Policy</a></li>
+          <li><a href="../p/contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="hc-footer-title">Contact Us</h4>
+        <ul class="hc-f-contact">
+          <li>
+            <a href="tel:+917597692374">
+              <div class="hc-footer-icon"><i data-lucide="phone"></i></div>
+              <span>+91 75976 92374</span>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:nkspandit063@gmail.com">
+              <div class="hc-footer-icon"><i data-lucide="mail"></i></div>
+              <span>nkspandit063@gmail.com</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://maps.app.goo.gl/t37sC3Nw535McnMA7" rel="noopener noreferrer" target="_blank">
+              <div class="hc-footer-icon"><i data-lucide="map-pin"></i></div>
+              <span>Taxi Stand Bandikui</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="hc-footer-bottom">
+      <div>&copy; <span id="hc-year"></span> Bandikui Cabs. All rights reserved.</div>
+      <div>BandikuiCabs &bull; Official GitHub Pages</div>
+    </div>
+  </footer>
+</div>
+<script src="../assets/js/global.js"></script>
+</body>
+</html>

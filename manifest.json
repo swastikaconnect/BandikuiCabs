@@ -1,0 +1,20 @@
+{
+  "name": "BandikuiCabs",
+  "short_name": "BandikuiCabs",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ea580c",
+  "icons": [
+    {
+      "src": "https://blogger.googleusercontent.com/img/a/AVvXsEhJmeQYJav-6alqIxc2hdFsGPKkCmtrgeE_RZ-sCVaTUIY_IHuSTzzYNVe-s0NCiHeWHHURYA3WK7s0G2G7BMXF1jiMBTOLhavobcXtx5JOAmJKnsHXZE_JMSK8y6bKEODsuncs2w7FEN89h7u0NYCnA4F3uTU_Zedmh6V6sa6qVWTr8GUTUVfVtYZlEoY",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://blogger.googleusercontent.com/img/a/AVvXsEhJmeQYJav-6alqIxc2hdFsGPKkCmtrgeE_RZ-sCVaTUIY_IHuSTzzYNVe-s0NCiHeWHHURYA3WK7s0G2G7BMXF1jiMBTOLhavobcXtx5JOAmJKnsHXZE_JMSK8y6bKEODsuncs2w7FEN89h7u0NYCnA4F3uTU_Zedmh6V6sa6qVWTr8GUTUVfVtYZlEoY",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
