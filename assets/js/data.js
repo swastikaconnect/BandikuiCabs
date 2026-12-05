@@ -4,7 +4,7 @@ window.BC_DATA = {
   phoneDisplay: "+91 75976 92374",
   phoneRaw: "7597692374",
   whatsapp: "917597692374",
-  email: "swastika.connect@gmail.com",
+  email: "nkspandit063@gmail.com",
   address: "Near Railway Station & Taxi Stand, Bandikui, Dausa, Rajasthan 303313",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Bandikui+Railway+Station+Rajasthan+303313",
 
@@ -60,6 +60,41 @@ window.BC_DATA = {
       minFare: 1500,
       img: "assets/img/fleet-tempo.jpg",
       bestFor: "Large family yatras, wedding guest shuttles & group tours."
+    }
+  ],
+
+  packages: [
+    {
+      id: 1,
+      name: "Balaji Darshan",
+      route: "Bandikui → Mehndipur Balaji → Bandikui",
+      km: 110,
+      hours: "4–5 hrs",
+      popular: true
+    },
+    {
+      id: 2,
+      name: "Heritage Circuit",
+      route: "Bandikui → Abhaneri → Mehndipur Balaji → Bandikui",
+      km: 150,
+      hours: "6–7 hrs",
+      popular: true
+    },
+    {
+      id: 3,
+      name: "Abhaneri Day Trip",
+      route: "Bandikui → Abhaneri → Bhandarej → Bandikui",
+      km: 70,
+      hours: "3–4 hrs",
+      popular: false
+    },
+    {
+      id: 4,
+      name: "Bhangarh & Sariska",
+      route: "Bandikui → Bhangarh → Sariska → Bandikui",
+      km: 200,
+      hours: "8–9 hrs",
+      popular: false
     }
   ],
 
@@ -197,103 +232,19 @@ window.BC_DATA = {
   ],
 
   guides: [
-    {
-      slug: "mehndipur-balaji-cab-guide.html",
-      title: "Bandikui to Mehndipur Balaji Cab Guide: Timings, Distance & Return Fares",
-      category: "Pilgrimage",
-      readTime: "4 min read",
-      excerpt: "Station exit tips, early-morning aarti timings, waiting packages, and round-trip fares from Bandikui Junction."
-    },
-    {
-      slug: "abhaneri-bhangarh-day-tour.html",
-      title: "Abhaneri Chand Baori & Bhangarh Fort One-Day Cab Itinerary",
-      category: "Heritage",
-      readTime: "5 min read",
-      excerpt: "Combine Rajasthan's deepest geometric stepwell at Abhaneri with Bhangarh Fort in one smooth loop."
-    },
-    {
-      slug: "khatu-shyam-ji-yatra-from-bandikui.html",
-      title: "Bandikui to Khatu Shyam Ji Taxi Planning & Best Departure Hours",
-      category: "Pilgrimage",
-      readTime: "4 min read",
-      excerpt: "Highway route, Ekadashi crowd timings, and sedan vs Ertiga SUV fare comparison for families."
-    },
-    {
-      slug: "salasar-balaji-khatu-shyam-combo.html",
-      title: "Khatu Shyam Ji & Salasar Balaji Combo Yatra from Bandikui",
-      category: "Pilgrimage",
-      readTime: "5 min read",
-      excerpt: "How to cover both sacred temples comfortably in 1 or 2 days with a dedicated family SUV."
-    },
-    {
-      slug: "narayani-mata-temple-cab-guide.html",
-      title: "Bandikui to Narayani Mata Temple Cab Guide: Route & Hill Tips",
-      category: "Pilgrimage",
-      readTime: "3 min read",
-      excerpt: "56 km scenic drive through Alwar hills with verified local drivers and flexible darshan waiting."
-    },
-    {
-      slug: "sariska-wildlife-cab-tips.html",
-      title: "How to Reach Sariska Tiger Reserve & Pandupol from Bandikui",
-      category: "Wildlife",
-      readTime: "4 min read",
-      excerpt: "Early-morning gate check-in timings, Pandupol Tuesday darshan rules, and station pickup tips."
-    },
-    {
-      slug: "jaipur-delhi-airport-transfers.html",
-      title: "Jaipur (JAI) & Delhi (DEL) Airport Cabs from Bandikui: Fixed Rates",
-      category: "Airport",
-      readTime: "4 min read",
-      excerpt: "Compare NH-21 and Delhi-Mumbai Expressway travel times so you never miss an early flight."
-    },
-    {
-      slug: "jaipur-pink-city-day-tour.html",
-      title: "Bandikui to Jaipur Same-Day Sightseeing: Amber Fort, Hawa Mahal & Markets",
-      category: "Heritage",
-      readTime: "5 min read",
-      excerpt: "Complete 10-hour Jaipur sightseeing plan by private AC Sedan or Ertiga starting from Bandikui."
-    },
-    {
-      slug: "agra-taj-mahal-fatehpur-sikri-tour.html",
-      title: "Bandikui to Agra Taj Mahal & Fatehpur Sikri Day Tour by Cab",
-      category: "Heritage",
-      readTime: "4 min read",
-      excerpt: "Friday closing notice, morning departure schedule, and highway stops along NH-21."
-    },
-    {
-      slug: "ranthambore-national-park-cab.html",
-      title: "Bandikui to Ranthambore Safari Transfers: Routes & Vehicle Options",
-      category: "Wildlife",
-      readTime: "4 min read",
-      excerpt: "Smooth 3-hour cab transfers from Bandikui Junction directly to Ranthambore zone hotels."
-    },
-    {
-      slug: "ajmer-sharif-pushkar-taxi-guide.html",
-      title: "Bandikui to Ajmer Sharif Dargah & Pushkar Lake Cab Guide",
-      category: "Pilgrimage",
-      readTime: "4 min read",
-      excerpt: "Plan a peaceful 1-day or weekend family visit via Jaipur bypass with transparent per-km rates."
-    },
-    {
-      slug: "dausa-bandikui-local-station-cabs.html",
-      title: "Bandikui Local Drops, Hospital Visits & Dausa City Quick Cabs",
-      category: "Travel Tips",
-      readTime: "3 min read",
-      excerpt: "10-minute pickup near Railway Station, Agra Phatak, and Sikandra Road via WhatsApp message."
-    },
-    {
-      slug: "bandikui-wedding-group-tempo-traveller.html",
-      title: "Booking Ertiga SUVs & Tempo Travellers for Bandikui Weddings & Group Yatras",
-      category: "Travel Tips",
-      readTime: "4 min read",
-      excerpt: "How to coordinate multiple station pickups for wedding guests without confusion."
-    },
-    {
-      slug: "local-cabs-vs-ride-apps.html",
-      title: "Why Direct WhatsApp Cabs Beat Surge-Pricing Ride Apps in Bandikui",
-      category: "Travel Tips",
-      readTime: "3 min read",
-      excerpt: "Book even with zero cellular voice balance—direct WhatsApp chat, zero surge, and guaranteed pickups."
-    }
+    { slug: "mehndipur-balaji-cab-guide.html", title: "Bandikui to Mehndipur Balaji Cab Guide: Timings, Distance & Return Fares", category: "Pilgrimage", readTime: "4 min read", excerpt: "Station exit tips, early-morning aarti timings, waiting packages, and round-trip fares from Bandikui Junction." },
+    { slug: "abhaneri-bhangarh-day-tour.html", title: "Abhaneri Chand Baori & Bhangarh Fort One-Day Cab Itinerary", category: "Heritage", readTime: "5 min read", excerpt: "Combine Rajasthan's deepest geometric stepwell at Abhaneri with Bhangarh Fort in one smooth loop." },
+    { slug: "khatu-shyam-ji-yatra-from-bandikui.html", title: "Bandikui to Khatu Shyam Ji Taxi Planning & Best Departure Hours", category: "Pilgrimage", readTime: "4 min read", excerpt: "Highway route, Ekadashi crowd timings, and sedan vs Ertiga SUV fare comparison for families." },
+    { slug: "salasar-balaji-khatu-shyam-combo.html", title: "Khatu Shyam Ji & Salasar Balaji Combo Yatra from Bandikui", category: "Pilgrimage", readTime: "5 min read", excerpt: "How to cover both sacred temples comfortably in 1 or 2 days with a dedicated family SUV." },
+    { slug: "narayani-mata-temple-cab-guide.html", title: "Bandikui to Narayani Mata Temple Cab Guide: Route & Hill Tips", category: "Pilgrimage", readTime: "3 min read", excerpt: "56 km scenic drive through Alwar hills with verified local drivers and flexible darshan waiting." },
+    { slug: "sariska-wildlife-cab-tips.html", title: "How to Reach Sariska Tiger Reserve & Pandupol from Bandikui", category: "Wildlife", readTime: "4 min read", excerpt: "Early-morning gate check-in timings, Pandupol Tuesday darshan rules, and station pickup tips." },
+    { slug: "jaipur-delhi-airport-transfers.html", title: "Jaipur (JAI) & Delhi (DEL) Airport Cabs from Bandikui: Fixed Rates", category: "Airport", readTime: "4 min read", excerpt: "Compare NH-21 and Delhi-Mumbai Expressway travel times so you never miss an early flight." },
+    { slug: "jaipur-pink-city-day-tour.html", title: "Bandikui to Jaipur Same-Day Sightseeing: Amber Fort, Hawa Mahal & Markets", category: "Heritage", readTime: "5 min read", excerpt: "Complete 10-hour Jaipur sightseeing plan by private AC Sedan or Ertiga starting from Bandikui." },
+    { slug: "agra-taj-mahal-fatehpur-sikri-tour.html", title: "Bandikui to Agra Taj Mahal & Fatehpur Sikri Day Tour by Cab", category: "Heritage", readTime: "4 min read", excerpt: "Friday closing notice, morning departure schedule, and highway stops along NH-21." },
+    { slug: "ranthambore-national-park-cab.html", title: "Bandikui to Ranthambore Safari Transfers: Routes & Vehicle Options", category: "Wildlife", readTime: "4 min read", excerpt: "Smooth 3-hour cab transfers from Bandikui Junction directly to Ranthambore zone hotels." },
+    { slug: "ajmer-sharif-pushkar-taxi-guide.html", title: "Bandikui to Ajmer Sharif Dargah & Pushkar Lake Cab Guide", category: "Pilgrimage", readTime: "4 min read", excerpt: "Plan a peaceful 1-day or weekend family visit via Jaipur bypass with transparent per-km rates." },
+    { slug: "dausa-bandikui-local-station-cabs.html", title: "Bandikui Local Drops, Hospital Visits & Dausa City Quick Cabs", category: "Travel Tips", readTime: "3 min read", excerpt: "10-minute pickup near Railway Station, Agra Phatak, and Sikandra Road via WhatsApp message." },
+    { slug: "bandikui-wedding-group-tempo-traveller.html", title: "Booking Ertiga SUVs & Tempo Travellers for Bandikui Weddings & Group Yatras", category: "Travel Tips", readTime: "4 min read", excerpt: "How to coordinate multiple station pickups for wedding guests without confusion." },
+    { slug: "local-cabs-vs-ride-apps.html", title: "Why Direct WhatsApp Cabs Beat Surge-Pricing Ride Apps in Bandikui", category: "Travel Tips", readTime: "3 min read", excerpt: "Book even with zero cellular voice balance—direct WhatsApp chat, zero surge, and guaranteed pickups." }
   ]
 };

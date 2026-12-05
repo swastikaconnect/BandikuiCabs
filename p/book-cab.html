@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://nzoylzpbmrskhmrkgwxp.supabase.co; base-uri 'self';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta name="theme-color" content="#F97316" />
-  <title>Book a Cab in Bandikui | BandikuiCabs (bandikuicabs.in)</title>
-  <meta name="description" content="Smart cab booking form for Bandikui Junction, Mehndipur Balaji, Abhaneri, and Jaipur Airport. Instant WhatsApp confirmation on +91 75976 92374." />
+  <meta name="theme-color" content="#FACC15" />
+  <title>Book & Track Cab | BandikuiCabs (BandikuiCabs.in)</title>
+  <meta name="description" content="Book verified cabs in Bandikui with live driver availability, transparent fare estimate, and instant WhatsApp confirmation (+91 75976 92374)." />
   <link rel="canonical" href="https://bandikuicabs.in/p/book-cab.html" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://bandikuicabs.in/p/book-cab.html" />
-  <meta property="og:title" content="Book a Cab in Bandikui | BandikuiCabs (bandikuicabs.in)" />
-  <meta property="og:description" content="Smart cab booking form for Bandikui Junction, Mehndipur Balaji, Abhaneri, and Jaipur Airport. Instant WhatsApp confirmation on +91 75976 92374." />
+  <meta property="og:title" content="Book & Track Cab | BandikuiCabs (BandikuiCabs.in)" />
+  <meta property="og:description" content="Book verified cabs in Bandikui with live driver availability, transparent fare estimate, and instant WhatsApp confirmation (+91 75976 92374)." />
   <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
   <link rel="manifest" href="../manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -35,7 +35,7 @@
           <a class="bc-nav-link" href="../p/destinations.html">Destinations</a>
           <a class="bc-nav-link" href="../p/better-alternative-to-ola-uber-in.html">Why Us</a>
           <a class="bc-nav-link" href="../p/blog.html">Travel Guides</a>
-          <a class="bc-nav-link" href="../p/about.html">About</a>
+          <a class="bc-nav-link" href="../p/about.html">About & Vision</a>
           <a class="bc-nav-link" href="../p/contact.html">Contact</a>
     </nav>
     <div class="bc-nav-actions">
@@ -55,196 +55,177 @@
       <a class="" href="../p/destinations.html">Destinations</a>
       <a class="" href="../p/better-alternative-to-ola-uber-in.html">Why Us</a>
       <a class="" href="../p/blog.html">Travel Guides</a>
-      <a class="" href="../p/about.html">About</a>
+      <a class="" href="../p/about.html">About & Vision</a>
       <a class="" href="../p/contact.html">Contact</a>
   <a class="bc-mobile-cta" href="https://wa.me/917597692374?text=Namaste%20BandikuiCabs%21%20Mujhe%20cab%20book%20karni%20hai%20/%20fare%20jaanna%20hai." target="_blank" rel="noopener noreferrer">WhatsApp Message / WA Call</a>
 </div>
 <main>
 
 <section class="bc-page-hero">
-  <h1>Smart Cab Booking Form</h1>
-  <p>Common-sense booking tailored for Bandikui station pickups, temple waiting, and outstation trips. Confirmed directly on WhatsApp (+91 75976 92374).</p>
+  <h1>Book &amp; Track Your Bandikui Cab</h1>
+  <p>Select your route, vehicle class, or live driver—save to our live dispatch database and confirm instantly on WhatsApp (+91 75976 92374).</p>
 </section>
-<div class="bc-book-shell">
+<div class="bc-book-layout">
   <div class="bc-seg-tabs">
     <button class="bc-seg-btn active" id="tab-btn-new" type="button">Book a Cab</button>
-    <button class="bc-seg-btn" id="tab-btn-track" type="button">My Saved Slips</button>
+    <button class="bc-seg-btn" id="tab-btn-track" type="button">Track Booking</button>
   </div>
 
-  <div class="bc-book-card" id="panel-new">
-    <div class="bc-callout" style="margin-top:0;">
-      &#128172; <strong>WhatsApp-First Confirmation:</strong> No cellular voice recharge needed—your trip slip opens straight on WhatsApp (+91 75976 92374). Zero advance payment!
-    </div>
-
-    <div id="bk-confirmed-box" style="display:none;background:#f0fdf4;border:1.5px solid #16a34a;border-radius:14px;padding:18px;margin-bottom:20px;">
-      <div style="font-weight:800;font-size:17px;color:#14532d;margin-bottom:5px;">Booking Slip Ready (<span id="bk-ref-code">BC-0000</span>)</div>
-      <p style="font-size:14px;color:#166534;margin-bottom:12px;">Saved on this device. Tap below if WhatsApp didn't open automatically:</p>
-      <a class="bc-btn bc-btn-wa" id="bk-wa-send-btn" href="#" target="_blank" rel="noopener noreferrer" style="padding:10px 18px;font-size:14px;">Send on WhatsApp Now</a>
-    </div>
-
-    <form id="bk-booking-form">
-      <div style="margin-bottom:18px;">
-        <label style="display:block;font-size:13px;font-weight:700;margin-bottom:8px;">1. Kab Chahiye? (Pickup Timing)</label>
-        <div class="bc-choice-grid">
-          <button type="button" class="bc-choice-card selected" data-ride-mode="instant">
-            <strong>Abhi / Urgent (10–15 Min)</strong>
-            <span>Nearest Bandikui cab dispatched</span>
-          </button>
-          <button type="button" class="bc-choice-card" data-ride-mode="scheduled">
-            <strong>Advance / Train Time</strong>
-            <span>Choose exact date &amp; 12-hr time</span>
-          </button>
-        </div>
+  <div id="panel-new" class="bc-book-grid">
+    <div class="bc-book-card">
+      <div id="bk-confirmed-box" style="display:none;background:#f0fdf4;border:1.5px solid #16a34a;border-radius:14px;padding:18px;margin-bottom:20px;">
+        <div style="font-weight:800;font-size:17px;color:#14532d;margin-bottom:5px;">Booking Created (<span id="bk-ref-code">BC-0000</span>)</div>
+        <p style="font-size:14px;color:#166534;margin-bottom:12px;">Your booking has been saved. Tap below if WhatsApp didn't open automatically:</p>
+        <a class="bc-btn bc-btn-wa" id="bk-wa-send-btn" href="#" target="_blank" rel="noopener noreferrer" style="padding:10px 18px;font-size:14px;">Open in WhatsApp</a>
       </div>
 
-      <div class="bc-grid-2" id="bk-schedule-fields" style="display:none;margin-bottom:14px;">
-        <div class="bc-form-group"><label for="bk-date">Pickup Date</label><input class="bc-input" id="bk-date" type="date" /></div>
+      <form id="bk-booking-form">
+        <div style="margin-bottom:18px;">
+          <label style="display:block;font-size:13px;font-weight:700;margin-bottom:8px;">1. Pickup Timing</label>
+          <div class="bc-choice-grid">
+            <button type="button" class="bc-choice-card selected" data-ride-mode="instant"><strong>Instant (10–15 Min)</strong><span>Immediate Bandikui dispatch</span></button>
+            <button type="button" class="bc-choice-card" data-ride-mode="scheduled"><strong>Schedule Ahead</strong><span>Pick date &amp; 12-hr time</span></button>
+          </div>
+        </div>
+
+        <div class="bc-grid-2" id="bk-schedule-fields" style="display:none;margin-bottom:14px;">
+          <div class="bc-form-group"><label for="bk-date">Pickup Date</label><input class="bc-input" id="bk-date" type="date" /></div>
+          <div class="bc-form-group">
+            <label>Pickup Time (AM / PM)</label>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
+              <select class="bc-select" id="bk-hour" style="padding:11px 6px;"><option>01</option><option>02</option><option>03</option><option>04</option><option>05</option><option>06</option><option>07</option><option selected>08</option><option>09</option><option>10</option><option>11</option><option>12</option></select>
+              <select class="bc-select" id="bk-min" style="padding:11px 6px;"><option selected>00</option><option>15</option><option>30</option><option>45</option></select>
+              <select class="bc-select" id="bk-ampm" style="padding:11px 6px;"><option selected>AM</option><option>PM</option></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="bc-grid-2">
+          <div class="bc-form-group"><label for="bk-name">Passenger Name *</label><input class="bc-input" id="bk-name" placeholder="e.g. Amit Sharma" maxlength="60" required /></div>
+          <div class="bc-form-group"><label for="bk-phone">WhatsApp / Mobile Number *</label><input class="bc-input" id="bk-phone" type="tel" maxlength="13" placeholder="10-digit WhatsApp number" required /></div>
+        </div>
+
         <div class="bc-form-group">
-          <label>Pickup Time (AM / PM)</label>
-          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
-            <select class="bc-select" id="bk-hour" style="padding:11px 6px;">
-              <option>01</option><option>02</option><option>03</option><option>04</option><option>05</option><option>06</option>
-              <option>07</option><option selected>08</option><option>09</option><option>10</option><option>11</option><option>12</option>
+          <label for="bk-pickup">Pickup Point *</label>
+          <input class="bc-input" id="bk-pickup" value="Bandikui Railway Station (Main Gate)" maxlength="120" required />
+          <div class="bc-preset-row">
+            <button type="button" class="bc-preset-pill" data-pickup-preset="Bandikui Railway Station (Main Gate)">Railway Station Gate</button>
+            <button type="button" class="bc-preset-pill" data-pickup-preset="Bandikui Taxi Stand">Taxi Stand</button>
+            <button type="button" class="bc-preset-pill" data-pickup-preset="Agra Phatak / Sikandra Road, Bandikui">Agra Phatak</button>
+            <button type="button" class="bc-preset-pill" data-pickup-preset="Baswa Road / Bus Stand, Bandikui">Bus Stand</button>
+          </div>
+        </div>
+
+        <div class="bc-grid-2">
+          <div class="bc-form-group" id="bk-train-wrap">
+            <label for="bk-train">Train No. / Name (Optional)</label>
+            <input class="bc-input" id="bk-train" placeholder="e.g. 12915 Ashram Exp" maxlength="50" />
+          </div>
+          <div class="bc-form-group">
+            <label for="bk-dest">Destination *</label>
+            <input class="bc-input" id="bk-dest" list="bk-dest-options" placeholder="Type or choose destination" maxlength="120" required />
+            <datalist id="bk-dest-options"></datalist>
+          </div>
+        </div>
+
+        <div style="margin-bottom:16px;">
+          <label style="display:block;font-size:13px;font-weight:700;margin-bottom:8px;">Trip Type</label>
+          <div class="bc-choice-grid">
+            <button type="button" class="bc-choice-card selected" data-trip-type="sameday"><strong>Same-Day Return</strong><span>Darshan/work &amp; return</span></button>
+            <button type="button" class="bc-choice-card" data-trip-type="oneway"><strong>One-Way Drop</strong><span>Drop only</span></button>
+            <button type="button" class="bc-choice-card" data-trip-type="multiday"><strong>Multi-Day Tour</strong><span>2+ days trip</span></button>
+          </div>
+        </div>
+
+        <div class="bc-grid-2" style="margin-bottom:14px;">
+          <div class="bc-form-group" id="bk-wait-wrap">
+            <label for="bk-wait">Waiting Duration at Destination</label>
+            <select class="bc-select" id="bk-wait">
+              <option value="1–2 Hours">1–2 Hours</option>
+              <option value="3–4 Hours" selected>3–4 Hours (Darshan + Sightseeing)</option>
+              <option value="5–6 Hours">5–6 Hours</option>
+              <option value="Full Day (Up to 10 hrs)">Full Day (Up to 10 hrs)</option>
             </select>
-            <select class="bc-select" id="bk-min" style="padding:11px 6px;">
-              <option selected>00</option><option>15</option><option>30</option><option>45</option>
+          </div>
+          <div class="bc-form-group" id="bk-return-wrap" style="display:none;">
+            <label for="bk-return-date">Return Date</label>
+            <input class="bc-input" id="bk-return-date" type="date" />
+          </div>
+          <div class="bc-form-group">
+            <label>Cabin Preference</label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <button type="button" class="bc-choice-card selected" data-ac-pref="ac" style="padding:10px;"><strong>With AC</strong><span>Cool</span></button>
+              <button type="button" class="bc-choice-card" data-ac-pref="nonac" style="padding:10px;"><strong>Non-AC</strong><span>Economy</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bc-grid-2">
+          <div class="bc-form-group">
+            <label for="bk-pax">Passengers</label>
+            <select class="bc-select" id="bk-pax">
+              <option value="1">1 Passenger</option><option value="2" selected>2 Passengers</option><option value="3">3 Passengers</option><option value="4">4 Passengers</option>
+              <option value="5">5 Passengers (SUV)</option><option value="6">6 Passengers (SUV)</option><option value="7">7 Passengers (SUV)</option>
+              <option value="10">8–12 Passengers (Traveller)</option><option value="15">13–17 Passengers (Traveller)</option>
             </select>
-            <select class="bc-select" id="bk-ampm" style="padding:11px 6px;">
-              <option selected>AM</option><option>PM</option>
+          </div>
+          <div class="bc-form-group">
+            <label for="bk-bags">Luggage</label>
+            <select class="bc-select" id="bk-bags">
+              <option value="Light (1–2 bags)">Light (1–2 bags)</option>
+              <option value="Medium (2–3 suitcases)" selected>Medium (2–3 suitcases)</option>
+              <option value="Heavy (4+ suitcases)">Heavy (4+ suitcases)</option>
             </select>
           </div>
         </div>
-      </div>
 
-      <div class="bc-grid-2">
-        <div class="bc-form-group"><label for="bk-name">Passenger Name *</label><input class="bc-input" id="bk-name" placeholder="e.g. Amit Sharma" maxlength="60" required /></div>
-        <div class="bc-form-group"><label for="bk-phone">WhatsApp / Mobile Number *</label><input class="bc-input" id="bk-phone" type="tel" maxlength="13" placeholder="10-digit WhatsApp number" required /></div>
-      </div>
-
-      <div class="bc-form-group">
-        <label for="bk-pickup">Pickup Point *</label>
-        <input class="bc-input" id="bk-pickup" value="Bandikui Railway Station (Main Gate)" maxlength="120" required />
-        <div class="bc-preset-row">
-          <button type="button" class="bc-preset-pill" data-pickup-preset="Bandikui Railway Station (Main Gate)">Railway Station Gate</button>
-          <button type="button" class="bc-preset-pill" data-pickup-preset="Bandikui Taxi Stand">Taxi Stand</button>
-          <button type="button" class="bc-preset-pill" data-pickup-preset="Agra Phatak / Sikandra Road, Bandikui">Agra Phatak</button>
-          <button type="button" class="bc-preset-pill" data-pickup-preset="Baswa Road / Bus Stand, Bandikui">Bus Stand</button>
+        <div style="margin-bottom:14px;">
+          <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">Vehicle Class</label>
+          <div id="bk-pax-hint" style="font-size:12.5px;font-weight:700;color:#16a34a;margin-bottom:8px;"></div>
+          <div class="bc-choice-grid" id="bk-fleet-grid"></div>
         </div>
-      </div>
 
-      <div class="bc-grid-2">
-        <div class="bc-form-group" id="bk-train-wrap">
-          <label for="bk-train">Train No. / Name (Helps us track delays)</label>
-          <input class="bc-input" id="bk-train" placeholder="e.g. 12915 Ashram Exp (Optional)" maxlength="50" />
+        <div style="margin-bottom:16px;">
+          <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">Choose Driver / Vehicle (Live Fleet)</label>
+          <div class="bc-choice-grid" id="bk-driver-grid"><div style="font-size:13px;color:#64748b;">Loading live drivers...</div></div>
         </div>
+
         <div class="bc-form-group">
-          <label for="bk-dest">Where To? (Destination) *</label>
-          <input class="bc-input" id="bk-dest" list="bk-dest-options" placeholder="Type or select destination" maxlength="120" required />
-          <datalist id="bk-dest-options"></datalist>
+          <label for="bk-notes">Extra Stops or Notes (Optional)</label>
+          <input class="bc-input" id="bk-notes" placeholder="e.g. Stop at Abhaneri stepwell on return" maxlength="140" />
         </div>
-      </div>
 
-      <div style="margin-bottom:16px;">
-        <label style="display:block;font-size:13px;font-weight:700;margin-bottom:8px;">Trip Plan</label>
-        <div class="bc-choice-grid">
-          <button type="button" class="bc-choice-card selected" data-trip-type="sameday">
-            <strong>Same-Day Return</strong>
-            <span>Darshan/work &amp; return same day</span>
-          </button>
-          <button type="button" class="bc-choice-card" data-trip-type="oneway">
-            <strong>One-Way Drop</strong>
-            <span>Drop only (e.g. Airport)</span>
-          </button>
-          <button type="button" class="bc-choice-card" data-trip-type="multiday">
-            <strong>Multi-Day Outstation</strong>
-            <span>2+ days family tour</span>
-          </button>
-        </div>
-      </div>
+        <button type="submit" id="bk-submit-btn" class="bc-btn bc-btn-wa" style="width:100%;padding:15px;font-size:16px;">Confirm Booking &amp; Open WhatsApp &rarr;</button>
+      </form>
+    </div>
 
-      <div class="bc-grid-2" style="margin-bottom:14px;">
-        <div class="bc-form-group" id="bk-wait-wrap">
-          <label for="bk-wait">Approx. Waiting Time at Destination</label>
-          <select class="bc-select" id="bk-wait">
-            <option value="1–2 Hours">1–2 Hours (Quick Darshan / Work)</option>
-            <option value="3–4 Hours" selected>3–4 Hours (Standard Darshan + Sightseeing)</option>
-            <option value="5–6 Hours">5–6 Hours (Combined Tour)</option>
-            <option value="Full Day (Up to 10 hrs)">Full Day (Up to 10 hrs)</option>
-          </select>
-        </div>
-        <div class="bc-form-group" id="bk-return-wrap" style="display:none;">
-          <label for="bk-return-date">Approx. Return Date</label>
-          <input class="bc-input" id="bk-return-date" type="date" />
-        </div>
-        <div class="bc-form-group">
-          <label>AC Preference</label>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-            <button type="button" class="bc-choice-card selected" data-ac-pref="ac" style="padding:10px;"><strong>With AC</strong><span>Cool Cabin</span></button>
-            <button type="button" class="bc-choice-card" data-ac-pref="nonac" style="padding:10px;"><strong>Non-AC</strong><span>Economy</span></button>
-          </div>
-        </div>
+    <!-- Right Sticky Summary Card -->
+    <aside class="bc-book-card bc-sticky-summary">
+      <div style="font-size:12px;font-weight:800;text-transform:uppercase;color:#a16207;margin-bottom:6px;">Live Ride Summary</div>
+      <h3 id="bk-sum-route" style="font-size:19px;margin-bottom:12px;">Bandikui &rarr; Destination</h3>
+      <div style="font-size:13.5px;color:#334155;display:grid;gap:8px;padding:14px 0;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0;margin-bottom:14px;">
+        <div><strong>Vehicle:</strong> <span id="bk-sum-vehicle">Sedan (AC)</span></div>
+        <div><strong>Schedule:</strong> <span id="bk-sum-timing">Urgent • Same-Day Return</span></div>
       </div>
-
-      <div class="bc-grid-2">
-        <div class="bc-form-group">
-          <label for="bk-pax">Total Passengers (Adults + Kids)</label>
-          <select class="bc-select" id="bk-pax">
-            <option value="1">1 Passenger</option>
-            <option value="2" selected>2 Passengers</option>
-            <option value="3">3 Passengers</option>
-            <option value="4">4 Passengers</option>
-            <option value="5">5 Passengers (SUV Recommended)</option>
-            <option value="6">6 Passengers (SUV Recommended)</option>
-            <option value="7">7 Passengers (SUV Recommended)</option>
-            <option value="10">8–12 Passengers (Tempo Traveller)</option>
-            <option value="15">13–17 Passengers (Tempo Traveller)</option>
-          </select>
-        </div>
-        <div class="bc-form-group">
-          <label for="bk-bags">Luggage / Suitcases</label>
-          <select class="bc-select" id="bk-bags">
-            <option value="Light (1–2 small bags)">Light (1–2 small bags)</option>
-            <option value="Medium (2–3 suitcases)" selected>Medium (2–3 suitcases)</option>
-            <option value="Heavy (4+ suitcases)">Heavy (4+ suitcases / Carrier needed)</option>
-          </select>
-        </div>
+      <div style="background:#fefce8;border:1.5px solid #fde047;border-radius:14px;padding:14px;margin-bottom:14px;">
+        <div style="font-size:11.5px;font-weight:700;color:#a16207;text-transform:uppercase;">Estimated Fare</div>
+        <strong id="bk-est-fare" style="font-family:'Space Grotesk',sans-serif;font-size:28px;color:#0d1321;">Rs.--</strong>
+        <div id="bk-est-note" style="font-size:12px;color:#475569;margin-top:3px;">Select destination to calculate</div>
       </div>
-
-      <div style="margin-bottom:14px;">
-        <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">Choose Vehicle Category</label>
-        <div id="bk-pax-hint" style="font-size:12.5px;font-weight:700;color:#16a34a;margin-bottom:8px;"></div>
-        <div class="bc-choice-grid" id="bk-fleet-grid"></div>
+      <div class="bc-callout" style="margin:0;">
+        &#9989; Zero advance payment<br />
+        &#128172; WhatsApp confirmation on +91 75976 92374<br />
+        &#9993;&#65039; Support: nkspandit063@gmail.com
       </div>
-
-      <div style="margin-bottom:16px;">
-        <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">Preferred Driver / Vehicle (Live Fleet)</label>
-        <div class="bc-choice-grid" id="bk-driver-grid">
-          <div style="font-size:13px;color:#64748b;">Loading live fleet...</div>
-        </div>
-      </div>
-
-      <div class="bc-form-group">
-        <label for="bk-notes">Any Stop or Special Note (Optional)</label>
-        <input class="bc-input" id="bk-notes" placeholder="e.g. Stop at Abhaneri Chand Baori on return, elderly passenger" maxlength="140" />
-      </div>
-
-      <div class="bc-summary-bar">
-        <div>
-          <small>Estimated Fare</small>
-          <strong id="bk-est-fare">Rs.--</strong>
-          <div id="bk-est-note" style="font-size:12px;color:#475569;margin-top:2px;">Select destination to calculate</div>
-        </div>
-        <button type="submit" id="bk-submit-btn" class="bc-btn bc-btn-wa" style="padding:14px 24px;">Confirm &amp; Send via WhatsApp &rarr;</button>
-      </div>
-    </form>
+    </aside>
   </div>
 
-  <div class="bc-book-card" id="panel-track" style="display:none;">
-    <h2 style="font-size:21px;margin-bottom:6px;">My Saved Booking Slips</h2>
-    <p style="font-size:14px;color:#64748b;margin-bottom:14px;">Filter saved slips from this browser or request live update on WhatsApp.</p>
+  <div class="bc-book-card" id="panel-track" style="display:none;max-width:760px;">
+    <h2 style="font-size:22px;margin-bottom:6px;">Track Live Booking Status</h2>
+    <p style="font-size:14px;color:#64748b;margin-bottom:14px;">Enter the 10-digit WhatsApp/mobile number used during booking to check live Pending / Confirmed status or lock in your agreed fare.</p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
-      <input class="bc-input" id="bk-track-phone" type="tel" maxlength="13" placeholder="10-digit mobile (optional)" style="flex:1;min-width:200px;" />
-      <button class="bc-btn bc-btn-cobalt" id="bk-track-btn" type="button">Filter Slips</button>
+      <input class="bc-input" id="bk-track-phone" type="tel" maxlength="13" placeholder="10-digit mobile number" style="flex:1;min-width:200px;" />
+      <button class="bc-btn bc-btn-ink" id="bk-track-btn" type="button">Check Status</button>
     </div>
     <div id="bk-track-results"></div>
   </div>
@@ -258,42 +239,42 @@
           <img src="../assets/img/logo.svg" alt="BandikuiCabs Logo" />
           <div class="bc-brand-name" style="color:#fff;">Bandikui<span>Cabs</span></div>
         </div>
-        <p style="font-size:14px;line-height:1.65;max-width:290px;">
-          Fast, reliable local &amp; outstation cabs in Bandikui. Message or WhatsApp Call anytime—even with zero voice recharge.
+        <p style="font-size:14px;line-height:1.65;max-width:300px;">
+          Bandikui's modern local &amp; outstation mobility platform. Fast 10-minute station pickups, verified drivers, and instant WhatsApp support.
         </p>
       </div>
       <div>
-        <h4>Quick Links</h4>
+        <h4>Services</h4>
         <ul>
           <li><a href="../p/book-cab.html">Book a Cab</a></li>
-          <li><a href="../p/book-cab.html#track">My Saved Slips</a></li>
-          <li><a href="../p/destinations.html">Destinations</a></li>
+          <li><a href="../p/book-cab.html#track">Track My Booking</a></li>
+          <li><a href="../p/destinations.html">Destinations &amp; Packages</a></li>
           <li><a href="../p/bandikui-to-mehandipur-balaji-taxi.html">Mehndipur Balaji Cab</a></li>
         </ul>
       </div>
       <div>
-        <h4>Information</h4>
+        <h4>Company</h4>
         <ul>
+          <li><a href="../p/about.html">About &amp; Vision</a></li>
           <li><a href="../p/better-alternative-to-ola-uber-in.html">Why BandikuiCabs</a></li>
           <li><a href="../p/blog.html">14 Travel Guides</a></li>
-          <li><a href="../p/about.html">About Us</a></li>
           <li><a href="../p/privacy.html">Privacy Policy</a></li>
           <li><a href="../p/terms.html">Terms of Service</a></li>
         </ul>
       </div>
       <div>
-        <h4>WhatsApp First Dispatch</h4>
+        <h4>24/7 WhatsApp Dispatch</h4>
         <ul>
           <li><a href="https://wa.me/917597692374?text=Namaste%20BandikuiCabs%21%20Mujhe%20cab%20book%20karni%20hai%20/%20fare%20jaanna%20hai." target="_blank" rel="noopener noreferrer"><strong>WhatsApp Text / Call: +91 75976 92374</strong></a></li>
-          <li><a href="tel:+917597692374">Voice Call: +91 75976 92374</a></li>
-          <li><a href="mailto:swastika.connect@gmail.com">swastika.connect@gmail.com</a></li>
+          <li><a href="tel:+917597692374">Phone: +91 75976 92374</a></li>
+          <li><a href="mailto:nkspandit063@gmail.com">Email: nkspandit063@gmail.com</a></li>
           <li><a href="https://www.google.com/maps/search/?api=1&query=Bandikui+Railway+Station+Rajasthan+303313" target="_blank" rel="noopener noreferrer">Railway Station &amp; Taxi Stand, Bandikui 303313</a></li>
         </ul>
       </div>
     </div>
     <div class="bc-footer-bottom">
-      <div>&copy; <span id="bc-year"></span> BandikuiCabs (bandikuicabs.in). All rights reserved.</div>
-      <div>WhatsApp Support 24/7 &bull; Zero Surge Pricing</div>
+      <div>&copy; <span id="bc-year"></span> BandikuiCabs (BandikuiCabs.in). All rights reserved.</div>
+      <div>Direct Mobility Platform &bull; Zero Surge Pricing</div>
     </div>
   </div>
 </footer>
@@ -302,13 +283,13 @@
     <i data-lucide="message-circle" style="width:17px;height:17px;"></i>
     WhatsApp Now
   </a>
-  <a class="bc-btn bc-btn-saffron" href="../p/book-cab.html" style="padding:11px 10px;font-size:13.5px;">
+  <a class="bc-btn bc-btn-volt" href="../p/book-cab.html" style="padding:11px 10px;font-size:13.5px;">
     <i data-lucide="car" style="width:17px;height:17px;"></i>
     Book Cab Form
   </a>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="../assets/js/data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="../assets/js/supabase-client.js"></script>
 <script src="../assets/js/global.js"></script>
 <script src="../assets/js/booking.js"></script>

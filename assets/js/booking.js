@@ -4,7 +4,7 @@
   var esc = (window.BC_UTIL && window.BC_UTIL.escapeHtml) || function (s) { return String(s || ""); };
   if (!DATA) return;
 
-  var STORAGE_KEY = "bandikuicabs_bookings_v4";
+  var STORAGE_KEY = "bandikuicabs_bookings_v5";
   var state = {
     rideMode: "instant",
     tripType: "sameday",
@@ -12,6 +12,7 @@
     selectedVehicleId: null,
     ac: true,
     destKm: 0,
+    pkgKm: 0,
     places: DATA.destinations.slice(),
     vehicles: []
   };
@@ -45,6 +46,9 @@
   var elPaxHint = document.getElementById("bk-pax-hint");
   var elEstFare = document.getElementById("bk-est-fare");
   var elEstNote = document.getElementById("bk-est-note");
+  var elSumRoute = document.getElementById("bk-sum-route");
+  var elSumVehicle = document.getElementById("bk-sum-vehicle");
+  var elSumTiming = document.getElementById("bk-sum-timing");
   var elForm = document.getElementById("bk-booking-form");
   var elSubmitBtn = document.getElementById("bk-submit-btn");
   var elConfirmModal = document.getElementById("bk-confirmed-box");
@@ -83,6 +87,7 @@
     btn.addEventListener("click", function () {
       elPickup.value = btn.getAttribute("data-pickup-preset");
       toggleTrainField();
+      updateFareSummary();
     });
   });
 
@@ -91,7 +96,7 @@
     var isStation = p.includes("station") || p.includes("junction") || p.includes("platform");
     if (elTrainWrap) elTrainWrap.style.display = isStation ? "block" : "none";
   }
-  elPickup.addEventListener("input", toggleTrainField);
+  elPickup.addEventListener("input", function () { toggleTrainField(); updateFareSummary(); });
   toggleTrainField();
 
   function recommendedCabForPax(paxCount) {
@@ -188,6 +193,7 @@
   });
 
   function resolveDestinationKm(val) {
+    if (state.pkgKm > 0) return state.pkgKm;
     var q = (val || "").trim().toLowerCase();
     var found = state.places.find(function (d) {
       return String(d.id).toLowerCase() === q ||
@@ -215,9 +221,12 @@
     state.destKm = km;
 
     var tripLabel = state.tripType === "oneway" ? "One-Way Drop" : (state.tripType === "multiday" ? "Multi-Day Outstation" : "Same-Day Return");
+    if (elSumRoute) elSumRoute.textContent = (elPickup.value || "Bandikui") + " → " + (elDest.value || "Choose Destination");
+    if (elSumVehicle) elSumVehicle.textContent = info.name + " (" + (state.ac ? "AC" : "Non-AC") + ")" + (info.driver ? " • " + info.driver.driver : "");
+    if (elSumTiming) elSumTiming.textContent = (state.rideMode === "instant" ? "Urgent (10–15 min)" : "Scheduled") + " • " + tripLabel;
 
     if (km > 0) {
-      var mult = state.tripType === "oneway" ? 1 : 2;
+      var mult = state.pkgKm > 0 ? 1 : (state.tripType === "oneway" ? 1 : 2);
       var total = Math.max(info.minFare, km * mult * info.rate);
       elEstFare.textContent = "Rs." + total.toLocaleString("en-IN");
       elEstNote.textContent = (km * mult) + " km (" + tripLabel + ") @ Rs." + info.rate + "/km • Zero advance needed";
@@ -239,6 +248,7 @@
       state.rideMode = btn.getAttribute("data-ride-mode");
       document.querySelectorAll("[data-ride-mode]").forEach(function (b) { b.classList.toggle("selected", b === btn); });
       elDateRow.style.display = state.rideMode === "scheduled" ? "grid" : "none";
+      updateFareSummary();
     });
   });
 
@@ -261,7 +271,7 @@
     });
   });
 
-  elDest.addEventListener("input", updateFareSummary);
+  elDest.addEventListener("input", function () { state.pkgKm = 0; updateFareSummary(); });
 
   function loadLocalBookings() {
     try {
@@ -327,7 +337,6 @@
     var pickedDriver = info.driver || (state.vehicles[0] || null);
     var refId = "BC-" + Math.floor(1000 + Math.random() * 9000);
 
-    // Save to Supabase bookings table if client is available
     if (sb) {
       try {
         var countCheck = await sb.from("bookings").select("id", { count: "exact", head: true })
@@ -433,7 +442,7 @@
         var res = await sb.from("bookings").select("*").eq("customer_phone", filterPhone).order("created_at", { ascending: false });
         if (!res.error && res.data && res.data.length) {
           elTrackResults.innerHTML = res.data.map(function (x) {
-            var statusColor = x.status === "confirmed" ? "#16a34a" : (x.status === "cancelled" ? "#e11d48" : "#1d4ed8");
+            var statusColor = x.status === "confirmed" ? "#16a34a" : (x.status === "cancelled" ? "#e11d48" : "#2563eb");
             var waMsg = "Namaste BandikuiCabs, checking status for Booking #" + x.id + " (" + x.pickup + " to " + x.destination + ").";
             var waUrl = "https://wa.me/" + DATA.whatsapp + "?text=" + encodeURIComponent(waMsg);
             var fareLockHtml = x.final_fare
@@ -511,16 +520,10 @@
           renderDriverChoices();
         }
         if (res[1] && !res[1].error && res[1].data && res[1].data.length) {
-          // Merge live Supabase places with local fallback catalog
           var seen = {};
           var merged = [];
-          res[1].data.forEach(function (p) {
-            seen[p.name.toLowerCase()] = true;
-            merged.push(p);
-          });
-          DATA.destinations.forEach(function (d) {
-            if (!seen[d.name.toLowerCase()]) merged.push(d);
-          });
+          res[1].data.forEach(function (p) { seen[p.name.toLowerCase()] = true; merged.push(p); });
+          DATA.destinations.forEach(function (d) { if (!seen[d.name.toLowerCase()]) merged.push(d); });
           state.places = merged;
           populateDestinationsDatalist();
         }
@@ -531,6 +534,8 @@
 
     var params = new URLSearchParams(window.location.search);
     var pDest = params.get("dest") || params.get("to");
+    var pPkgKm = parseInt(params.get("pkgKm") || "0", 10) || 0;
+    if (pPkgKm > 0) state.pkgKm = pPkgKm;
     if (pDest) {
       var cleaned = pDest.replace(/^Bandikui to\s+/i, "").trim().slice(0, 120);
       var match = state.places.find(function (d) {

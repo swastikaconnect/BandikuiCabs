@@ -1,5 +1,6 @@
 (function () {
   var DATA = window.BC_DATA || {};
+  var sb = window.BC_SB || null;
   var WA_NUMBER = DATA.whatsapp || "917597692374";
 
   function escapeHtml(str) {
@@ -29,7 +30,6 @@
     if (nav) nav.classList.toggle("scrolled", window.scrollY > 14);
   });
 
-  // Mobile menu drawer
   var menuBtn = document.querySelector(".bc-menu-btn");
   var drawer = document.getElementById("bc-mobile-drawer");
   if (menuBtn && drawer) {
@@ -44,7 +44,6 @@
     });
   }
 
-  // FAQ accordion
   document.querySelectorAll(".bc-faq-q").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var item = btn.closest(".bc-faq-item");
@@ -52,9 +51,37 @@
     });
   });
 
-  // Homepage Hero Quick Fare Calculator
+  // Homepage Ola/Uber/Rapido-style Ride Box + Live Supabase Places & Packages Sync
   var qcForm = document.getElementById("bc-hero-quick-form");
+  var pkgGrid = document.getElementById("bc-packages-grid");
+
+  function renderPackages(list) {
+    if (!pkgGrid) return;
+    pkgGrid.innerHTML = list.map(function (p) {
+      var routeText = String(p.route || "").replace(/7$/, "");
+      var est = Math.max(600, (p.km || 100) * 12);
+      return (
+        '<a class="bc-route-card" href="p/book-cab.html?dest=' + encodeURIComponent(p.name) + '&pkgKm=' + encodeURIComponent(p.km || 0) + '">' +
+          '<div class="bc-route-left">' +
+            '<div class="bc-route-pin"><i data-lucide="compass"></i></div>' +
+            '<div>' +
+              '<div class="bc-route-title">' + escapeHtml(p.name) + (p.popular ? ' <span class="bc-rec-pill">Popular</span>' : '') + '</div>' +
+              '<div class="bc-route-meta">' + escapeHtml(routeText) + ' &bull; ' + escapeHtml(p.km) + ' km &bull; ' + escapeHtml(p.hours) + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="bc-route-price"><strong>From Rs.' + est.toLocaleString("en-IN") + '</strong><span>Select &rarr;</span></div>' +
+        '</a>'
+      );
+    }).join("");
+    if (typeof lucide !== "undefined") lucide.createIcons();
+  }
+
+  if (pkgGrid && DATA.packages) {
+    renderPackages(DATA.packages);
+  }
+
   if (qcForm && DATA.fleet && DATA.destinations) {
+    var modeTabs = document.querySelectorAll(".bc-mode-tab");
     var routeSel = document.getElementById("qc-dest");
     var cabSel = document.getElementById("qc-cab");
     var acSel = document.getElementById("qc-ac");
@@ -64,54 +91,92 @@
     var metaOut = document.getElementById("qc-fare-meta");
     var waBtn = document.getElementById("qc-wa-btn");
 
-    DATA.destinations.forEach(function (d) {
-      var opt = document.createElement("option");
-      opt.value = d.id;
-      opt.textContent = d.name + " (" + d.km + " km)";
-      routeSel.appendChild(opt);
-    });
-    var customOpt = document.createElement("option");
-    customOpt.value = "custom";
-    customOpt.textContent = "Other Location (Get WhatsApp Quote)";
-    routeSel.appendChild(customOpt);
+    var activeMode = "daily";
+    var livePlaces = DATA.destinations.slice();
+    var livePackages = DATA.packages ? DATA.packages.slice() : [];
+
+    function populateDestDropdown() {
+      routeSel.innerHTML = "";
+      if (activeMode === "packages") {
+        livePackages.forEach(function (p) {
+          var opt = document.createElement("option");
+          opt.value = "pkg:" + p.id;
+          opt.textContent = p.name + " (" + p.km + " km • " + p.hours + ")";
+          routeSel.appendChild(opt);
+        });
+      } else {
+        livePlaces.forEach(function (d) {
+          var opt = document.createElement("option");
+          opt.value = String(d.id);
+          opt.textContent = d.name + " (" + d.km + " km)";
+          routeSel.appendChild(opt);
+        });
+      }
+      var customOpt = document.createElement("option");
+      customOpt.value = "custom";
+      customOpt.textContent = "Other Custom Destination (Quote on WhatsApp)";
+      routeSel.appendChild(customOpt);
+    }
 
     function updateQuickFare() {
-      var destObj = DATA.destinations.find(function (d) { return d.id === routeSel.value; });
-      var cabObj = DATA.fleet.find(function (f) { return f.id === cabSel.value; }) || DATA.fleet[0];
+      var cabObj = DATA.fleet.find(function (f) { return f.id === cabSel.value; }) || DATA.fleet[1];
       var isAc = acSel.value === "ac";
-      var isRound = tripSel.value === "round";
       var rate = isAc ? cabObj.acRate : cabObj.nonAcRate;
 
-      if (!destObj) {
+      if (routeSel.value === "custom") {
         fareOut.textContent = "Rs." + rate + "/km";
-        metaOut.textContent = cabObj.shortName + " (" + (isAc ? "AC" : "Non-AC") + ") • Get quote on WhatsApp";
+        metaOut.textContent = cabObj.shortName + " (" + (isAc ? "AC" : "Non-AC") + ") • Get instant quote";
         return;
       }
 
+      if (activeMode === "packages") {
+        var pkg = livePackages.find(function (p) { return "pkg:" + p.id === routeSel.value; });
+        var kmP = pkg ? pkg.km : 110;
+        var estP = Math.max(cabObj.minFare, kmP * rate);
+        fareOut.textContent = "Rs." + estP.toLocaleString("en-IN");
+        metaOut.textContent = kmP + " km Package (" + (pkg ? pkg.hours : "") + ") • " + cabObj.shortName;
+        return;
+      }
+
+      var destObj = livePlaces.find(function (d) { return String(d.id) === routeSel.value; });
+      var isRound = tripSel.value === "round";
       var mult = isRound ? 2 : 1;
-      var est = Math.max(cabObj.minFare, destObj.km * mult * rate);
+      var km = destObj ? destObj.km : 40;
+      var est = Math.max(cabObj.minFare, km * mult * rate);
       fareOut.textContent = "Rs." + est.toLocaleString("en-IN");
-      metaOut.textContent = (destObj.km * mult) + " km " + (isRound ? "round-trip" : "one-way") + " • " + cabObj.shortName + " (" + (isAc ? "AC" : "Non-AC") + ")";
+      metaOut.textContent = (km * mult) + " km " + (isRound ? "Round Trip" : "One-Way") + " • " + cabObj.shortName + " (" + (isAc ? "AC" : "Non-AC") + ")";
     }
+
+    modeTabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        modeTabs.forEach(function (t) { t.classList.remove("active"); });
+        tab.classList.add("active");
+        activeMode = tab.getAttribute("data-mode");
+        if (activeMode === "outstation") tripSel.value = "round";
+        populateDestDropdown();
+        updateQuickFare();
+      });
+    });
+
+    populateDestDropdown();
+    updateQuickFare();
 
     [routeSel, cabSel, acSel, tripSel].forEach(function (el) {
       el.addEventListener("change", updateQuickFare);
     });
-    updateQuickFare();
 
     if (waBtn) {
       waBtn.addEventListener("click", function () {
-        var destObj = DATA.destinations.find(function (d) { return d.id === routeSel.value; });
-        var cabObj = DATA.fleet.find(function (f) { return f.id === cabSel.value; }) || DATA.fleet[0];
+        var cabObj = DATA.fleet.find(function (f) { return f.id === cabSel.value; }) || DATA.fleet[1];
         var pickup = (pickupInput.value || "Bandikui Railway Station").trim().slice(0, 120);
-        var drop = destObj ? destObj.name : "Custom Location";
+        var dropLabel = routeSel.options[routeSel.selectedIndex] ? routeSel.options[routeSel.selectedIndex].textContent : "Custom";
         var msg =
-          "Namaste BandikuiCabs! I want to book / check fare:\n\n" +
+          "Namaste BandikuiCabs! Ride Request:\n\n" +
           "Pickup: " + pickup + "\n" +
-          "Drop: " + drop + "\n" +
-          "Trip: " + (tripSel.value === "round" ? "Same-Day / Round Trip" : "One-Way Drop") + "\n" +
+          "Route / Package: " + dropLabel + "\n" +
+          "Mode: " + (activeMode === "packages" ? "Package" : (tripSel.value === "round" ? "Same-Day / Round Trip" : "One-Way Drop")) + "\n" +
           "Vehicle: " + cabObj.name + " (" + (acSel.value === "ac" ? "AC" : "Non-AC") + ")\n" +
-          "Estimated Fare Shown: " + fareOut.textContent;
+          "Estimated Fare: " + fareOut.textContent;
         window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
       });
     }
@@ -119,15 +184,50 @@
     qcForm.addEventListener("submit", function (e) {
       e.preventDefault();
       var base = qcForm.getAttribute("data-book-url") || "p/book-cab.html";
+      var destParam = routeSel.value;
+      var extraPkgKm = "";
+      if (activeMode === "packages") {
+        var pkg = livePackages.find(function (p) { return "pkg:" + p.id === routeSel.value; });
+        if (pkg) { destParam = pkg.name; extraPkgKm = String(pkg.km); }
+      } else {
+        var dObj = livePlaces.find(function (d) { return String(d.id) === routeSel.value; });
+        if (dObj) destParam = dObj.name;
+      }
       var params = new URLSearchParams({
-        dest: routeSel.value,
+        dest: destParam,
         cab: cabSel.value,
         ac: acSel.value,
         trip: tripSel.value === "round" ? "sameday" : "oneway",
         pickup: (pickupInput.value || "Bandikui Railway Station").trim().slice(0, 120)
       });
+      if (extraPkgKm) params.set("pkgKm", extraPkgKm);
       window.location.href = base + "?" + params.toString();
     });
+
+    if (sb) {
+      Promise.all([
+        sb.from("places").select("*").order("name"),
+        sb.from("packages").select("*").order("id")
+      ]).then(function (results) {
+        if (results[0] && !results[0].error && results[0].data && results[0].data.length) {
+          var seen = {};
+          var merged = [];
+          results[0].data.forEach(function (p) { seen[p.name.toLowerCase()] = true; merged.push(p); });
+          DATA.destinations.forEach(function (d) { if (!seen[d.name.toLowerCase()]) merged.push(d); });
+          livePlaces = merged;
+        }
+        if (results[1] && !results[1].error && results[1].data && results[1].data.length) {
+          livePackages = results[1].data;
+          renderPackages(livePackages);
+        }
+        populateDestDropdown();
+        updateQuickFare();
+      }).catch(function () {});
+    }
+  } else if (sb && pkgGrid) {
+    sb.from("packages").select("*").order("id").then(function (res) {
+      if (res && !res.error && res.data && res.data.length) renderPackages(res.data);
+    }).catch(function () {});
   }
 
   // Floating Bilingual WhatsApp Concierge Widget
@@ -139,7 +239,7 @@
       '<div id="bc-teaser">' +
         '<button id="bc-teaser-close" aria-label="Close hint">&#10005;</button>' +
         '<div id="bc-teaser-avatar">WA</div>' +
-        '<div><p>Message or WhatsApp Call</p><div class="bc-teaser-sub">Online on +91 75976 92374</div></div>' +
+        '<div><p>WhatsApp Text / WA Call</p><div class="bc-teaser-sub">24/7 Dispatch: +91 75976 92374</div></div>' +
       '</div>' +
       '<div id="bc-wa-card" role="dialog" aria-label="BandikuiCabs WhatsApp Assistant">' +
         '<div id="bc-wa-card-head">' +
@@ -148,7 +248,7 @@
           '<div><div style="font-weight:800;font-size:15px;">BandikuiCabs WhatsApp</div><div style="font-size:11px;opacity:.92;">Text or WA Call &bull; +91 75976 92374</div></div>' +
         '</div>' +
         '<div id="bc-lang-select">' +
-          '<p style="text-align:center;font-size:13px;font-weight:700;color:#0f2544;">Select Language / \u092d\u093e\u0937\u093e \u091a\u0941\u0928\u0947\u0902</p>' +
+          '<p style="text-align:center;font-size:13px;font-weight:700;color:#0d1321;">Select Language / \u092d\u093e\u0937\u093e \u091a\u0941\u0928\u0947\u0902</p>' +
           '<button type="button" class="bc-lang-btn" data-lang="en">English</button>' +
           '<button type="button" class="bc-lang-btn" data-lang="hi">\u0939\u093f\u0928\u094d\u0926\u0940</button>' +
         '</div>' +
