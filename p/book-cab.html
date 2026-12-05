@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0F172A" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; connect-src 'self'; frame-ancestors 'none'; base-uri 'self';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#0B1120" />
   <title>Book a Cab in Bandikui | BandikuiCabs</title>
   <meta name="description" content="Book instant or scheduled Hatchbacks, Sedans, SUVs, and Tempo Travellers in Bandikui with upfront per-km fare estimates." />
   <link rel="canonical" href="https://swastikaconnect.github.io/BandikuiCabs/p/book-cab.html" />
@@ -15,7 +17,7 @@
   <link rel="manifest" href="../manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/global.css" />
   <script src="https://unpkg.com/lucide@latest"></script>
   
@@ -74,7 +76,7 @@
       <div style="font-weight:800;font-size:17px;color:#065f46;margin-bottom:6px;">Booking Slip Created (<span id="bk-ref-code">BC-0000</span>)</div>
       <p style="font-size:14px;color:#047857;margin-bottom:14px;">Your booking slip has been saved on this device. Tap below if WhatsApp did not open automatically.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <a class="bc-btn bc-btn-wa" id="bk-wa-send-btn" href="#" target="_blank" rel="noopener" style="padding:10px 18px;font-size:14px;">Open in WhatsApp</a>
+        <a class="bc-btn bc-btn-wa" id="bk-wa-send-btn" href="#" target="_blank" rel="noopener noreferrer" style="padding:10px 18px;font-size:14px;">Open in WhatsApp</a>
         <a class="bc-btn bc-btn-dark" href="tel:+917597692374" style="padding:10px 18px;font-size:14px;">Call +91 75976 92374</a>
       </div>
     </div>
@@ -100,15 +102,15 @@
       </div>
 
       <div class="bc-grid-2">
-        <div class="bc-form-group"><label for="bk-name">Your Full Name *</label><input class="bc-input" id="bk-name" placeholder="e.g. Amit Sharma" required /></div>
+        <div class="bc-form-group"><label for="bk-name">Your Full Name *</label><input class="bc-input" id="bk-name" placeholder="e.g. Amit Sharma" maxlength="60" required /></div>
         <div class="bc-form-group"><label for="bk-phone">10-Digit Mobile Number *</label><input class="bc-input" id="bk-phone" type="tel" maxlength="13" placeholder="e.g. 9876543210" required /></div>
       </div>
 
       <div class="bc-grid-2">
-        <div class="bc-form-group"><label for="bk-pickup">Pickup Location *</label><input class="bc-input" id="bk-pickup" value="Bandikui Railway Station" required /></div>
+        <div class="bc-form-group"><label for="bk-pickup">Pickup Location *</label><input class="bc-input" id="bk-pickup" value="Bandikui Railway Station" maxlength="120" required /></div>
         <div class="bc-form-group">
           <label for="bk-dest">Destination *</label>
-          <input class="bc-input" id="bk-dest" list="bk-dest-options" placeholder="Type or select destination" required />
+          <input class="bc-input" id="bk-dest" list="bk-dest-options" placeholder="Type or select destination" maxlength="120" required />
           <datalist id="bk-dest-options"></datalist>
         </div>
       </div>
@@ -137,7 +139,7 @@
 
       <div class="bc-grid-2">
         <div class="bc-form-group"><label for="bk-pax">Passengers</label><input class="bc-input" id="bk-pax" type="number" min="1" max="17" value="2" /></div>
-        <div class="bc-form-group"><label for="bk-notes">Train No. / Notes (Optional)</label><input class="bc-input" id="bk-notes" placeholder="e.g. Train 12915, Gate 1" /></div>
+        <div class="bc-form-group"><label for="bk-notes">Train No. / Notes (Optional)</label><input class="bc-input" id="bk-notes" placeholder="e.g. Train 12915, Gate 1" maxlength="140" /></div>
       </div>
 
       <div class="bc-summary-bar">
@@ -153,9 +155,9 @@
 
   <div class="bc-book-card" id="panel-track" style="display:none;">
     <h2 style="font-size:22px;margin-bottom:8px;">Track Your Bookings</h2>
-    <p style="font-size:14px;color:#64748b;margin-bottom:16px;">View booking slips saved from this browser or filter by your 10-digit mobile number.</p>
+    <p style="font-size:14px;color:#64748b;margin-bottom:16px;">View booking slips saved on this browser or filter by your 10-digit mobile number.</p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;">
-      <input class="bc-input" id="bk-track-phone" type="tel" placeholder="Enter 10-digit phone (optional)" style="flex:1;min-width:200px;" />
+      <input class="bc-input" id="bk-track-phone" type="tel" maxlength="13" placeholder="Enter 10-digit phone (optional)" style="flex:1;min-width:200px;" />
       <button class="bc-btn bc-btn-dark" id="bk-track-btn" type="button">Search Slips</button>
     </div>
     <div id="bk-track-results"></div>
@@ -197,9 +199,9 @@
         <h4>24/7 Dispatch</h4>
         <ul>
           <li><a href="tel:+917597692374">Call: +91 75976 92374</a></li>
-          <li><a href="https://wa.me/917597692374" target="_blank" rel="noopener">WhatsApp: +91 75976 92374</a></li>
+          <li><a href="https://wa.me/917597692374" target="_blank" rel="noopener noreferrer">WhatsApp: +91 75976 92374</a></li>
           <li><a href="mailto:swastika.connect@gmail.com">swastika.connect@gmail.com</a></li>
-          <li><a href="https://www.google.com/maps/search/?api=1&query=Bandikui+Railway+Station+Rajasthan+303313" target="_blank" rel="noopener">Railway Station &amp; Taxi Stand, Bandikui 303313</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Bandikui+Railway+Station+Rajasthan+303313" target="_blank" rel="noopener noreferrer">Railway Station &amp; Taxi Stand, Bandikui 303313</a></li>
         </ul>
       </div>
     </div>

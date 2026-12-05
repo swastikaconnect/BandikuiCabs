@@ -1,8 +1,9 @@
 (function () {
   var DATA = window.BC_DATA;
+  var esc = (window.BC_UTIL && window.BC_UTIL.escapeHtml) || function (s) { return String(s || ""); };
   if (!DATA) return;
 
-  var STORAGE_KEY = "bandikuicabs_bookings_v2";
+  var STORAGE_KEY = "bandikuicabs_bookings_v3";
   var state = {
     rideMode: "instant",
     tripType: "round",
@@ -48,14 +49,12 @@
   elTabNew.addEventListener("click", function () { switchTab("new"); });
   elTabTrack.addEventListener("click", function () { switchTab("track"); });
 
-  // Populate destination datalist
   DATA.destinations.forEach(function (d) {
     var opt = document.createElement("option");
     opt.value = d.name;
     elDestList.appendChild(opt);
   });
 
-  // Default date = today
   var today = new Date().toISOString().split("T")[0];
   if (elDate) {
     elDate.min = today;
@@ -67,9 +66,9 @@
       var rate = state.ac ? f.acRate : f.nonAcRate;
       var sel = state.cabId === f.id ? "selected" : "";
       return (
-        '<button type="button" class="bc-choice-card ' + sel + '" data-cab="' + f.id + '">' +
-          '<strong>' + f.shortName + '</strong>' +
-          '<span>' + f.seats + ' &bull; Rs.' + rate + '/km</span>' +
+        '<button type="button" class="bc-choice-card ' + sel + '" data-cab="' + esc(f.id) + '">' +
+          '<strong>' + esc(f.shortName) + '</strong>' +
+          '<span>' + esc(f.seats) + ' &bull; Rs.' + rate + '/km</span>' +
         '</button>'
       );
     }).join("");
@@ -86,7 +85,7 @@
   function resolveDestinationKm(val) {
     var q = (val || "").trim().toLowerCase();
     var found = DATA.destinations.find(function (d) {
-      return d.id === q || d.name.toLowerCase() === q || d.name.toLowerCase().includes(q) && q.length >= 4;
+      return d.id === q || d.name.toLowerCase() === q || (d.name.toLowerCase().includes(q) && q.length >= 4);
     });
     return found ? found.km : 0;
   }
@@ -110,7 +109,6 @@
     return 0;
   }
 
-  // Choice toggles
   document.querySelectorAll("[data-ride-mode]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       state.rideMode = btn.getAttribute("data-ride-mode");
@@ -140,16 +138,15 @@
 
   function loadBookings() {
     try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      var raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      return Array.isArray(raw) ? raw : [];
     } catch (e) {
       return [];
     }
   }
 
   function saveBookings(list) {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-    } catch (e) {}
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
   }
 
   function formatWhatsAppSlip(b) {
@@ -171,13 +168,13 @@
 
   elForm.addEventListener("submit", function (e) {
     e.preventDefault();
-    var name = elName.value.trim();
+    var name = elName.value.trim().slice(0, 60);
     var phone = elPhone.value.replace(/\D/g, "").slice(-10);
-    var pickup = elPickup.value.trim();
-    var dest = elDest.value.trim();
+    var pickup = elPickup.value.trim().slice(0, 120);
+    var dest = elDest.value.trim().slice(0, 120);
 
-    if (!name || phone.length < 10 || !pickup || !dest) {
-      alert("Please enter your name, a valid 10-digit mobile number, pickup, and destination.");
+    if (!name || !/^[6-9]\d{9}$/.test(phone) || !pickup || !dest) {
+      alert("Please enter your name, a valid 10-digit Indian mobile number, pickup, and destination.");
       return;
     }
 
@@ -187,6 +184,8 @@
     var scheduleStr = state.rideMode === "scheduled"
       ? ((elDate.value || today) + " at " + (elTime.value || "09:00"))
       : "Instant (Within 10 mins)";
+
+    var paxVal = Math.max(1, Math.min(17, parseInt(elPax.value || "2", 10) || 2));
 
     var booking = {
       id: id,
@@ -200,8 +199,8 @@
       cabId: cab.id,
       cabName: cab.shortName,
       ac: state.ac,
-      passengers: elPax.value || "2",
-      notes: (elNotes.value || "").trim(),
+      passengers: String(paxVal),
+      notes: (elNotes.value || "").trim().slice(0, 140),
       fareText: est ? ("Rs." + est.toLocaleString("en-IN")) : elEstFare.textContent + " (Quote)",
       status: "Requested via WhatsApp",
       createdAt: new Date().toLocaleString("en-IN")
@@ -210,7 +209,7 @@
     var list = loadBookings();
     list.unshift(booking);
     saveBookings(list.slice(0, 20));
-    localStorage.setItem("bc_last_phone", phone);
+    try { localStorage.setItem("bc_last_phone", phone); } catch (e2) {}
     if (elTrackPhone) elTrackPhone.value = phone;
 
     var waUrl = "https://wa.me/" + DATA.whatsapp + "?text=" + encodeURIComponent(formatWhatsAppSlip(booking));
@@ -229,8 +228,8 @@
     if (!matches.length) {
       elTrackResults.innerHTML =
         '<div class="bc-callout">No bookings saved on this device' +
-        (filterPhone ? " for " + filterPhone : "") +
-        '. Submit a booking or message us directly on <a href="https://wa.me/' + DATA.whatsapp + '" target="_blank" style="text-decoration:underline;">WhatsApp (+91 75976 92374)</a>.</div>';
+        (filterPhone ? " for " + esc(filterPhone) : "") +
+        '. Submit a booking or message us directly on <a href="https://wa.me/' + DATA.whatsapp + '" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">WhatsApp (+91 75976 92374)</a>.</div>';
       return;
     }
 
@@ -239,17 +238,17 @@
       return (
         '<div class="bc-booking-slip">' +
           '<div class="bc-slip-head">' +
-            '<strong>' + b.pickup + ' &rarr; ' + b.destination + '</strong>' +
-            '<span class="bc-slip-id">' + b.id + '</span>' +
+            '<strong>' + esc(b.pickup) + ' &rarr; ' + esc(b.destination) + '</strong>' +
+            '<span class="bc-slip-id">' + esc(b.id) + '</span>' +
           '</div>' +
           '<div style="font-size:13.5px;color:#475569;margin-bottom:12px;">' +
-            '<div><strong>Vehicle:</strong> ' + b.cabName + ' (' + (b.ac ? 'AC' : 'Non-AC') + ') &bull; <strong>Est. Fare:</strong> ' + b.fareText + '</div>' +
-            '<div><strong>Schedule:</strong> ' + b.schedule + ' &bull; <strong>Status:</strong> ' + b.status + '</div>' +
-            '<div><strong>Booked:</strong> ' + b.createdAt + '</div>' +
+            '<div><strong>Vehicle:</strong> ' + esc(b.cabName) + ' (' + (b.ac ? 'AC' : 'Non-AC') + ') &bull; <strong>Est. Fare:</strong> ' + esc(b.fareText) + '</div>' +
+            '<div><strong>Schedule:</strong> ' + esc(b.schedule) + ' &bull; <strong>Status:</strong> ' + esc(b.status) + '</div>' +
+            '<div><strong>Booked:</strong> ' + esc(b.createdAt) + '</div>' +
           '</div>' +
           '<div style="display:flex;flex-wrap:wrap;gap:10px;">' +
             '<a class="bc-btn bc-btn-dark" href="tel:+91' + DATA.phoneRaw + '" style="padding:9px 16px;font-size:13px;">Call Dispatch</a>' +
-            '<a class="bc-btn bc-btn-wa" href="' + waUrl + '" target="_blank" rel="noopener" style="padding:9px 16px;font-size:13px;">WhatsApp Update</a>' +
+            '<a class="bc-btn bc-btn-wa" href="' + waUrl + '" target="_blank" rel="noopener noreferrer" style="padding:9px 16px;font-size:13px;">WhatsApp Update</a>' +
           '</div>' +
         '</div>'
       );
@@ -258,17 +257,16 @@
 
   if (elTrackBtn) elTrackBtn.addEventListener("click", renderTrackedBookings);
 
-  // Hydrate from URL params
   var params = new URLSearchParams(window.location.search);
   var pDest = params.get("dest") || params.get("to");
   if (pDest) {
-    var cleaned = pDest.replace(/^Bandikui to\s+/i, "").trim();
+    var cleaned = pDest.replace(/^Bandikui to\s+/i, "").trim().slice(0, 120);
     var match = DATA.destinations.find(function (d) {
       return d.id === cleaned.toLowerCase() || d.name.toLowerCase().includes(cleaned.toLowerCase());
     });
     elDest.value = match ? match.name : cleaned;
   }
-  if (params.get("pickup")) elPickup.value = params.get("pickup");
+  if (params.get("pickup")) elPickup.value = params.get("pickup").trim().slice(0, 120);
   if (params.get("cab") && DATA.fleet.some(function (f) { return f.id === params.get("cab"); })) {
     state.cabId = params.get("cab");
   }
@@ -276,7 +274,6 @@
   if (params.get("trip") === "oneway") state.tripType = "oneway";
   if (params.get("bookingType") === "scheduled") state.rideMode = "scheduled";
 
-  // Sync UI selection buttons
   document.querySelectorAll("[data-ride-mode]").forEach(function (b) {
     b.classList.toggle("selected", b.getAttribute("data-ride-mode") === state.rideMode);
   });
@@ -288,8 +285,10 @@
     b.classList.toggle("selected", (b.getAttribute("data-ac-pref") === "ac") === state.ac);
   });
 
-  var lastPhone = localStorage.getItem("bc_last_phone");
-  if (lastPhone && elTrackPhone) elTrackPhone.value = lastPhone;
+  try {
+    var lastPhone = localStorage.getItem("bc_last_phone");
+    if (lastPhone && elTrackPhone) elTrackPhone.value = lastPhone;
+  } catch (e3) {}
 
   renderFleetChoices();
   updateFareSummary();

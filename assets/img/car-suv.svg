@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 110" fill="none">
+  <ellipse cx="110" cy="92" rx="92" ry="10" fill="#0F172A" fill-opacity="0.2"/>
+  <path d="M22 65l5-24c2-11 10-19 22-19h94c11 0 20 5 26 14l12 15c11 3 18 9 19 18v7c0 4-3 7-7 7H29c-4 0-7-3-7-7V65z" fill="url(#suvGrad)" stroke="#0F172A" stroke-width="2.5"/>
+  <path d="M40 28h101c7 0 14 4 19 10l8 11H35l5-21z" fill="#0F172A"/>
+  <path d="M44 31h29v15H39l5-15zm34 0h31v15H78V31zm36 0h26c5 0 10 3 14 8l5 7h-45V31z" fill="#38BDF8" fill-opacity="0.76"/>
+  <circle cx="62" cy="82" r="15" fill="#0F172A"/>
+  <circle cx="62" cy="82" r="6.5" fill="#CBD5E1"/>
+  <circle cx="163" cy="82" r="15" fill="#0F172A"/>
+  <circle cx="163" cy="82" r="6.5" fill="#CBD5E1"/>
+  <rect x="182" y="57" width="13" height="7" rx="3" fill="#FEF08A"/>
+  <defs>
+    <linearGradient id="suvGrad" x1="22" y1="22" x2="195" y2="83" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#334155"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+</svg>

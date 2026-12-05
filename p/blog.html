@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0F172A" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; connect-src 'self'; frame-ancestors 'none'; base-uri 'self';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#0B1120" />
   <title>Travel Guides & Route Blog | BandikuiCabs</title>
   <meta name="description" content="Read BandikuiCabs travel guides covering Mehndipur Balaji, Abhaneri, Bhangarh, Sariska, Khatu Shyam Ji, and airport transfers." />
   <link rel="canonical" href="https://swastikaconnect.github.io/BandikuiCabs/p/blog.html" />
@@ -15,7 +17,7 @@
   <link rel="manifest" href="../manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/global.css" />
   <script src="https://unpkg.com/lucide@latest"></script>
   
@@ -117,9 +119,9 @@
         <h4>24/7 Dispatch</h4>
         <ul>
           <li><a href="tel:+917597692374">Call: +91 75976 92374</a></li>
-          <li><a href="https://wa.me/917597692374" target="_blank" rel="noopener">WhatsApp: +91 75976 92374</a></li>
+          <li><a href="https://wa.me/917597692374" target="_blank" rel="noopener noreferrer">WhatsApp: +91 75976 92374</a></li>
           <li><a href="mailto:swastika.connect@gmail.com">swastika.connect@gmail.com</a></li>
-          <li><a href="https://www.google.com/maps/search/?api=1&query=Bandikui+Railway+Station+Rajasthan+303313" target="_blank" rel="noopener">Railway Station &amp; Taxi Stand, Bandikui 303313</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Bandikui+Railway+Station+Rajasthan+303313" target="_blank" rel="noopener noreferrer">Railway Station &amp; Taxi Stand, Bandikui 303313</a></li>
         </ul>
       </div>
     </div>
@@ -134,6 +136,7 @@
 <script>
 (function(){
   var guides = window.BC_DATA.guides || [];
+  var esc = window.BC_UTIL.escapeHtml;
   var cat = "All", q = "";
   var grid = document.getElementById("blog-grid");
   function render(){
@@ -147,13 +150,13 @@
       return;
     }
     grid.innerHTML = list.map(function(g){
-      return '<article class="bc-card" style="display:flex;flex-direction:column;justify-content:space-between;">' +
+      return '<article class="bc-card bc-tilt" style="display:flex;flex-direction:column;justify-content:space-between;">' +
         '<div>' +
-          '<span class="bc-tag">' + g.category + ' &bull; ' + g.readTime + '</span>' +
-          '<h3 style="margin-bottom:10px;"><a href="../posts/' + g.slug + '">' + g.title + '</a></h3>' +
-          '<p style="margin-bottom:18px;">' + g.excerpt + '</p>' +
+          '<span class="bc-tag">' + esc(g.category) + ' &bull; ' + esc(g.readTime) + '</span>' +
+          '<h3 style="margin-bottom:10px;"><a href="../posts/' + encodeURIComponent(g.slug) + '">' + esc(g.title) + '</a></h3>' +
+          '<p style="margin-bottom:18px;">' + esc(g.excerpt) + '</p>' +
         '</div>' +
-        '<a class="bc-btn bc-btn-dark" href="../posts/' + g.slug + '" style="width:100%;padding:10px;">Read Guide &rarr;</a>' +
+        '<a class="bc-btn bc-btn-dark" href="../posts/' + encodeURIComponent(g.slug) + '" style="width:100%;padding:10px;">Read Guide &rarr;</a>' +
       '</article>';
     }).join("");
   }

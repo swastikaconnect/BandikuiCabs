@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 110" fill="none">
+  <ellipse cx="110" cy="92" rx="82" ry="10" fill="#0F172A" fill-opacity="0.16"/>
+  <path d="M36 66c2-11 10-18 22-21l18-17c6-5 14-8 23-8h34c11 0 21 5 28 14l16 12c14 3 22 10 23 20v10c0 4-3 7-7 7H43c-4 0-7-3-7-7V66z" fill="url(#hGrad)" stroke="#0F172A" stroke-width="2.5"/>
+  <path d="M77 27h48c7 0 14 4 19 10l9 9H62l15-19z" fill="#0F172A"/>
+  <path d="M80 30h23v14H68l12-14zm28 0h17c5 0 11 3 15 8l5 6h-37V30z" fill="#38BDF8" fill-opacity="0.72"/>
+  <rect x="96" y="13" width="24" height="7" rx="3" fill="#F59E0B" stroke="#0F172A" stroke-width="2"/>
+  <circle cx="67" cy="82" r="14" fill="#0F172A"/>
+  <circle cx="67" cy="82" r="6" fill="#CBD5E1"/>
+  <circle cx="155" cy="82" r="14" fill="#0F172A"/>
+  <circle cx="155" cy="82" r="6" fill="#CBD5E1"/>
+  <rect x="171" y="60" width="12" height="6" rx="3" fill="#FEF08A"/>
+  <defs>
+    <linearGradient id="hGrad" x1="36" y1="20" x2="180" y2="83" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E2E8F0"/>
+    </linearGradient>
+  </defs>
+</svg>

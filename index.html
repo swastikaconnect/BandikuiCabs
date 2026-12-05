@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0F172A" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; connect-src 'self'; frame-ancestors 'none'; base-uri 'self';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#0B1120" />
   <title>BandikuiCabs | 24/7 Verified Taxi & Cab Booking in Bandikui, Rajasthan</title>
   <meta name="description" content="Book reliable AC & Non-AC cabs in Bandikui with 10-min station pickups, transparent per-km rates, and direct driver contact. Call +91 75976 92374." />
   <link rel="canonical" href="https://swastikaconnect.github.io/BandikuiCabs/" />
@@ -15,7 +17,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/global.css" />
   <script src="https://unpkg.com/lucide@latest"></script>
   <script type="application/ld+json">
@@ -78,15 +80,19 @@
 <main>
 
 <section class="bc-hero">
+  <div class="bc-orb bc-orb-1"></div>
+  <div class="bc-orb bc-orb-2"></div>
+  <div class="bc-hero-floor"></div>
+
   <div class="bc-container bc-hero-grid">
     <div>
       <div class="bc-pill-live">
         <span class="bc-dot-live"></span>
-        <span>24/7 Local &amp; Outstation Dispatch in Bandikui</span>
+        <span>24/7 Verified Dispatch &bull; Bandikui Junction</span>
       </div>
-      <h1>Reliable Cabs in <span class="hl">Bandikui.</span><br />Zero Surge. Direct Drivers.</h1>
+      <h1>Next-Gen Cabs in <span class="hl">Bandikui.</span><br />Fast, Clean &amp; Direct.</h1>
       <p class="bc-hero-sub">
-        Arriving at Bandikui Junction or planning a family trip to Mehndipur Balaji, Abhaneri, Jaipur Airport, or Khatu Shyam Ji? Get a clean AC cab at your doorstep in 10 minutes with upfront per-km pricing.
+        Landing at Bandikui Railway Station or planning a family yatra to Mehndipur Balaji, Abhaneri, Jaipur Airport, or Khatu Shyam Ji? Book an AC cab in seconds with upfront per-km rates and zero surge.
       </p>
       <div class="bc-hero-btns">
         <a class="bc-btn bc-btn-amber" href="p/book-cab.html">
@@ -101,100 +107,120 @@
       <div class="bc-hero-stats">
         <div class="bc-stat-box">
           <strong>10 Min</strong>
-          <span>Avg. Bandikui Pickup</span>
+          <span>Local City Arrival</span>
         </div>
         <div class="bc-stat-box">
           <strong>Rs.11/km</strong>
-          <span>Rates Starting From</span>
+          <span>Transparent Start</span>
         </div>
         <div class="bc-stat-box">
           <strong>0% Surge</strong>
-          <span>Day, Night &amp; Rain</span>
+          <span>Night &amp; Festivals</span>
         </div>
       </div>
     </div>
 
-    <div class="bc-quick-card">
-      <div class="bc-qc-head">
-        <h2>Instant Fare &amp; Quick Book</h2>
-        <span class="bc-qc-tag">Live Estimate</span>
-      </div>
-      <form id="bc-hero-quick-form" data-book-url="p/book-cab.html">
-        <div class="bc-form-group">
-          <label for="qc-pickup">Pickup Point</label>
-          <input class="bc-input" id="qc-pickup" type="text" value="Bandikui Railway Station" required />
+    <div class="bc-quick-card bc-tilt">
+      <div class="bc-tilt-inner">
+        <div class="bc-qc-head">
+          <h2>Instant Fare &amp; Quick Book</h2>
+          <span class="bc-qc-tag">Live Calculator</span>
         </div>
-        <div class="bc-form-group">
-          <label for="qc-dest">Select Destination</label>
-          <select class="bc-select" id="qc-dest"></select>
-        </div>
-        <div class="bc-grid-2">
+        <form id="bc-hero-quick-form" data-book-url="p/book-cab.html">
           <div class="bc-form-group">
-            <label for="qc-cab">Vehicle</label>
-            <select class="bc-select" id="qc-cab">
-              <option value="hatchback">Hatchback</option>
-              <option value="sedan" selected>Sedan</option>
-              <option value="suv">SUV (6-7 Seat)</option>
-              <option value="tempo">Tempo Traveller</option>
-            </select>
+            <label for="qc-pickup">Pickup Point</label>
+            <input class="bc-input" id="qc-pickup" type="text" value="Bandikui Railway Station" maxlength="120" required />
           </div>
           <div class="bc-form-group">
-            <label for="qc-trip">Trip &amp; AC</label>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-              <select class="bc-select" id="qc-trip" style="padding:11px 6px;">
-                <option value="round" selected>Round</option>
-                <option value="oneway">1-Way</option>
-              </select>
-              <select class="bc-select" id="qc-ac" style="padding:11px 6px;">
-                <option value="ac" selected>AC</option>
-                <option value="nonac">Non-AC</option>
+            <label for="qc-dest">Destination</label>
+            <select class="bc-select" id="qc-dest"></select>
+          </div>
+          <div class="bc-grid-2">
+            <div class="bc-form-group">
+              <label for="qc-cab">Vehicle</label>
+              <select class="bc-select" id="qc-cab">
+                <option value="hatchback">Hatchback</option>
+                <option value="sedan" selected>Sedan</option>
+                <option value="suv">SUV (6-7 Seat)</option>
+                <option value="tempo">Tempo Traveller</option>
               </select>
             </div>
+            <div class="bc-form-group">
+              <label for="qc-trip">Trip &amp; Cabin</label>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                <select class="bc-select" id="qc-trip" style="padding:11px 6px;">
+                  <option value="round" selected>Round</option>
+                  <option value="oneway">1-Way</option>
+                </select>
+                <select class="bc-select" id="qc-ac" style="padding:11px 6px;">
+                  <option value="ac" selected>AC</option>
+                  <option value="nonac">Non-AC</option>
+                </select>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="bc-fare-preview">
-          <div>
-            <small>Estimated Fare</small>
-            <span id="qc-fare-meta" style="font-size:12px;color:#475569;">Calculating...</span>
+          <div class="bc-fare-preview">
+            <div>
+              <small>Estimated Fare</small>
+              <span id="qc-fare-meta" style="font-size:12px;color:#475569;">Calculating...</span>
+            </div>
+            <strong id="qc-fare-val">Rs.--</strong>
           </div>
-          <strong id="qc-fare-val">Rs.--</strong>
-        </div>
-        <div class="bc-qc-actions">
-          <button class="bc-btn bc-btn-dark" type="submit" style="width:100%;padding:12px;">Continue Booking</button>
-          <button class="bc-btn bc-btn-wa" type="button" id="qc-wa-btn" style="width:100%;padding:12px;">WhatsApp Now</button>
-        </div>
-      </form>
+          <div class="bc-qc-actions">
+            <button class="bc-btn bc-btn-dark" type="submit" style="width:100%;padding:12px;">Continue Booking</button>
+            <button class="bc-btn bc-btn-wa" type="button" id="qc-wa-btn" style="width:100%;padding:12px;">WhatsApp Now</button>
+          </div>
+        </form>
+      </div>
     </div>
   </div>
 </section>
 
+<div class="bc-highway-strip" aria-hidden="true">
+  <div class="bc-marquee">
+    <span><strong>Mehndipur Balaji</strong> 38 km &bull; 45 min</span>
+    <span><strong>Abhaneri Chand Baori</strong> 18 km &bull; 25 min</span>
+    <span><strong>Jaipur Airport (JAI)</strong> 95 km &bull; 1 hr 50 min</span>
+    <span><strong>Bhangarh Fort</strong> 62 km &bull; 1 hr 25 min</span>
+    <span><strong>Sariska Tiger Reserve</strong> 88 km &bull; 1 hr 55 min</span>
+    <span><strong>Khatu Shyam Ji</strong> 165 km &bull; 3 hr 15 min</span>
+    <span><strong>Delhi IGI (DEL)</strong> 235 km &bull; Expressway</span>
+    <span><strong>Mehndipur Balaji</strong> 38 km &bull; 45 min</span>
+    <span><strong>Abhaneri Chand Baori</strong> 18 km &bull; 25 min</span>
+    <span><strong>Jaipur Airport (JAI)</strong> 95 km &bull; 1 hr 50 min</span>
+    <span><strong>Bhangarh Fort</strong> 62 km &bull; 1 hr 25 min</span>
+    <span><strong>Sariska Tiger Reserve</strong> 88 km &bull; 1 hr 55 min</span>
+    <span><strong>Khatu Shyam Ji</strong> 165 km &bull; 3 hr 15 min</span>
+  </div>
+</div>
+
 <section class="bc-section bc-section-white">
   <div class="bc-container">
-    <div class="bc-section-head">
+    <div class="bc-section-head bc-reveal">
       <span class="bc-eyebrow">Why BandikuiCabs</span>
-      <h2>Built for Bandikui Commuters, Families &amp; Pilgrims</h2>
-      <p>Skip unreliable app cancellations and hidden surge fees. Connect directly with verified local Rajasthan drivers.</p>
+      <h2>Designed for Speed, Safety &amp; Zero Stress</h2>
+      <p>Skip unreliable app cancellations and hidden surge multipliers. Ride with verified local Rajasthan drivers.</p>
     </div>
     <div class="bc-cards-4">
-      <div class="bc-card">
+      <div class="bc-card bc-tilt bc-reveal">
         <div class="bc-icon-box"><i data-lucide="clock"></i></div>
         <h3>10-Minute Station Pickup</h3>
-        <p>Late-night or early-morning train at Bandikui Junction? Our nearby cabs reach the exit gate quickly.</p>
+        <p>Early-morning or midnight train at Bandikui Junction? Our stationed cabs meet you right at the exit.</p>
       </div>
-      <div class="bc-card">
+      <div class="bc-card bc-tilt bc-reveal">
         <div class="bc-icon-box"><i data-lucide="shield-check"></i></div>
         <h3>Verified Local Drivers</h3>
-        <p>Experienced, courteous drivers who know temple lanes, rural highways, and expressway shortcuts safely.</p>
+        <p>Background-checked, courteous drivers who know temple lanes, rural roads, and expressway routes.</p>
       </div>
-      <div class="bc-card">
+      <div class="bc-card bc-tilt bc-reveal">
         <div class="bc-icon-box"><i data-lucide="indian-rupee"></i></div>
-        <h3>Upfront &amp; Negotiable Fares</h3>
-        <p>Clear per-km pricing with zero app commission. Pay your driver directly via UPI or Cash after the trip.</p>
+        <h3>Direct UPI / Cash Pay</h3>
+        <p>Clear per-km pricing with zero middleman fees. Pay your driver directly after completing your trip.</p>
       </div>
-      <div class="bc-card">
+      <div class="bc-card bc-tilt bc-reveal">
         <div class="bc-icon-box"><i data-lucide="sparkles"></i></div>
-        <h3>Clean AC Vehicles</h3>
-        <p>Well-maintained Hatchbacks, Sedans, Ertiga/Innova SUVs, and Tempo Travellers inspected before every trip.</p>
+        <h3>AC Comfort Guaranteed</h3>
+        <p>Clean Hatchbacks, Sedans, Ertiga/Innova SUVs, and Tempo Travellers serviced before every long run.</p>
       </div>
     </div>
   </div>
@@ -202,81 +228,89 @@
 
 <section class="bc-section">
   <div class="bc-container">
-    <div class="bc-section-head">
-      <span class="bc-eyebrow">Our Fleet &amp; Tariff</span>
-      <h2>Transparent Rates for Every Group Size</h2>
-      <p>Choose the right vehicle for your ride. Minimum local drop fare starts from Rs.300.</p>
+    <div class="bc-section-head bc-reveal">
+      <span class="bc-eyebrow">3D Fleet Showcase</span>
+      <h2>Choose Your Ride &amp; Tariff</h2>
+      <p>Upfront per-km rates with zero hidden surge charges. Minimum local pickup starts from Rs.300.</p>
     </div>
     <div class="bc-cards-4">
-      <div class="bc-card bc-fleet-card">
+      <div class="bc-card bc-fleet-card bc-tilt bc-reveal">
         <div>
-          <div class="bc-fleet-top">
-            <div class="bc-icon-box" style="margin-bottom:0;"><i data-lucide="car"></i></div>
-            <span class="bc-fleet-badge">Up to 4 Guests</span>
+          <div class="bc-fleet-stage">
+            <img src="assets/img/car-hatchback.svg" alt="Hatchback Cab Illustration" />
           </div>
-          <h3>Hatchback</h3>
-          <p>WagonR / Swift — nimble &amp; budget-friendly for local rides &amp; nearby temples.</p>
+          <div class="bc-fleet-top">
+            <h3 style="margin:0;">Hatchback</h3>
+            <span class="bc-fleet-badge">Up to 4</span>
+          </div>
+          <p>WagonR / Swift — agile &amp; economical for local drops and nearby temple visits.</p>
         </div>
         <div>
           <div class="bc-fleet-rates">
             <div><small>Non-AC</small><strong>Rs.11/km</strong></div>
             <div><small>With AC</small><strong>Rs.12/km</strong></div>
           </div>
-          <a class="bc-btn bc-btn-dark" href="p/book-cab.html?cab=hatchback" style="width:100%;padding:11px;">Book Hatchback</a>
+          <a class="bc-btn bc-btn-dark" href="p/book-cab.html?cab=hatchback" style="width:100%;padding:11px;">Select Hatchback</a>
         </div>
       </div>
 
-      <div class="bc-card bc-fleet-card">
+      <div class="bc-card bc-fleet-card bc-tilt bc-reveal">
         <div>
-          <div class="bc-fleet-top">
-            <div class="bc-icon-box" style="margin-bottom:0;"><i data-lucide="car-front"></i></div>
-            <span class="bc-fleet-badge">4 Guests + Boot</span>
+          <div class="bc-fleet-stage">
+            <img src="assets/img/car-sedan.svg" alt="Comfort Sedan Cab Illustration" />
           </div>
-          <h3>Comfort Sedan</h3>
-          <p>Dzire / Amaze — spacious legroom &amp; large boot ideal for Jaipur &amp; Delhi airport drops.</p>
+          <div class="bc-fleet-top">
+            <h3 style="margin:0;">Comfort Sedan</h3>
+            <span class="bc-fleet-badge">4 + Trunk</span>
+          </div>
+          <p>Dzire / Amaze — extra legroom &amp; boot space for Jaipur &amp; Delhi airport drops.</p>
         </div>
         <div>
           <div class="bc-fleet-rates">
             <div><small>Non-AC</small><strong>Rs.12/km</strong></div>
             <div><small>With AC</small><strong>Rs.14/km</strong></div>
           </div>
-          <a class="bc-btn bc-btn-dark" href="p/book-cab.html?cab=sedan" style="width:100%;padding:11px;">Book Sedan</a>
+          <a class="bc-btn bc-btn-amber" href="p/book-cab.html?cab=sedan" style="width:100%;padding:11px;">Select Sedan</a>
         </div>
       </div>
 
-      <div class="bc-card bc-fleet-card">
+      <div class="bc-card bc-fleet-card bc-tilt bc-reveal">
         <div>
-          <div class="bc-fleet-top">
-            <div class="bc-icon-box" style="margin-bottom:0;"><i data-lucide="truck"></i></div>
-            <span class="bc-fleet-badge">6-7 Guests</span>
+          <div class="bc-fleet-stage">
+            <img src="assets/img/car-suv.svg" alt="Family SUV Cab Illustration" />
           </div>
-          <h3>Family SUV</h3>
-          <p>Ertiga / Innova — extra comfort for family yatras, Khatu Shyam Ji &amp; Sariska tours.</p>
+          <div class="bc-fleet-top">
+            <h3 style="margin:0;">Family SUV</h3>
+            <span class="bc-fleet-badge">6-7 Seats</span>
+          </div>
+          <p>Ertiga / Innova — spacious family comfort for Khatu Shyam Ji &amp; Sariska yatras.</p>
         </div>
         <div>
           <div class="bc-fleet-rates">
             <div><small>Non-AC</small><strong>Rs.15/km</strong></div>
             <div><small>With AC</small><strong>Rs.17/km</strong></div>
           </div>
-          <a class="bc-btn bc-btn-dark" href="p/book-cab.html?cab=suv" style="width:100%;padding:11px;">Book SUV</a>
+          <a class="bc-btn bc-btn-dark" href="p/book-cab.html?cab=suv" style="width:100%;padding:11px;">Select SUV</a>
         </div>
       </div>
 
-      <div class="bc-card bc-fleet-card">
+      <div class="bc-card bc-fleet-card bc-tilt bc-reveal">
         <div>
-          <div class="bc-fleet-top">
-            <div class="bc-icon-box" style="margin-bottom:0;"><i data-lucide="bus"></i></div>
-            <span class="bc-fleet-badge">12-17 Guests</span>
+          <div class="bc-fleet-stage">
+            <img src="assets/img/car-tempo.svg" alt="Tempo Traveller Illustration" />
           </div>
-          <h3>Tempo Traveller</h3>
-          <p>Pushback seating &amp; roof carrier for large family groups, weddings &amp; group tours.</p>
+          <div class="bc-fleet-top">
+            <h3 style="margin:0;">Tempo Traveller</h3>
+            <span class="bc-fleet-badge">12-17 Seats</span>
+          </div>
+          <p>Pushback seating &amp; luggage carrier for group tours, weddings &amp; yatras.</p>
         </div>
         <div>
           <div class="bc-fleet-rates">
             <div><small>Non-AC</small><strong>Rs.21/km</strong></div>
             <div><small>With AC</small><strong>Rs.24/km</strong></div>
           </div>
-          <a class="bc-btn bc-btn-dark" href="p/book-cab.html?cab=tempo" style="width:100%;padding:11px;">Book Traveller</a>
+          <a class="bc-btn bc-btn-dark" href="p/book-cab.html?cab=tempo" style="width:100%;padding:11px;">Select Traveller</a>
         </div>
       </div>
     </div>
@@ -285,79 +319,56 @@
 
 <section class="bc-section bc-section-white">
   <div class="bc-container">
-    <div class="bc-section-head">
+    <div class="bc-section-head bc-reveal">
       <span class="bc-eyebrow">Popular Routes</span>
       <h2>Most Booked Trips from Bandikui</h2>
-      <p>Click any route to prefill the booking form with transparent distance and fare estimates.</p>
+      <p>Tap any destination to launch a pre-filled booking slip with live fare estimate.</p>
     </div>
     <div class="bc-cards-3">
-      <a class="bc-route-card" href="p/book-cab.html?dest=mehndipur-balaji">
+      <a class="bc-route-card bc-reveal" href="p/book-cab.html?dest=mehndipur-balaji">
         <div class="bc-route-left">
           <div class="bc-route-pin"><i data-lucide="map-pin"></i></div>
-          <div>
-            <div class="bc-route-title">Mehndipur Balaji</div>
-            <div class="bc-route-meta">38 km &bull; ~45 mins &bull; Darshan Return</div>
-          </div>
+          <div><div class="bc-route-title">Mehndipur Balaji</div><div class="bc-route-meta">38 km &bull; ~45 mins &bull; Return Trip</div></div>
         </div>
         <div class="bc-route-price"><strong>From Rs.836</strong><span>Book &rarr;</span></div>
       </a>
-
-      <a class="bc-route-card" href="p/book-cab.html?dest=abhaneri">
+      <a class="bc-route-card bc-reveal" href="p/book-cab.html?dest=abhaneri">
         <div class="bc-route-left">
           <div class="bc-route-pin"><i data-lucide="landmark"></i></div>
-          <div>
-            <div class="bc-route-title">Abhaneri Chand Baori</div>
-            <div class="bc-route-meta">18 km &bull; ~25 mins &bull; Heritage Tour</div>
-          </div>
+          <div><div class="bc-route-title">Abhaneri Chand Baori</div><div class="bc-route-meta">18 km &bull; ~25 mins &bull; Heritage</div></div>
         </div>
         <div class="bc-route-price"><strong>From Rs.396</strong><span>Book &rarr;</span></div>
       </a>
-
-      <a class="bc-route-card" href="p/book-cab.html?dest=jaipur-airport">
+      <a class="bc-route-card bc-reveal" href="p/book-cab.html?dest=jaipur-airport">
         <div class="bc-route-left">
           <div class="bc-route-pin"><i data-lucide="plane"></i></div>
-          <div>
-            <div class="bc-route-title">Jaipur City &amp; Airport</div>
-            <div class="bc-route-meta">95 km &bull; ~1 hr 50 min &bull; NH-21</div>
-          </div>
+          <div><div class="bc-route-title">Jaipur City &amp; Airport</div><div class="bc-route-meta">95 km &bull; ~1 hr 50 min &bull; NH-21</div></div>
         </div>
         <div class="bc-route-price"><strong>From Rs.1,140</strong><span>Book &rarr;</span></div>
       </a>
-
-      <a class="bc-route-card" href="p/book-cab.html?dest=bhangarh">
+      <a class="bc-route-card bc-reveal" href="p/book-cab.html?dest=bhangarh">
         <div class="bc-route-left">
           <div class="bc-route-pin"><i data-lucide="castle"></i></div>
-          <div>
-            <div class="bc-route-title">Bhangarh Fort</div>
-            <div class="bc-route-meta">62 km &bull; ~1 hr 25 min &bull; Day Trip</div>
-          </div>
+          <div><div class="bc-route-title">Bhangarh Fort</div><div class="bc-route-meta">62 km &bull; ~1 hr 25 min &bull; Day Tour</div></div>
         </div>
         <div class="bc-route-price"><strong>From Rs.1,364</strong><span>Book &rarr;</span></div>
       </a>
-
-      <a class="bc-route-card" href="p/book-cab.html?dest=sariska">
+      <a class="bc-route-card bc-reveal" href="p/book-cab.html?dest=sariska">
         <div class="bc-route-left">
           <div class="bc-route-pin"><i data-lucide="trees"></i></div>
-          <div>
-            <div class="bc-route-title">Sariska Tiger Reserve</div>
-            <div class="bc-route-meta">88 km &bull; ~1 hr 55 min &bull; Safari Drop</div>
-          </div>
+          <div><div class="bc-route-title">Sariska Tiger Reserve</div><div class="bc-route-meta">88 km &bull; ~1 hr 55 min &bull; Safari Gate</div></div>
         </div>
         <div class="bc-route-price"><strong>From Rs.1,936</strong><span>Book &rarr;</span></div>
       </a>
-
-      <a class="bc-route-card" href="p/book-cab.html?dest=khatu-shyam">
+      <a class="bc-route-card bc-reveal" href="p/book-cab.html?dest=khatu-shyam">
         <div class="bc-route-left">
           <div class="bc-route-pin"><i data-lucide="sparkles"></i></div>
-          <div>
-            <div class="bc-route-title">Khatu Shyam Ji</div>
-            <div class="bc-route-meta">165 km &bull; ~3 hr 15 min &bull; Pilgrimage</div>
-          </div>
+          <div><div class="bc-route-title">Khatu Shyam Ji</div><div class="bc-route-meta">165 km &bull; ~3 hr 15 min &bull; Yatra</div></div>
         </div>
         <div class="bc-route-price"><strong>From Rs.3,630</strong><span>Book &rarr;</span></div>
       </a>
     </div>
-    <div style="text-align:center;margin-top:32px;">
+    <div style="text-align:center;margin-top:34px;">
       <a class="bc-btn bc-btn-dark" href="p/destinations.html">Explore All 10+ Destinations &rarr;</a>
     </div>
   </div>
@@ -365,25 +376,25 @@
 
 <section class="bc-section">
   <div class="bc-container">
-    <div class="bc-section-head">
-      <span class="bc-eyebrow">Simple 3-Step Process</span>
-      <h2>Book Your Ride in Under 30 Seconds</h2>
+    <div class="bc-section-head bc-reveal">
+      <span class="bc-eyebrow">Rider Reviews</span>
+      <h2>Loved by Commuters &amp; Visiting Devotees</h2>
     </div>
     <div class="bc-cards-3">
-      <div class="bc-card" style="text-align:center;">
-        <div class="bc-icon-box" style="margin:0 auto 14px;background:#0f172a;color:#fbbf24;font-family:'Outfit';font-weight:800;font-size:20px;">1</div>
-        <h3>Enter Route &amp; Car</h3>
-        <p>Pick your pickup point, destination, travel time, and preferred vehicle category online.</p>
+      <div class="bc-card bc-tilt bc-reveal">
+        <div class="bc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="bc-review-quote">"Our train reached Bandikui Junction at 4:40 AM. The driver was already waiting outside with a clean Dzire for Mehndipur Balaji darshan and waited patiently for our return."</p>
+        <div class="bc-reviewer"><div class="bc-avatar">AK</div><div><strong style="display:block;">Amit Khandelwal</strong><small style="color:#64748b;">Devotee from Agra</small></div></div>
       </div>
-      <div class="bc-card" style="text-align:center;">
-        <div class="bc-icon-box" style="margin:0 auto 14px;background:#0f172a;color:#fbbf24;font-family:'Outfit';font-weight:800;font-size:20px;">2</div>
-        <h3>Direct WhatsApp Confirmation</h3>
-        <p>Your booking slip opens in WhatsApp (+91 75976 92374) and gets confirmed directly with your driver.</p>
+      <div class="bc-card bc-tilt bc-reveal">
+        <div class="bc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="bc-review-quote">"Booked an Ertiga for our family tour covering Abhaneri Chand Baori and Bhangarh Fort. Transparent rate, courteous driver, and zero last-minute surprises."</p>
+        <div class="bc-reviewer"><div class="bc-avatar">SG</div><div><strong style="display:block;">Sneha Gupta</strong><small style="color:#64748b;">Jaipur Family Trip</small></div></div>
       </div>
-      <div class="bc-card" style="text-align:center;">
-        <div class="bc-icon-box" style="margin:0 auto 14px;background:#0f172a;color:#fbbf24;font-family:'Outfit';font-weight:800;font-size:20px;">3</div>
-        <h3>Smooth Ride &amp; Direct Pay</h3>
-        <p>Enjoy a punctual, comfortable ride and pay via UPI or Cash directly at the end of your trip.</p>
+      <div class="bc-card bc-tilt bc-reveal">
+        <div class="bc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="bc-review-quote">"No surge pricing and no app cancellations. Calling 7597692374 got us a cab to Jaipur Airport within minutes at a very fair fixed fare."</p>
+        <div class="bc-reviewer"><div class="bc-avatar">RV</div><div><strong style="display:block;">Rajesh Verma</strong><small style="color:#64748b;">Bandikui Resident</small></div></div>
       </div>
     </div>
   </div>
@@ -391,44 +402,9 @@
 
 <section class="bc-section bc-section-white">
   <div class="bc-container">
-    <div class="bc-section-head">
-      <span class="bc-eyebrow">Rider Feedback</span>
-      <h2>Trusted by Locals &amp; Visiting Devotees</h2>
-    </div>
-    <div class="bc-cards-3">
-      <div class="bc-card">
-        <div class="bc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <p class="bc-review-quote">"Our train reached Bandikui Junction at 4:40 AM. The driver was already waiting outside with a clean Dzire for Mehndipur Balaji darshan and waited patiently for our return."</p>
-        <div class="bc-reviewer">
-          <div class="bc-avatar">AK</div>
-          <div><strong style="display:block;">Amit Khandelwal</strong><small style="color:#64748b;">Devotee from Agra</small></div>
-        </div>
-      </div>
-      <div class="bc-card">
-        <div class="bc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <p class="bc-review-quote">"Booked an Ertiga for our family tour covering Abhaneri Chand Baori and Bhangarh Fort. Transparent rate, courteous driver, and zero last-minute surprises."</p>
-        <div class="bc-reviewer">
-          <div class="bc-avatar">SG</div>
-          <div><strong style="display:block;">Sneha Gupta</strong><small style="color:#64748b;">Jaipur Family Trip</small></div>
-        </div>
-      </div>
-      <div class="bc-card">
-        <div class="bc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <p class="bc-review-quote">"No surge pricing and no app cancellations. Calling 7597692374 got us a cab to Jaipur Airport within minutes at a very fair fixed fare."</p>
-        <div class="bc-reviewer">
-          <div class="bc-avatar">RV</div>
-          <div><strong style="display:block;">Rajesh Verma</strong><small style="color:#64748b;">Bandikui Resident</small></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="bc-section">
-  <div class="bc-container">
-    <div class="bc-section-head">
+    <div class="bc-section-head bc-reveal">
       <span class="bc-eyebrow">FAQ</span>
-      <h2>Common Questions</h2>
+      <h2>Frequently Asked Questions</h2>
     </div>
     <div class="bc-faq-list">
       <div class="bc-faq-item">
@@ -453,11 +429,11 @@
 
 <section class="bc-cta-banner">
   <div class="bc-container">
-    <h2>Need a Cab in Bandikui Right Now?</h2>
-    <p>Book online in seconds or message our 24/7 dispatch directly on WhatsApp for instant confirmation.</p>
+    <h2>Ready for a Smooth Ride in Bandikui?</h2>
+    <p>Book online in 30 seconds or message our 24/7 dispatch directly on WhatsApp for instant confirmation.</p>
     <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
       <a class="bc-btn bc-btn-amber" href="p/book-cab.html">Book Cab Online</a>
-      <a class="bc-btn bc-btn-wa" href="https://wa.me/917597692374?text=Hello%20BandikuiCabs!%20I%20would%20like%20to%20book%20a%20cab." target="_blank" rel="noopener">WhatsApp +91 75976 92374</a>
+      <a class="bc-btn bc-btn-wa" href="https://wa.me/917597692374?text=Hello%20BandikuiCabs!%20I%20would%20like%20to%20book%20a%20cab." target="_blank" rel="noopener noreferrer">WhatsApp +91 75976 92374</a>
     </div>
   </div>
 </section>
@@ -498,9 +474,9 @@
         <h4>24/7 Dispatch</h4>
         <ul>
           <li><a href="tel:+917597692374">Call: +91 75976 92374</a></li>
-          <li><a href="https://wa.me/917597692374" target="_blank" rel="noopener">WhatsApp: +91 75976 92374</a></li>
+          <li><a href="https://wa.me/917597692374" target="_blank" rel="noopener noreferrer">WhatsApp: +91 75976 92374</a></li>
           <li><a href="mailto:swastika.connect@gmail.com">swastika.connect@gmail.com</a></li>
-          <li><a href="https://www.google.com/maps/search/?api=1&query=Bandikui+Railway+Station+Rajasthan+303313" target="_blank" rel="noopener">Railway Station &amp; Taxi Stand, Bandikui 303313</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Bandikui+Railway+Station+Rajasthan+303313" target="_blank" rel="noopener noreferrer">Railway Station &amp; Taxi Stand, Bandikui 303313</a></li>
         </ul>
       </div>
     </div>
