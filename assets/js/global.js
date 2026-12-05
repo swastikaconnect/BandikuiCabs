@@ -304,7 +304,7 @@
     }).catch(function () {});
   }
 
-  // Homepage Tabbed Explore Switch (Top Routes vs Curated Packages)
+  // Homepage Tabbed Explore Switch (Visual Routes / Corridor Map / Curated Packages)
   var exploreTabs = document.querySelectorAll(".bc-explore-tab");
   if (exploreTabs.length) {
     exploreTabs.forEach(function (btn) {
@@ -313,10 +313,83 @@
         exploreTabs.forEach(function (b) { b.classList.toggle("active", b === btn); });
         var pRoutes = document.getElementById("bc-pane-routes");
         var pPkgs = document.getElementById("bc-pane-packages");
+        var pRadar = document.getElementById("bc-pane-radar");
         if (pRoutes) pRoutes.style.display = target === "routes" ? "block" : "none";
         if (pPkgs) pPkgs.style.display = target === "packages" ? "block" : "none";
+        if (pRadar) pRadar.style.display = target === "radar" ? "block" : "none";
       });
     });
+  }
+
+  // Interactive Fleet Garage Spotlight (Ola / Uber Car Showcase)
+  var garageImg = document.getElementById("bc-garage-img");
+  if (garageImg && DATA.fleet) {
+    var gCabId = "sedan";
+    var gAc = true;
+
+    function renderGarage() {
+      var cab = DATA.fleet.find(function (f) { return f.id === gCabId; }) || DATA.fleet[1];
+      var rate = gAc ? cab.acRate : cab.nonAcRate;
+      var balajiEst = Math.max(cab.minFare, 76 * rate);
+      var jaipurEst = Math.max(cab.minFare, 95 * rate);
+
+      garageImg.src = cab.img;
+      garageImg.alt = cab.name;
+      document.getElementById("bc-garage-badge").textContent = cab.seats + " • " + cab.luggage;
+      document.getElementById("bc-garage-title").textContent = cab.name;
+      document.getElementById("bc-garage-desc").textContent = cab.bestFor;
+      document.getElementById("bc-garage-rate").textContent = "Rs." + rate + "/km";
+      document.getElementById("bc-garage-balaji").textContent = "Rs." + balajiEst.toLocaleString("en-IN");
+      document.getElementById("bc-garage-jaipur").textContent = "Rs." + jaipurEst.toLocaleString("en-IN");
+      document.getElementById("bc-garage-cta").href = "p/book-cab.html?cab=" + encodeURIComponent(cab.id) + "&ac=" + (gAc ? "ac" : "nonac");
+
+      document.querySelectorAll("[data-garage-cab]").forEach(function (t) {
+        t.classList.toggle("active", t.getAttribute("data-garage-cab") === gCabId);
+      });
+      document.querySelectorAll("[data-garage-ac]").forEach(function (b) {
+        b.classList.toggle("active", (b.getAttribute("data-garage-ac") === "ac") === gAc);
+      });
+    }
+
+    document.querySelectorAll("[data-garage-cab]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        gCabId = btn.getAttribute("data-garage-cab");
+        renderGarage();
+      });
+    });
+    document.querySelectorAll("[data-garage-ac]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        gAc = btn.getAttribute("data-garage-ac") === "ac";
+        renderGarage();
+      });
+    });
+    renderGarage();
+  }
+
+  // Interactive Corridor Route Radar
+  var radarNodes = document.querySelectorAll(".bc-radar-node");
+  if (radarNodes.length) {
+    function selectRadarNode(node) {
+      radarNodes.forEach(function (n) { n.classList.toggle("active", n === node); });
+      var name = node.getAttribute("data-rname");
+      var km = Number(node.getAttribute("data-rkm")) || 38;
+      var time = node.getAttribute("data-rtime") || "~45 mins";
+      var trip = node.getAttribute("data-rtrip") || "sameday";
+      var mult = trip === "oneway" ? 1 : 2;
+      var estHatch = Math.max(300, km * mult * 11);
+      var estSedan = Math.max(400, km * mult * 14);
+
+      document.getElementById("bc-r-title").textContent = "Bandikui → " + name;
+      document.getElementById("bc-r-meta").textContent = km + " km each way • " + time + " • " + (trip === "oneway" ? "One-Way Drop" : "Same-Day Return (" + (km * 2) + " km)");
+      document.getElementById("bc-r-hatch").textContent = "Rs." + estHatch.toLocaleString("en-IN");
+      document.getElementById("bc-r-sedan").textContent = "Rs." + estSedan.toLocaleString("en-IN");
+      document.getElementById("bc-r-book").href = "p/book-cab.html?dest=" + encodeURIComponent(name) + "&km=" + km + "&trip=" + trip;
+    }
+
+    radarNodes.forEach(function (n) {
+      n.addEventListener("click", function () { selectRadarNode(n); });
+    });
+    selectRadarNode(radarNodes[0]);
   }
 
   // Homepage Live Online Drivers Strip (Supabase vehicles)
@@ -582,29 +655,4 @@
     });
     document.getElementById("bc-pwa-close").addEventListener("click", function () { banner.remove(); });
   });
-
-  // Subtle Animated Floating Vehicles Overlay (from BandikuiCabs.App theme)
-  if (!document.getElementById("bc-animated-cars") && document.body) {
-    var carsLayer = document.createElement("div");
-    carsLayer.id = "bc-animated-cars";
-    carsLayer.setAttribute("aria-hidden", "true");
-    carsLayer.style.cssText = "position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;";
-    var carIcons = ["car", "car-front", "car-taxi-front", "bus-front"];
-    for (var ci = 0; ci < 5; ci++) {
-      var carEl = document.createElement("div");
-      var goLeft = ci % 2 === 1;
-      var topVh = 14 + ci * 17;
-      var durSec = 22 + ci * 6;
-      var delaySec = -(ci * 5);
-      carEl.style.cssText =
-        "position:absolute;top:" + topVh + "vh;opacity:0.055;color:#ca8a04;" +
-        "transform:" + (goLeft ? "scaleX(-1)" : "none") + ";" +
-        "animation:" + (goLeft ? "bcDriveLeft" : "bcDriveRight") + " " + durSec + "s linear infinite;" +
-        "animation-delay:" + delaySec + "s;";
-      carEl.innerHTML = '<i data-lucide="' + carIcons[ci % carIcons.length] + '" style="width:44px;height:44px;"></i>';
-      carsLayer.appendChild(carEl);
-    }
-    document.body.appendChild(carsLayer);
-    if (typeof lucide !== "undefined") lucide.createIcons();
-  }
 })();
