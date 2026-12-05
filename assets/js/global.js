@@ -523,4 +523,29 @@
     });
     document.getElementById("bc-pwa-close").addEventListener("click", function () { banner.remove(); });
   });
+
+  // Subtle Animated Floating Vehicles Overlay (from BandikuiCabs.App theme)
+  if (!document.getElementById("bc-animated-cars") && document.body) {
+    var carsLayer = document.createElement("div");
+    carsLayer.id = "bc-animated-cars";
+    carsLayer.setAttribute("aria-hidden", "true");
+    carsLayer.style.cssText = "position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;";
+    var carIcons = ["car", "car-front", "car-taxi-front", "bus-front"];
+    for (var ci = 0; ci < 5; ci++) {
+      var carEl = document.createElement("div");
+      var goLeft = ci % 2 === 1;
+      var topVh = 14 + ci * 17;
+      var durSec = 22 + ci * 6;
+      var delaySec = -(ci * 5);
+      carEl.style.cssText =
+        "position:absolute;top:" + topVh + "vh;opacity:0.055;color:#ca8a04;" +
+        "transform:" + (goLeft ? "scaleX(-1)" : "none") + ";" +
+        "animation:" + (goLeft ? "bcDriveLeft" : "bcDriveRight") + " " + durSec + "s linear infinite;" +
+        "animation-delay:" + delaySec + "s;";
+      carEl.innerHTML = '<i data-lucide="' + carIcons[ci % carIcons.length] + '" style="width:44px;height:44px;"></i>';
+      carsLayer.appendChild(carEl);
+    }
+    document.body.appendChild(carsLayer);
+    if (typeof lucide !== "undefined") lucide.createIcons();
+  }
 })();

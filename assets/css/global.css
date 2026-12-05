@@ -1216,6 +1216,33 @@ img { max-width: 100%; height: auto; display: block; }
 #bc-panes { padding: 14px; overflow-y: auto; }
 .bc-wa-submit { width: 100%; padding: 11px; border: none; border-radius: 10px; background: var(--emerald); color: #fff; font-weight: 700; font-size: 13.5px; display: flex; align-items: center; justify-content: center; gap: 8px; }
 
+/* ---------- How It Works Numbered Steps & Animated Background Cars ---------- */
+.bc-step-card { text-align: center; background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); padding: 28px 22px; box-shadow: var(--sh-sm); }
+.bc-step-num {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--volt);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 23px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  box-shadow: 0 8px 18px rgba(13, 19, 33, 0.16);
+}
+
+@keyframes bcDriveRight {
+  0% { left: -120px; }
+  100% { left: 110vw; }
+}
+@keyframes bcDriveLeft {
+  0% { right: -120px; }
+  100% { right: 110vw; }
+}
+
 @media (max-width: 1024px) {
   .bc-nav-links { display: none; }
   .bc-menu-btn { display: inline-flex; }
