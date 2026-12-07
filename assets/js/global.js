@@ -721,42 +721,65 @@
     });
   }
 
-  // PWA Install Banner (Delayed & Dismissible; disabled on focused booking page)
+  function isHomePage() {
+    if (isBookingAppPage()) return false;
+    var p = (window.location.pathname || "").toLowerCase();
+    return Boolean(document.getElementById("qc-cab")) || p === "/" || p.endsWith("/index.html") || p.endsWith("/bandikuicabs/");
+  }
+
+  // PWA Install Banner (Always shown promptly on Homepage; disabled on focused booking page)
   var deferredPrompt = null;
+  function showPwaBanner() {
+    if (isBookingAppPage()) return;
+    if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return;
+    if (window.navigator && window.navigator.standalone) return;
+    try { if (sessionStorage.getItem("bc_pwa_sess_hide") === "1") return; } catch (err) {}
+    if (document.getElementById("bc-pwa-banner")) return;
+
+    var banner = document.createElement("div");
+    banner.id = "bc-pwa-banner";
+    banner.style.cssText = "position:fixed;bottom:14px;left:12px;right:78px;z-index:980;background:#fff;border:1.5px solid #e2e8f0;border-radius:16px;padding:10px 12px;box-shadow:0 14px 32px rgba(17,24,39,.16);display:flex;align-items:center;gap:10px;max-width:340px;";
+    banner.innerHTML =
+      '<div style="width:38px;height:38px;border-radius:10px;background:#111827;color:#facc15;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">BC</div>' +
+      '<div style="flex:1;min-width:0;"><strong style="display:block;font-size:13.5px;color:#111827;">BandikuiCabs App</strong><span id="bc-pwa-sub" style="display:block;font-size:11.5px;color:#64748b;">Install for 1-tap booking</span></div>' +
+      '<button type="button" id="bc-pwa-install" style="background:#facc15;color:#111827;border:none;padding:7px 13px;border-radius:9999px;font-size:12px;font-weight:800;flex-shrink:0;">Install</button>' +
+      '<button type="button" id="bc-pwa-close" aria-label="Dismiss" style="background:none;border:none;color:#94a3b8;font-size:16px;padding:2px;flex-shrink:0;">&#10005;</button>';
+    document.body.appendChild(banner);
+
+    document.getElementById("bc-pwa-install").addEventListener("click", function () {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(function (choice) {
+          if (choice && choice.outcome === "accepted") {
+            banner.remove();
+            try { sessionStorage.setItem("bc_pwa_sess_hide", "1"); } catch (err) {}
+          }
+          deferredPrompt = null;
+        });
+      } else {
+        var sub = document.getElementById("bc-pwa-sub");
+        if (sub) {
+          sub.textContent = "Tap browser menu (\u22EE) \u2192 Add to Home screen / Install App";
+          sub.style.color = "#111827";
+        }
+      }
+    });
+    document.getElementById("bc-pwa-close").addEventListener("click", function () {
+      banner.remove();
+      try { sessionStorage.setItem("bc_pwa_sess_hide", "1"); } catch (err) {}
+    });
+  }
+
   window.addEventListener("beforeinstallprompt", function (e) {
     e.preventDefault();
     if (isBookingAppPage()) return;
     deferredPrompt = e;
-    if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return;
-    try { if (localStorage.getItem("bc_pwa_hide") === "1") return; } catch (err) {}
-    if (document.getElementById("bc-pwa-banner")) return;
-
-    setTimeout(function () {
-      if (!deferredPrompt || document.getElementById("bc-pwa-banner")) return;
-      var banner = document.createElement("div");
-      banner.id = "bc-pwa-banner";
-      banner.style.cssText = "position:fixed;bottom:14px;left:12px;right:78px;z-index:980;background:#fff;border:1.5px solid #e2e8f0;border-radius:16px;padding:10px 12px;box-shadow:0 14px 32px rgba(17,24,39,.16);display:flex;align-items:center;gap:10px;max-width:340px;";
-      banner.innerHTML =
-        '<div style="width:38px;height:38px;border-radius:10px;background:#111827;color:#facc15;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">BC</div>' +
-        '<div style="flex:1;"><strong style="display:block;font-size:13.5px;color:#111827;">BandikuiCabs App</strong><span style="font-size:11.5px;color:#64748b;">Install for 1-tap booking</span></div>' +
-        '<button type="button" id="bc-pwa-install" style="background:#facc15;color:#111827;border:none;padding:7px 13px;border-radius:9999px;font-size:12px;font-weight:800;">Install</button>' +
-        '<button type="button" id="bc-pwa-close" aria-label="Dismiss" style="background:none;border:none;color:#94a3b8;font-size:16px;padding:2px;">&#10005;</button>';
-      document.body.appendChild(banner);
-
-      document.getElementById("bc-pwa-install").addEventListener("click", function () {
-        banner.remove();
-        try { localStorage.setItem("bc_pwa_hide", "1"); } catch (err) {}
-        if (deferredPrompt) {
-          deferredPrompt.prompt();
-          deferredPrompt.userChoice.then(function () { deferredPrompt = null; });
-        }
-      });
-      document.getElementById("bc-pwa-close").addEventListener("click", function () {
-        banner.remove();
-        try { localStorage.setItem("bc_pwa_hide", "1"); } catch (err) {}
-      });
-    }, 8000);
+    setTimeout(showPwaBanner, 900);
   });
+
+  if (isHomePage()) {
+    setTimeout(showPwaBanner, 1500);
+  }
 
   // =========================================================================
   // Animmaster Motion System: 3D SplitText Hero, Rotating Header CTA,
