@@ -680,7 +680,7 @@
     var dispatchCard =
       '<div class="bc-dcard" style="border-style:dashed;background:#fffdf5;">' +
         '<div class="bc-dtop">' +
-          '<div class="bc-davatar" style="background:#0d1321;color:#facc15;">BC</div>' +
+          '<div class="bc-davatar" style="background:#fef08a;color:#0f172a;border:1px solid #eab308;">BC</div>' +
           '<div style="flex:1;min-width:0;">' +
             '<div class="bc-dname">Instant BandikuiCabs Dispatch <span class="bc-rec-pill">Fastest</span></div>' +
             '<div class="bc-dmodel">' + esc(fallbackCab.name) + ' &bull; Nearest Station / Stand Driver</div>' +
@@ -739,14 +739,14 @@
 
     document.getElementById("bk-m-price").innerHTML = estFare
       ? '<div class="bc-price-box">' +
-          '<div style="font-size:11.5px;text-transform:uppercase;color:#cbd5e1;font-weight:700;">Estimated Fare (' + esc(tripLabel) + ')</div>' +
+          '<div style="font-size:11.5px;text-transform:uppercase;color:#475569;font-weight:700;">Estimated Fare (' + esc(tripLabel) + ')</div>' +
           '<div class="bc-price-amt">Rs.' + estFare.toLocaleString("en-IN") + '</div>' +
-          '<div style="font-size:11.5px;color:#fde047;font-weight:700;">ZERO ADVANCE &bull; PAY DRIVER DIRECTLY</div>' +
+          '<div style="font-size:11.5px;color:#15803d;font-weight:700;">ZERO ADVANCE &bull; PAY DRIVER DIRECTLY</div>' +
         '</div>'
       : '<div class="bc-price-box">' +
-          '<div style="font-size:11.5px;text-transform:uppercase;color:#cbd5e1;font-weight:700;">Fare Dispatch</div>' +
+          '<div style="font-size:11.5px;text-transform:uppercase;color:#475569;font-weight:700;">Fare Dispatch</div>' +
           '<div class="bc-price-amt">Ask Quote</div>' +
-          '<div style="font-size:11.5px;color:#fde047;font-weight:700;">EXACT QUOTE ON WHATSAPP (+91 75976 92374)</div>' +
+          '<div style="font-size:11.5px;color:#15803d;font-weight:700;">EXACT QUOTE ON WHATSAPP (+91 75976 92374)</div>' +
         '</div>';
 
     var phone = elPhone.value.replace(/\D/g, "").slice(-10);
