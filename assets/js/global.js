@@ -255,7 +255,7 @@
     if (!pkgGrid) return;
     pkgGrid.innerHTML = list.map(function (p) {
       var routeText = String(p.route || "").replace(/7$/, "");
-      var est = calcFare(0, "sameday", p.km || 66);
+      var est = calcFare(0, "sameday", p.km || 70);
       return (
         '<a class="bc-route-card" href="p/book-cab.html?dest=' + encodeURIComponent(p.name) + '&pkgKm=' + encodeURIComponent(p.km || 0) + '">' +
           '<div class="bc-route-left">' +
@@ -304,7 +304,7 @@
       }
 
       var isRound = tripSel.value === "round";
-      var est = calcFare(destObj.km || 33, isRound ? "sameday" : "oneway", 0);
+      var est = calcFare(destObj.km || 35, isRound ? "sameday" : "oneway", 0);
       var estText = "Rs." + est.toLocaleString("en-IN");
       fareOut.textContent = estText;
       metaOut.textContent = destObj.km + " km route • " + (isRound ? "Round Trip" : "One-Way Drop") + " • " + cabObj.shortName + " (" + (isAc ? "AC" : "Non-AC") + ")";
@@ -618,7 +618,7 @@
 
     function renderGarage(animateSwitch) {
       var cab = DATA.fleet.find(function (f) { return f.id === gCabId; }) || DATA.fleet[0];
-      var balajiEst = calcFare(33, "sameday");
+      var balajiEst = calcFare(35, "sameday");
       var jaipurEst = calcFare(90, "oneway");
 
       function applyGarageValues() {
@@ -682,7 +682,7 @@
     function selectRadarNode(node) {
       radarNodes.forEach(function (n) { n.classList.toggle("active", n === node); });
       var name = node.getAttribute("data-rname");
-      var km = Number(node.getAttribute("data-rkm")) || 33;
+      var km = Number(node.getAttribute("data-rkm")) || 35;
       var time = node.getAttribute("data-rtime") || "~45 mins";
       var trip = node.getAttribute("data-rtrip") || "sameday";
       var estRound = calcFare(km, "sameday");

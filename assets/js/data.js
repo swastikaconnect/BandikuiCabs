@@ -94,7 +94,7 @@ window.BC_DATA = {
       id: 1,
       name: "Balaji Darshan",
       route: "Bandikui → Mehndipur Balaji → Bandikui",
-      km: 66,
+      km: 70,
       hours: "3–4 hrs",
       popular: true
     },
@@ -128,7 +128,7 @@ window.BC_DATA = {
     {
       id: "mehndipur-balaji",
       name: "Mehndipur Balaji Temple",
-      km: 33,
+      km: 35,
       duration: "45 mins",
       category: "temple",
       tag: "Pilgrimage",
