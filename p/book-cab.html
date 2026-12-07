@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/css/global.css?v=9.2" />
+  <link rel="stylesheet" href="../assets/css/global.css?v=9.3" />
   <script defer src="https://unpkg.com/lucide@latest"></script>
   
 </head>
@@ -81,12 +81,15 @@
 
       <div class="bc-form-group" style="margin-top:4px;">
         <label class="bc-soft-label" for="bk-pickup"><i data-lucide="map-pin" style="width:15px;height:15px;color:#16a34a;"></i> Pickup Location *</label>
-        <input class="bc-soft-input" id="bk-pickup" value="Bandikui Railway Station" placeholder="e.g. Bandikui Railway Station" maxlength="120" />
+        <div class="bc-dest-wrap">
+          <input class="bc-soft-input" id="bk-pickup" value="Bandikui Railway Station (Exit Gate, Platform 1)" placeholder="Type pickup (e.g. Exit Gate PF 1, Taxi Stand)..." maxlength="120" autocomplete="off" />
+          <div class="bc-suggestions" id="bk-pickup-suggestions"></div>
+        </div>
         <div class="bc-quick-tags" id="bk-pickup-tags">
-          <button type="button" class="bc-loc-tag active" data-pickup-preset="Bandikui Railway Station">Railway Station</button>
+          <button type="button" class="bc-loc-tag active" data-pickup-preset="Bandikui Railway Station (Exit Gate, Platform 1)">Exit Gate PF 1</button>
           <button type="button" class="bc-loc-tag" data-pickup-preset="Bandikui Taxi Stand">Taxi Stand</button>
           <button type="button" class="bc-loc-tag" data-pickup-preset="Agra Phatak, Bandikui">Agra Phatak</button>
-          <button type="button" class="bc-loc-tag" data-pickup-preset="Baswa Road / Bus Stand, Bandikui">Bus Stand</button>
+          <button type="button" class="bc-loc-tag" data-pickup-preset="Bandikui Bus Stand">Bus Stand</button>
         </div>
       </div>
 
@@ -343,10 +346,10 @@
     </div>
   </div>
 </div>
-<script defer src="../assets/js/data.js?v=9.2"></script>
+<script defer src="../assets/js/data.js?v=9.3"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script defer src="../assets/js/supabase-client.js?v=9.2"></script>
-<script defer src="../assets/js/global.js?v=9.2"></script>
-<script defer src="../assets/js/booking.js?v=9.2"></script>
+<script defer src="../assets/js/supabase-client.js?v=9.3"></script>
+<script defer src="../assets/js/global.js?v=9.3"></script>
+<script defer src="../assets/js/booking.js?v=9.3"></script>
 </body>
 </html>

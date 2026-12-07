@@ -31,6 +31,7 @@
   var elName = document.getElementById("bk-name");
   var elPhone = document.getElementById("bk-phone");
   var elPickup = document.getElementById("bk-pickup");
+  var elPickupSugg = document.getElementById("bk-pickup-suggestions");
   var elTrainWrap = document.getElementById("bk-train-wrap");
   var elTrain = document.getElementById("bk-train");
   var elDest = document.getElementById("bk-dest");
@@ -174,31 +175,40 @@
   }
 
   function syncActiveLocationTags() {
-    var pNorm = norm(elPickup.value);
+    var util = window.BC_UTIL || {};
     document.querySelectorAll("#bk-pickup-tags [data-pickup-preset]").forEach(function (btn) {
       var preset = btn.getAttribute("data-pickup-preset");
-      btn.classList.toggle("active", norm(preset) === pNorm || pNorm.indexOf(norm(btn.textContent)) !== -1);
+      var hit = util.matchPickupPreset ? util.matchPickupPreset(elPickup.value, preset) : (norm(preset) === norm(elPickup.value));
+      btn.classList.toggle("active", !!hit);
     });
 
-    var dNorm = norm(elDest.value);
     document.querySelectorAll("#bk-dest-tags [data-dest-preset]").forEach(function (btn) {
       var preset = btn.getAttribute("data-dest-preset");
-      var pn = norm(preset);
-      var hit = dNorm && (dNorm === pn || dNorm.indexOf(pn) !== -1 || pn.indexOf(dNorm) !== -1);
+      var hit = util.matchDestPreset ? util.matchDestPreset(elDest.value, preset) : (norm(preset) === norm(elDest.value));
       btn.classList.toggle("active", !!hit);
     });
   }
 
   function toggleTrainField() {
     var p = (elPickup.value || "").toLowerCase();
-    var isStation = p.indexOf("station") !== -1 || p.indexOf("junction") !== -1 || p.indexOf("platform") !== -1;
+    var isStation = p.indexOf("station") !== -1 || p.indexOf("junction") !== -1 || p.indexOf("platform") !== -1 || p.indexOf("exit gate") !== -1;
     if (elTrainWrap) elTrainWrap.style.display = isStation ? "block" : "none";
+  }
+
+  if (window.BC_UTIL && window.BC_UTIL.bindPickupSuggest && elPickupSugg) {
+    window.BC_UTIL.bindPickupSuggest(elPickup, elPickupSugg, function () {
+      toggleTrainField();
+      syncActiveLocationTags();
+      updateStep1Fare();
+      saveDraft();
+    });
   }
 
   // Clickable Pickup Tags -> instant auto-fill
   document.querySelectorAll("#bk-pickup-tags [data-pickup-preset]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       elPickup.value = btn.getAttribute("data-pickup-preset");
+      if (elPickupSugg) elPickupSugg.classList.remove("show");
       toggleTrainField();
       syncActiveLocationTags();
       updateStep1Fare();
@@ -448,7 +458,9 @@
       if (d.name && !elName.value) elName.value = d.name;
       if (d.phone && !elPhone.value) elPhone.value = d.phone;
       if (!skipRouteFields) {
-        if (d.pickup) elPickup.value = d.pickup;
+        if (d.pickup) {
+          elPickup.value = d.pickup === "Bandikui Railway Station" ? "Bandikui Railway Station (Exit Gate, Platform 1)" : d.pickup;
+        }
         if (d.dest) elDest.value = d.dest;
       }
       if (d.train && elTrain) elTrain.value = d.train;
@@ -854,6 +866,7 @@
     });
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(localList.slice(0, 20)));
+      localStorage.setItem("bc_last_name", p.customer_name);
       localStorage.setItem("bc_last_phone", p.customer_phone);
       localStorage.removeItem(DRAFT_KEY);
     } catch (e) {}

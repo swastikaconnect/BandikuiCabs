@@ -9,6 +9,18 @@ window.BC_DATA = {
   address: "Near Railway Station & Taxi Stand, Bandikui, Dausa, Rajasthan 303313",
   mapsUrl: "https://maps.app.goo.gl/t37sC3Nw535McnMA7",
 
+  pickups: [
+    { name: "Bandikui Railway Station (Exit Gate, Platform 1)", tag: "Recommended • Low Traffic", alias: "exit gate platform 1 railway station" },
+    { name: "Bandikui Railway Station (Main Gate)", tag: "Main Station", alias: "main gate station" },
+    { name: "Bandikui Taxi Stand", tag: "City Center", alias: "taxi stand" },
+    { name: "Agra Phatak, Bandikui", tag: "Crossing", alias: "agra phatak" },
+    { name: "Bandikui Bus Stand", tag: "Bus Stand", alias: "bus stand" },
+    { name: "Baswa Road, Bandikui", tag: "Highway Link", alias: "baswa road" },
+    { name: "Sikandra Road, Bandikui", tag: "NH-21 Link", alias: "sikandra road" },
+    { name: "Railway Colony, Bandikui", tag: "Residential", alias: "railway colony" },
+    { name: "Court Road / Collectorate, Bandikui", tag: "Town Area", alias: "court road" }
+  ],
+
   fleet: [
     {
       id: "other",

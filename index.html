@@ -22,7 +22,7 @@
   <link rel="dns-prefetch" href="https://nzoylzpbmrskhmrkgwxp.supabase.co" />
   <link rel="preload" as="image" href="assets/img/hero-cab.jpg" fetchpriority="high" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/global.css?v=9.2" />
+  <link rel="stylesheet" href="assets/css/global.css?v=9.3" />
   <script defer src="https://unpkg.com/lucide@latest"></script>
   <script type="application/ld+json">
   {
@@ -102,12 +102,14 @@
       </div>
     </div>
 
-    <!-- Right: Floating Uber/Ola Style Interactive Ride Dock -->
+    <!-- Right: Crisp Cab App Quick Book Card -->
     <div class="bc-ride-box">
-      <div class="bc-mode-tabs">
-        <button type="button" class="bc-mode-tab active" data-mode="daily">Daily / City</button>
-        <button type="button" class="bc-mode-tab" data-mode="packages">Packages</button>
-        <button type="button" class="bc-mode-tab" data-mode="outstation">Outstation</button>
+      <div class="bc-ride-head">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="bc-dot-live"></span>
+          <strong>Quick Book</strong>
+        </div>
+        <span class="bc-ride-pill">10-Min Pickup &bull; 0% Surge</span>
       </div>
 
       <form id="bc-hero-quick-form" data-book-url="p/book-cab.html">
@@ -115,22 +117,25 @@
           <div class="bc-route-line"></div>
           <div class="bc-dot-pickup"></div>
           <div class="bc-sq-drop"></div>
-          <div class="bc-form-group" style="margin-bottom:10px;">
-            <input class="bc-input" id="qc-pickup" type="text" value="Bandikui Railway Station" placeholder="Enter pickup location" maxlength="120" required />
+          <div class="bc-form-group bc-dest-wrap" style="margin-bottom:10px;">
+            <input class="bc-input" id="qc-pickup" type="text" value="Bandikui Railway Station (Exit Gate, Platform 1)" placeholder="Type pickup (e.g. Exit Gate PF 1, Taxi Stand)..." maxlength="120" autocomplete="off" required />
+            <div class="bc-suggestions" id="qc-pickup-sugg"></div>
           </div>
-          <div class="bc-form-group" style="margin-bottom:0;">
-            <select class="bc-select" id="qc-dest" aria-label="Select destination"></select>
+          <div class="bc-form-group bc-dest-wrap" style="margin-bottom:0;">
+            <input class="bc-input" id="qc-dest" type="text" value="Mehndipur Balaji Temple" placeholder="Type drop location (e.g. Balaji, Jaipur, Abhaneri)..." maxlength="120" autocomplete="off" required />
+            <div class="bc-suggestions" id="qc-dest-sugg"></div>
           </div>
         </div>
 
         <div style="margin-bottom:10px;">
           <div class="bc-quick-tags" style="margin-top:0;margin-bottom:6px;">
-            <button type="button" class="bc-preset-pill active" data-qc-pickup="Bandikui Railway Station">Station Gate</button>
+            <button type="button" class="bc-preset-pill active" data-qc-pickup="Bandikui Railway Station (Exit Gate, Platform 1)">Exit Gate PF 1</button>
             <button type="button" class="bc-preset-pill" data-qc-pickup="Bandikui Taxi Stand">Taxi Stand</button>
             <button type="button" class="bc-preset-pill" data-qc-pickup="Agra Phatak, Bandikui">Agra Phatak</button>
+            <button type="button" class="bc-preset-pill" data-qc-pickup="Bandikui Bus Stand">Bus Stand</button>
           </div>
           <div class="bc-quick-tags" style="margin-top:0;margin-bottom:4px;">
-            <button type="button" class="bc-loc-tag" data-qc-dest="Mehndipur Balaji">Mehndipur Balaji</button>
+            <button type="button" class="bc-loc-tag active" data-qc-dest="Mehndipur Balaji">Mehndipur Balaji</button>
             <button type="button" class="bc-loc-tag" data-qc-dest="Abhaneri">Abhaneri</button>
             <button type="button" class="bc-loc-tag" data-qc-dest="Jaipur">Jaipur</button>
             <button type="button" class="bc-loc-tag" data-qc-dest="Bhangarh">Bhangarh</button>
@@ -516,6 +521,48 @@
       </div>
     </div>
 
+    <div class="bc-review-composer" id="bc-review-composer">
+      <div class="bc-rev-head">
+        <div>
+          <h3>Write a Verified Rider Review</h3>
+          <p style="font-size:13px;color:#64748b;margin:2px 0 0;">Enter the 10-digit mobile number you used to book your cab to unlock the comment box.</p>
+        </div>
+        <span class="bc-ride-pill">Booked Riders Only</span>
+      </div>
+      <div class="bc-rev-gate">
+        <input class="bc-soft-input" id="bc-rev-phone" type="tel" inputmode="numeric" maxlength="13" placeholder="Enter 10-digit booked mobile number..." aria-label="Booked mobile number for review verification" />
+        <button type="button" class="bc-btn bc-btn-ink" id="bc-rev-verify-btn" style="border-radius:9999px;padding:12px 22px;">Verify Booking</button>
+      </div>
+      <div class="bc-rev-status" id="bc-rev-status" role="status"></div>
+      <form class="bc-rev-form" id="bc-rev-form">
+        <div style="margin-bottom:10px;">
+          <span class="bc-soft-label" style="margin-bottom:6px;">Your Rating</span>
+          <div class="bc-rev-stars" id="bc-rev-stars" role="radiogroup" aria-label="Rating out of 5 stars">
+            <button type="button" class="bc-rev-star lit" data-star="1" aria-label="1 star">&#9733;</button>
+            <button type="button" class="bc-rev-star lit" data-star="2" aria-label="2 stars">&#9733;</button>
+            <button type="button" class="bc-rev-star lit" data-star="3" aria-label="3 stars">&#9733;</button>
+            <button type="button" class="bc-rev-star lit" data-star="4" aria-label="4 stars">&#9733;</button>
+            <button type="button" class="bc-rev-star lit" data-star="5" aria-label="5 stars">&#9733;</button>
+          </div>
+        </div>
+        <div class="bc-grid-2" style="gap:10px;margin-bottom:10px;">
+          <div>
+            <label class="bc-soft-label" for="bc-rev-name">Your Name *</label>
+            <input class="bc-soft-input" id="bc-rev-name" type="text" maxlength="50" placeholder="Your full name" required />
+          </div>
+          <div>
+            <label class="bc-soft-label" for="bc-rev-route">Route / Trip</label>
+            <input class="bc-soft-input" id="bc-rev-route" type="text" maxlength="60" placeholder="e.g. Bandikui to Balaji" />
+          </div>
+        </div>
+        <div style="margin-bottom:12px;">
+          <label class="bc-soft-label" for="bc-rev-text">Your Ride Experience *</label>
+          <textarea class="bc-soft-input" id="bc-rev-text" rows="3" maxlength="320" placeholder="Tell others about pickup at Exit Gate PF 1, cab cleanliness &amp; driver..." required></textarea>
+        </div>
+        <button type="submit" class="bc-btn bc-btn-wa" id="bc-rev-submit-btn" style="border-radius:9999px;padding:12px 24px;">Post Verified Review</button>
+      </form>
+    </div>
+
     <div class="bc-section-head" style="margin-bottom:24px;">
       <span class="bc-eyebrow">FAQ</span>
       <h2 style="font-size:clamp(24px,3.2vw,32px);">Common Questions</h2>
@@ -591,9 +638,74 @@
     </div>
   </div>
 </footer>
-<script defer src="assets/js/data.js?v=9.2"></script>
+<!-- Quick WhatsApp Dispatch Pre-Form Modal (Collects brief trip info before opening WhatsApp) -->
+<div class="bc-overlay" id="qc-wa-overlay" aria-hidden="true">
+  <div class="bc-modal" role="dialog" aria-modal="true" aria-labelledby="qc-m-title">
+    <div class="bc-modal-head">
+      <h3 id="qc-m-title">Quick Details for Driver</h3>
+      <p id="qc-m-route">Pickup &rarr; Destination</p>
+      <button type="button" class="bc-modal-close" id="qc-wa-close" aria-label="Close popup">&#10005;</button>
+    </div>
+    <form class="bc-modal-body" id="qc-wa-modal-form">
+      <div class="bc-fare-pill-bar" style="margin-bottom:14px;">
+        <div>
+          <small id="qc-m-cab">Maruti Eeco / Van (AC)</small>
+          <span style="font-size:12px;color:#475569;" id="qc-m-meta">Fill quick trip details so driver can confirm right away</span>
+        </div>
+        <strong id="qc-m-fare">Rs.--</strong>
+      </div>
+      <div class="bc-grid-2" style="gap:10px;margin-bottom:10px;">
+        <div class="bc-form-group" style="margin:0;">
+          <label class="bc-soft-label" for="qc-m-name">Your Name *</label>
+          <input class="bc-soft-input" id="qc-m-name" type="text" placeholder="Full Name" maxlength="60" required />
+        </div>
+        <div class="bc-form-group" style="margin:0;">
+          <label class="bc-soft-label" for="qc-m-phone">WhatsApp / Mobile *</label>
+          <input class="bc-soft-input" id="qc-m-phone" type="tel" inputmode="numeric" placeholder="10-digit number" maxlength="13" required />
+        </div>
+      </div>
+      <div class="bc-form-group" style="margin-bottom:10px;">
+        <label class="bc-soft-label">Passengers (Male / Female / Children) *</label>
+        <div class="bc-pax-grid">
+          <div class="bc-pax-box">
+            <label for="qc-m-male">Male</label>
+            <div class="bc-pax-ctrl">
+              <button type="button" class="bc-pax-step" data-qc-pax="-1" data-qc-target="qc-m-male" aria-label="Decrease male">-</button>
+              <input class="bc-pax-input" id="qc-m-male" type="number" inputmode="numeric" min="0" max="50" value="1" />
+              <button type="button" class="bc-pax-step" data-qc-pax="1" data-qc-target="qc-m-male" aria-label="Increase male">+</button>
+            </div>
+          </div>
+          <div class="bc-pax-box">
+            <label for="qc-m-female">Female</label>
+            <div class="bc-pax-ctrl">
+              <button type="button" class="bc-pax-step" data-qc-pax="-1" data-qc-target="qc-m-female" aria-label="Decrease female">-</button>
+              <input class="bc-pax-input" id="qc-m-female" type="number" inputmode="numeric" min="0" max="50" value="1" />
+              <button type="button" class="bc-pax-step" data-qc-pax="1" data-qc-target="qc-m-female" aria-label="Increase female">+</button>
+            </div>
+          </div>
+          <div class="bc-pax-box">
+            <label for="qc-m-child">Children</label>
+            <div class="bc-pax-ctrl">
+              <button type="button" class="bc-pax-step" data-qc-pax="-1" data-qc-target="qc-m-child" aria-label="Decrease child">-</button>
+              <input class="bc-pax-input" id="qc-m-child" type="number" inputmode="numeric" min="0" max="50" value="0" />
+              <button type="button" class="bc-pax-step" data-qc-pax="1" data-qc-target="qc-m-child" aria-label="Increase child">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bc-form-group" style="margin-bottom:14px;">
+        <label class="bc-soft-label" for="qc-m-note">Pickup Timing / Train No. (Optional)</label>
+        <input class="bc-soft-input" id="qc-m-note" type="text" placeholder="e.g. Right now / 6:30 AM / Train 12915" maxlength="100" />
+      </div>
+      <button type="submit" class="bc-btn bc-btn-wa bc-btn-shine" id="qc-m-send" style="width:100%;padding:14px;border-radius:9999px;font-size:15px;">
+        Send Ride Details on WhatsApp &rarr;
+      </button>
+    </form>
+  </div>
+</div>
+<script defer src="assets/js/data.js?v=9.3"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script defer src="assets/js/supabase-client.js?v=9.2"></script>
-<script defer src="assets/js/global.js?v=9.2"></script>
+<script defer src="assets/js/supabase-client.js?v=9.3"></script>
+<script defer src="assets/js/global.js?v=9.3"></script>
 </body>
 </html>
