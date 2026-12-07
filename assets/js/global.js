@@ -74,6 +74,7 @@
       );
     }).join("");
     if (typeof lucide !== "undefined") lucide.createIcons();
+    if (window.BC_ANIM_REFRESH) window.BC_ANIM_REFRESH();
   }
 
   if (pkgGrid && DATA.packages) {
@@ -314,20 +315,32 @@
         var pRoutes = document.getElementById("bc-pane-routes");
         var pPkgs = document.getElementById("bc-pane-packages");
         var pRadar = document.getElementById("bc-pane-radar");
-        if (pRoutes) pRoutes.style.display = target === "routes" ? "block" : "none";
-        if (pPkgs) pPkgs.style.display = target === "packages" ? "block" : "none";
-        if (pRadar) pRadar.style.display = target === "radar" ? "block" : "none";
+        if (pRoutes) {
+          pRoutes.style.display = target === "routes" ? "block" : "none";
+          if (target === "routes") { pRoutes.classList.remove("bc-pane-fade-in"); void pRoutes.offsetWidth; pRoutes.classList.add("bc-pane-fade-in"); }
+        }
+        if (pPkgs) {
+          pPkgs.style.display = target === "packages" ? "block" : "none";
+          if (target === "packages") { pPkgs.classList.remove("bc-pane-fade-in"); void pPkgs.offsetWidth; pPkgs.classList.add("bc-pane-fade-in"); }
+        }
+        if (pRadar) {
+          pRadar.style.display = target === "radar" ? "block" : "none";
+          if (target === "radar") { pRadar.classList.remove("bc-pane-fade-in"); void pRadar.offsetWidth; pRadar.classList.add("bc-pane-fade-in"); }
+        }
+        if (window.BC_ANIM_REFRESH) window.BC_ANIM_REFRESH();
       });
     });
   }
 
-  // Interactive Fleet Garage Spotlight (Ola / Uber Car Showcase)
+  // Interactive Fleet Garage Spotlight (Ola / Uber Car Showcase + Animmaster Blur Crossfade)
   var garageImg = document.getElementById("bc-garage-img");
   if (garageImg && DATA.fleet) {
     var gCabId = "sedan";
     var gAc = true;
+    var garageStageEl = document.querySelector(".bc-garage-stage");
+    var garageTimer = null;
 
-    function renderGarage() {
+    function renderGarage(animateSwitch) {
       var EECO_DEF = {
         id: "other",
         name: "Other Vehicles (Maruti Eeco / Van)",
@@ -345,18 +358,25 @@
       var balajiEst = Math.max(cab.minFare, 76 * rate);
       var jaipurEst = Math.max(cab.minFare, 95 * rate);
 
-      garageImg.src = cab.img;
-      garageImg.alt = cab.name;
-      document.getElementById("bc-garage-badge").textContent = cab.seats + " • " + cab.luggage;
-      document.getElementById("bc-garage-title").textContent = cab.name;
-      document.getElementById("bc-garage-desc").textContent = cab.bestFor;
-      document.getElementById("bc-garage-rate").textContent = "Rs." + rate + "/km";
-      document.getElementById("bc-garage-balaji").textContent = "Rs." + balajiEst.toLocaleString("en-IN");
-      document.getElementById("bc-garage-jaipur").textContent = "Rs." + jaipurEst.toLocaleString("en-IN");
-      var ctaEl = document.getElementById("bc-garage-cta");
-      if (ctaEl) {
-        ctaEl.href = "p/book-cab.html?cab=" + encodeURIComponent(cab.id) + "&ac=" + (gAc ? "ac" : "nonac");
-        ctaEl.innerHTML = "Select " + escapeHtml(cab.shortName) + " &amp; See Drivers &rarr;";
+      function applyGarageValues() {
+        garageImg.src = cab.img;
+        garageImg.alt = cab.name;
+        document.getElementById("bc-garage-badge").textContent = cab.seats + " • " + cab.luggage;
+        document.getElementById("bc-garage-title").textContent = cab.name;
+        document.getElementById("bc-garage-desc").textContent = cab.bestFor;
+        document.getElementById("bc-garage-rate").textContent = "Rs." + rate + "/km";
+        document.getElementById("bc-garage-balaji").textContent = "Rs." + balajiEst.toLocaleString("en-IN");
+        document.getElementById("bc-garage-jaipur").textContent = "Rs." + jaipurEst.toLocaleString("en-IN");
+        var ctaEl = document.getElementById("bc-garage-cta");
+        if (ctaEl) {
+          ctaEl.href = "p/book-cab.html?cab=" + encodeURIComponent(cab.id) + "&ac=" + (gAc ? "ac" : "nonac");
+          var defSpan = ctaEl.querySelector(".bc-btn-swap-default");
+          if (defSpan) {
+            defSpan.innerHTML = "Select " + escapeHtml(cab.shortName) + " &amp; See Drivers &rarr;";
+          } else {
+            ctaEl.innerHTML = "Select " + escapeHtml(cab.shortName) + " &amp; See Drivers &rarr;";
+          }
+        }
       }
 
       document.querySelectorAll("[data-garage-cab]").forEach(function (t) {
@@ -365,21 +385,32 @@
       document.querySelectorAll("[data-garage-ac]").forEach(function (b) {
         b.classList.toggle("active", (b.getAttribute("data-garage-ac") === "ac") === gAc);
       });
+
+      if (animateSwitch && garageStageEl) {
+        clearTimeout(garageTimer);
+        garageStageEl.classList.add("is-switching");
+        garageTimer = setTimeout(function () {
+          applyGarageValues();
+          garageStageEl.classList.remove("is-switching");
+        }, 145);
+      } else {
+        applyGarageValues();
+      }
     }
 
     document.querySelectorAll("[data-garage-cab]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         gCabId = btn.getAttribute("data-garage-cab");
-        renderGarage();
+        renderGarage(true);
       });
     });
     document.querySelectorAll("[data-garage-ac]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         gAc = btn.getAttribute("data-garage-ac") === "ac";
-        renderGarage();
+        renderGarage(true);
       });
     });
-    renderGarage();
+    renderGarage(false);
   }
 
   // Interactive Corridor Route Radar
@@ -449,6 +480,7 @@
             '</a>'
           );
         }).join("");
+        if (window.BC_ANIM_REFRESH) window.BC_ANIM_REFRESH();
       })
       .catch(function () {});
   }
@@ -672,4 +704,353 @@
     });
     document.getElementById("bc-pwa-close").addEventListener("click", function () { banner.remove(); });
   });
+
+  // =========================================================================
+  // Animmaster Motion System: 3D SplitText Hero, Rotating Header CTA,
+  // rAF Shiny-Text Sweep, ScrollWatcher Reveals & Spotlight Card Glow
+  // =========================================================================
+  function prefersReducedMotion() {
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  function initHeroChoreography() {
+    if (prefersReducedMotion()) return;
+    var heroVisual = document.querySelector(".bc-hero-visual, .bc-page-hero");
+    if (!heroVisual) return;
+    var h1 = heroVisual.querySelector("h1");
+    if (!h1 || h1.getAttribute("data-split-done") === "1") return;
+    h1.setAttribute("data-split-done", "1");
+
+    var line2 = h1.querySelector(".hl");
+    if (line2 && !line2.classList.contains("bc-anim-color")) line2.classList.add("bc-anim-color");
+
+    var targetNode = null;
+    for (var i = 0; i < h1.childNodes.length; i++) {
+      var n = h1.childNodes[i];
+      if (n.nodeType === 3 && n.nodeValue && n.nodeValue.trim().length > 0) {
+        targetNode = n;
+        break;
+      }
+    }
+
+    var chars = [];
+    if (targetNode && typeof Element.prototype.animate === "function") {
+      var frag = document.createDocumentFragment();
+      var words = targetNode.nodeValue.split(/(\s+)/);
+      for (var w = 0; w < words.length; w++) {
+        var token = words[w];
+        if (!token) continue;
+        if (/^\s+$/.test(token)) {
+          frag.appendChild(document.createTextNode(token));
+        } else {
+          var wordSpan = document.createElement("span");
+          wordSpan.className = "bc-word";
+          for (var c = 0; c < token.length; c++) {
+            var ch = document.createElement("span");
+            ch.className = "bc-hero-char";
+            ch.textContent = token.charAt(c);
+            wordSpan.appendChild(ch);
+            chars.push(ch);
+          }
+          frag.appendChild(wordSpan);
+        }
+      }
+      targetNode.parentNode.replaceChild(frag, targetNode);
+
+      var maxStagger = Math.min(720, Math.max(240, chars.length * 24));
+      for (var k = 0; k < chars.length; k++) {
+        (function (el) {
+          var rx = Math.round((Math.random() - 0.5) * 1440);
+          var ry = Math.round((Math.random() - 0.5) * 110);
+          var delay = 60 + Math.round(Math.random() * maxStagger);
+          var anim = el.animate([
+            { opacity: 0, filter: "blur(12px)", transform: "perspective(1000px) translateY(" + ry + "px) rotateX(" + rx + "deg)" },
+            { opacity: 1, filter: "blur(0px)", transform: "perspective(1000px) translateY(0px) rotateX(0deg)" }
+          ], {
+            duration: 1150,
+            delay: delay,
+            easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+            fill: "both"
+          });
+          anim.onfinish = function () {
+            el.style.opacity = "";
+            el.style.filter = "";
+            el.style.transform = "";
+          };
+        })(chars[k]);
+      }
+    }
+
+    function animateEl(el, delayMs, yPx, useBlur) {
+      if (!el || typeof el.animate !== "function") return;
+      var fromState = { opacity: 0, transform: "translateY(" + yPx + "px)" };
+      var toState = { opacity: 1, transform: "translateY(0px)" };
+      if (useBlur) {
+        fromState.filter = "blur(10px)";
+        toState.filter = "blur(0px)";
+      }
+      var anim = el.animate([fromState, toState], {
+        duration: 950,
+        delay: delayMs,
+        easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+        fill: "both"
+      });
+      anim.onfinish = function () {
+        el.style.opacity = "";
+        el.style.filter = "";
+        el.style.transform = "";
+      };
+    }
+
+    animateEl(line2, 380, 20, true);
+    animateEl(heroVisual.querySelector(".bc-hero-badge-top, .bc-eyebrow"), 80, 12, true);
+    animateEl(heroVisual.querySelector("p.lead, p"), 540, 16, false);
+    var pills = heroVisual.querySelectorAll(".bc-glass-pill");
+    for (var p = 0; p < pills.length; p++) {
+      animateEl(pills[p], 660 + p * 90, 14, false);
+    }
+    animateEl(document.querySelector(".bc-ride-box"), 420, 24, true);
+  }
+
+  function initRotateTextHeader() {
+    var navWa = document.querySelector(".bc-nav-wa");
+    if (navWa && !navWa.hasAttribute("data-rotate-text")) {
+      navWa.setAttribute("data-rotate-text", "WhatsApp +91 75976 92374|10-Min Station Pickup|0% Surge \u2022 Instant Book");
+    }
+    var targets = document.querySelectorAll("[data-rotate-text]");
+    if (!targets.length || prefersReducedMotion()) return;
+    targets.forEach(function (el) {
+      if (el.getAttribute("data-rotate-init") === "1") return;
+      el.setAttribute("data-rotate-init", "1");
+      var textSpan = el.querySelector(".bc-btn-text") || el.querySelector("span");
+      if (!textSpan) return;
+      textSpan.classList.add("bc-btn-text");
+      var raw = el.getAttribute("data-rotate-text") || "";
+      var phrases = raw.split("|").map(function (s) { return s.trim(); }).filter(Boolean);
+      if (phrases.length < 2) return;
+      var idx = 0;
+      setInterval(function () {
+        if (document.hidden) return;
+        textSpan.classList.add("fade");
+        setTimeout(function () {
+          idx = (idx + 1) % phrases.length;
+          textSpan.textContent = phrases[idx];
+          textSpan.classList.remove("fade");
+        }, 420);
+      }, 3200);
+    });
+  }
+
+  function initShinyTextSweep() {
+    document.querySelectorAll(".bc-section-head h2, .bc-cta-banner h2, #bc-garage-title").forEach(function (h) {
+      if (!h.classList.contains("bc-shiny-text")) h.classList.add("bc-shiny-text");
+    });
+    var shinyNodes = document.querySelectorAll(".bc-shiny-text");
+    if (!shinyNodes.length || prefersReducedMotion() || typeof IntersectionObserver === "undefined") return;
+
+    var visible = new Set();
+    var pos = 150;
+    var lastTs = null;
+    var rafId = null;
+    var range = 200;
+    var durationMs = 2600;
+
+    function tick(ts) {
+      if (!lastTs) lastTs = ts;
+      var dt = Math.min(64, ts - lastTs);
+      lastTs = ts;
+      pos -= (range / durationMs) * dt;
+      if (pos < -50) pos += range;
+      visible.forEach(function (node) {
+        node.style.backgroundPosition = pos + "% center";
+      });
+      rafId = requestAnimationFrame(tick);
+    }
+    function startRaf() {
+      if (rafId === null && !document.hidden) {
+        lastTs = null;
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+    function stopRaf() {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    var shinyObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      });
+      if (visible.size > 0) startRaf();
+      else stopRaf();
+    }, { threshold: 0, rootMargin: "40px 0px" });
+
+    shinyNodes.forEach(function (n) { shinyObs.observe(n); });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stopRaf();
+      else if (visible.size > 0) startRaf();
+    });
+  }
+
+  var watcherObs = null;
+  function tagWatchedElements() {
+    var groups = [
+      ".bc-live-drivers-grid .bc-mini-driver",
+      ".bc-section-head",
+      ".bc-photo-grid .bc-photo-card",
+      ".bc-garage-controls",
+      ".bc-garage-stage",
+      ".bc-bento-grid .bc-bento-card",
+      ".bc-cards-3 .bc-card",
+      ".bc-cards-2 .bc-route-card",
+      ".bc-cards-4 .bc-card",
+      ".bc-faq-item",
+      ".bc-compare-row",
+      ".bc-contact-tile",
+      ".bc-step-card",
+      ".bc-cta-banner .bc-container",
+      ".bc-footer-grid > div"
+    ];
+    var staggerIdx = 0;
+    var newlyTagged = [];
+    groups.forEach(function (sel) {
+      var list = document.querySelectorAll(sel);
+      for (var i = 0; i < list.length; i++) {
+        var el = list[i];
+        if (el.hasAttribute("data-anim-watcher")) continue;
+        el.setAttribute("data-anim-watcher", "once");
+        var delayMs = Math.min(280, (staggerIdx % 4) * 65);
+        el.style.setProperty("--anim-delay", delayMs + "ms");
+        staggerIdx++;
+        newlyTagged.push(el);
+      }
+    });
+    return newlyTagged;
+  }
+
+  function revealVisibleWatched() {
+    var vh = window.innerHeight || document.documentElement.clientHeight || 900;
+    document.querySelectorAll("[data-anim-watcher]").forEach(function (el) {
+      if (el.classList.contains("--watcher-view")) return;
+      var rect = el.getBoundingClientRect();
+      if (rect.top <= vh - 20) {
+        el.classList.add("--watcher-view");
+        if (watcherObs) watcherObs.unobserve(el);
+      }
+    });
+  }
+
+  function initScrollWatcher() {
+    if (prefersReducedMotion()) return;
+    tagWatchedElements();
+    document.documentElement.classList.add("bc-watch-ready");
+
+    if (typeof IntersectionObserver !== "undefined") {
+      watcherObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("--watcher-view");
+            watcherObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.06, rootMargin: "0px 0px -24px 0px" });
+
+      document.querySelectorAll("[data-anim-watcher]").forEach(function (el) {
+        watcherObs.observe(el);
+      });
+    } else {
+      document.querySelectorAll("[data-anim-watcher]").forEach(function (el) {
+        el.classList.add("--watcher-view");
+      });
+    }
+
+    revealVisibleWatched();
+    window.addEventListener("scroll", revealVisibleWatched, { passive: true });
+    setTimeout(revealVisibleWatched, 350);
+  }
+
+  function attachSpotlightHover() {
+    if (!window.matchMedia || !window.matchMedia("(any-hover: hover) and (pointer: fine)").matches || prefersReducedMotion()) return;
+    var cards = document.querySelectorAll(".bc-photo-card, .bc-card, .bc-bento-card, .bc-mini-driver, .bc-route-card, .bc-garage-stage, .bc-radar-card");
+    cards.forEach(function (card) {
+      if (card.getAttribute("data-spot-init") === "1") return;
+      card.setAttribute("data-spot-init", "1");
+      var canTilt = card.classList.contains("bc-photo-card") || card.classList.contains("bc-bento-card") || card.classList.contains("bc-card");
+      var framePending = false;
+      var hovering = false;
+      var lastX = 0;
+      var lastY = 0;
+
+      card.addEventListener("pointerenter", function () {
+        hovering = true;
+        if (canTilt) card.style.transition = "transform 0.14s ease-out, box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, opacity 0.4s ease";
+      });
+
+      card.addEventListener("pointermove", function (e) {
+        hovering = true;
+        var rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        lastX = ((e.clientX - rect.left) / rect.width) * 100;
+        lastY = ((e.clientY - rect.top) / rect.height) * 100;
+        if (framePending) return;
+        framePending = true;
+        requestAnimationFrame(function () {
+          framePending = false;
+          if (!hovering) return;
+          card.style.setProperty("--mx", lastX.toFixed(1) + "%");
+          card.style.setProperty("--my", lastY.toFixed(1) + "%");
+          if (canTilt) {
+            var rotY = ((lastX - 50) / 50) * 3.2;
+            var rotX = ((50 - lastY) / 50) * 3.2;
+            card.style.transform = "perspective(900px) rotateX(" + rotX.toFixed(2) + "deg) rotateY(" + rotY.toFixed(2) + "deg) translateY(-4px)";
+          }
+        });
+      });
+
+      card.addEventListener("pointerleave", function () {
+        hovering = false;
+        if (canTilt) {
+          card.style.transition = "";
+          card.style.transform = "";
+        }
+      });
+    });
+  }
+
+  window.BC_ANIM_REFRESH = function () {
+    var added = tagWatchedElements();
+    if (watcherObs) {
+      added.forEach(function (el) { watcherObs.observe(el); });
+    } else {
+      added.forEach(function (el) { el.classList.add("--watcher-view"); });
+    }
+    revealVisibleWatched();
+    attachSpotlightHover();
+  };
+
+  function bootAnimmaster() {
+    initHeroChoreography();
+    initRotateTextHeader();
+    initShinyTextSweep();
+    initScrollWatcher();
+    attachSpotlightHover();
+
+    var dynamicContainer = document.querySelector("#dest-grid, #blog-grid, #bk-step2, #bk-step3");
+    if (dynamicContainer && typeof MutationObserver !== "undefined") {
+      var dynParent = dynamicContainer.closest(".bc-section, .bc-book-shell") || dynamicContainer.parentNode;
+      var mo = new MutationObserver(function () {
+        window.BC_ANIM_REFRESH();
+      });
+      mo.observe(dynParent, { childList: true, subtree: true });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bootAnimmaster);
+  } else {
+    bootAnimmaster();
+  }
 })();

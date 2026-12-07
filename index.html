@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/global.css?v=6.2" />
+  <link rel="stylesheet" href="assets/css/global.css?v=7.0" />
   <script src="https://unpkg.com/lucide@latest"></script>
   <script type="application/ld+json">
   {
@@ -55,9 +55,9 @@
       <a class="bc-nav-link" href="p/blog.html">Travel Guides</a>
     </nav>
     <div class="bc-nav-actions">
-      <a class="bc-nav-wa" href="https://wa.me/917597692374?text=Namaste%20BandikuiCabs%21%20Mujhe%20cab%20book%20karni%20hai%20/%20fare%20jaanna%20hai." target="_blank" rel="noopener noreferrer">
-        <i data-lucide="message-circle" style="width:16px;height:16px;"></i>
-        <span>WhatsApp +91 75976 92374</span>
+      <a class="bc-nav-wa" href="https://wa.me/917597692374?text=Namaste%20BandikuiCabs%21%20Mujhe%20cab%20book%20karni%20hai%20/%20fare%20jaanna%20hai." target="_blank" rel="noopener noreferrer" data-rotate-text="WhatsApp +91 75976 92374|10-Min Station Pickup|0% Surge • Instant Book">
+        <i data-lucide="message-circle" style="width:16px;height:16px;flex-shrink:0;"></i>
+        <span class="bc-btn-text">WhatsApp +91 75976 92374</span>
       </a>
       <button class="bc-menu-btn" type="button" aria-label="Open menu">
         <i data-lucide="menu"></i>
@@ -87,7 +87,7 @@
         <span class="bc-dot-live"></span>
         <span>BandikuiCabs.in &bull; 10-Min Station Arrival</span>
       </div>
-      <h1>Bandikui's Smart Ride.<br /><span class="hl">Go Anywhere in Minutes.</span></h1>
+      <h1>Bandikui's Smart Ride.<br /><span class="hl bc-anim-color">Go Anywhere in Minutes.</span></h1>
       <p class="lead">
         Metro-grade cab booking at Bandikui Junction—verified drivers, temple darshan packages, airport transfers &amp; zero surge pricing.
       </p>
@@ -170,12 +170,13 @@
         </div>
 
         <div class="bc-grid-2">
-          <button class="bc-btn bc-btn-wa" type="button" id="qc-wa-btn" style="width:100%;padding:13px;">
+          <button class="bc-btn bc-btn-wa bc-btn-shine" type="button" id="qc-wa-btn" style="width:100%;padding:13px;">
             <i data-lucide="message-circle" style="width:17px;height:17px;"></i>
             WhatsApp Book
           </button>
-          <button class="bc-btn bc-btn-ink" type="submit" style="width:100%;padding:13px;">
-            See Drivers &rarr;
+          <button class="bc-btn bc-btn-ink bc-btn-shine bc-btn-swap" type="submit" style="width:100%;padding:13px;">
+            <span class="bc-btn-swap-default">See Drivers &rarr;</span>
+            <span class="bc-btn-swap-hover">Instant Pickup &rarr;</span>
           </button>
         </div>
       </form>
@@ -229,7 +230,7 @@
   <div class="bc-container">
     <div class="bc-section-head">
       <span class="bc-eyebrow">Tap Any Route to Auto-Fill</span>
-      <h2>Explore Bandikui's Top Destinations</h2>
+      <h2 class="bc-shiny-text">Explore Bandikui's Top Destinations</h2>
       <p>Click any destination postcard, map pin, or darshan circuit—we auto-fill distance &amp; tariff directly into your ride.</p>
       <div class="bc-explore-tabs">
         <button type="button" class="bc-explore-tab active" data-explore="routes">Popular Destinations</button>
@@ -320,7 +321,10 @@
               <strong id="bc-r-sedan" style="font-family:'Space Grotesk',sans-serif;font-size:22px;color:#22c55e;">Rs.1,064</strong>
             </div>
           </div>
-          <a class="bc-btn bc-btn-volt" id="bc-r-book" href="p/book-cab.html?dest=Mehndipur%20Balaji%20Temple&km=38" style="width:100%;">Auto-Fill &amp; Book Route &rarr;</a>
+          <a class="bc-btn bc-btn-volt bc-btn-shine bc-btn-swap" id="bc-r-book" href="p/book-cab.html?dest=Mehndipur%20Balaji%20Temple&km=38" style="width:100%;">
+            <span class="bc-btn-swap-default">Auto-Fill &amp; Book Route &rarr;</span>
+            <span class="bc-btn-swap-hover">Unlock Live Drivers &rarr;</span>
+          </a>
         </div>
       </div>
     </div>
@@ -331,7 +335,7 @@
     </div>
 
     <div style="text-align:center;margin-top:28px;">
-      <a class="bc-btn bc-btn-ink" href="p/destinations.html">Explore All 13+ Destinations &rarr;</a>
+      <a class="bc-btn bc-btn-ink bc-btn-shine" href="p/destinations.html">Explore All 13+ Destinations &rarr;</a>
     </div>
   </div>
 </section>
@@ -387,7 +391,10 @@
           </div>
         </div>
 
-        <a class="bc-btn bc-btn-volt" id="bc-garage-cta" href="p/book-cab.html?cab=sedan&ac=ac" style="width:100%;padding:14px;">Select Comfort Sedan &amp; See Drivers &rarr;</a>
+        <a class="bc-btn bc-btn-volt bc-btn-shine bc-btn-pulse bc-btn-swap" id="bc-garage-cta" href="p/book-cab.html?cab=sedan&ac=ac" style="width:100%;padding:14px;">
+          <span class="bc-btn-swap-default">Select Comfort Sedan &amp; See Drivers &rarr;</span>
+          <span class="bc-btn-swap-hover">Book With 0% Advance &rarr;</span>
+        </a>
       </div>
     </div>
   </div>
@@ -476,11 +483,14 @@
 
 <section class="bc-cta-banner">
   <div class="bc-container">
-    <h2>Book Your Next Ride on BandikuiCabs.in</h2>
+    <h2 class="bc-shiny-text">Book Your Next Ride on BandikuiCabs.in</h2>
     <p>Fast WhatsApp confirmation on +91 75976 92374 or email nkspandit063@gmail.com — 24/7 local &amp; outstation service.</p>
-    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-      <a class="bc-btn bc-btn-wa" href="https://wa.me/917597692374?text=Namaste%20BandikuiCabs%21%20Mujhe%20cab%20book%20karni%20hai%20/%20fare%20jaanna%20hai." target="_blank" rel="noopener noreferrer">WhatsApp Now (+91 75976 92374)</a>
-      <a class="bc-btn bc-btn-volt" href="p/book-cab.html">Open 3-Step Booking Wizard</a>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1;">
+      <a class="bc-btn bc-btn-wa bc-btn-shine" href="https://wa.me/917597692374?text=Namaste%20BandikuiCabs%21%20Mujhe%20cab%20book%20karni%20hai%20/%20fare%20jaanna%20hai." target="_blank" rel="noopener noreferrer">WhatsApp Now (+91 75976 92374)</a>
+      <a class="bc-btn bc-btn-volt bc-btn-shine bc-btn-pulse bc-btn-swap" href="p/book-cab.html">
+        <span class="bc-btn-swap-default">Open 3-Step Booking Wizard</span>
+        <span class="bc-btn-swap-hover">Confirm Cab in 30 Seconds &rarr;</span>
+      </a>
     </div>
   </div>
 </section>
@@ -544,9 +554,9 @@
     Book Cab
   </a>
 </div>
-<script src="assets/js/data.js?v=6.2"></script>
+<script src="assets/js/data.js?v=7.0"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="assets/js/supabase-client.js?v=6.2"></script>
-<script src="assets/js/global.js?v=6.2"></script>
+<script src="assets/js/supabase-client.js?v=7.0"></script>
+<script src="assets/js/global.js?v=7.0"></script>
 </body>
 </html>
