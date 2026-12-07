@@ -13,15 +13,37 @@
   }
 
   var DEFAULT_PICKUP = "Bandikui Railway Station (Exit Gate, Platform 1)";
+  var VERIFIED_TICK_SVG = '<svg style="width:16px;height:16px;flex-shrink:0;vertical-align:-2px;" viewBox="0 0 16 16" fill="none" aria-label="Verified"><path fill="#2563eb" d="M8 0l2 1.3 2.4-.1 1 2.2 2 1.3-.4 2.4 1 2.2-1.6 1.8-.3 2.4-2.3.7-1.5 1.8-2.3-.7-2.3.7-1.5-1.8-2.3-.7-.3-2.4L0 9.3l1-2.2-.4-2.4 2-1.3 1-2.2 2.4.1L8 0z"/><path fill="#fff" d="M10.4 5.2L7.2 8.6 6.1 7.5a.7.7 0 0 0-.9 1l1.5 1.6a.7.7 0 0 0 1 0l3.7-3.9a.7.7 0 0 0-1-1z"/></svg>';
 
   function normText(str) {
     return String(str || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   }
 
+  function calcFare(oneWayKm, tripType, pkgKm) {
+    var pk = Number(pkgKm) || 0;
+    var km = Number(oneWayKm) || 0;
+    if (pk > 0) return Math.max(400, Math.round(pk * 10));
+    if (km <= 0) return 0;
+    var roundTrip = Math.max(400, Math.round(km * 20));
+    if (tripType === "oneway" || tripType === "one-way" || tripType === "1-way") {
+      return Math.max(300, roundTrip - 100);
+    }
+    return roundTrip;
+  }
+
   function mergePlaces(canonical, remote) {
     var base = Array.isArray(canonical) ? canonical.slice() : [];
     if (!Array.isArray(remote) || !remote.length) return base;
-    var keys = ["abhaneri", "baori", "balaji", "mehndipur", "mehandipur", "bhangarh", "dausa", "narayani", "sariska", "pandupol", "jaipur", "ranthambore", "agra", "taj", "khatu", "delhi", "igi", "ajmer", "pushkar", "salasar"];
+    var keys = ["abhaneri", "chand baori", "harshat", "balaji", "mehndipur", "mehandipur", "bhangarh", "dausa", "narayani", "sariska", "pandupol", "jaipur", "ranthambore", "agra", "taj", "khatu", "delhi", "igi", "ajmer", "pushkar", "salasar"];
+    var remoteFix = {
+      bhandarej: { km: 28, duration: "38 mins" },
+      geejgarh: { km: 22, duration: "32 mins" },
+      neelkanth: { km: 76, duration: "1 hr 40 mins" },
+      jhajhirampura: { km: 19, duration: "28 mins" },
+      kankwari: { km: 88, duration: "2 hrs" },
+      siliserh: { km: 74, duration: "1 hr 45 mins" },
+      bhadrawati: { km: 35, duration: "45 mins" }
+    };
     var seenNames = {};
     var seenKeys = {};
     base.forEach(function (d) {
@@ -34,8 +56,15 @@
       if (!n || seenNames[n]) return;
       var hasDupKey = keys.some(function (k) { return n.indexOf(k) !== -1 && seenKeys[k]; });
       if (hasDupKey) return;
+      var copy = Object.assign({}, p);
+      Object.keys(remoteFix).forEach(function (fk) {
+        if (n.indexOf(fk) !== -1) {
+          copy.km = remoteFix[fk].km;
+          copy.duration = remoteFix[fk].duration;
+        }
+      });
       seenNames[n] = true;
-      base.push(p);
+      base.push(copy);
     });
     return base;
   }
@@ -136,6 +165,8 @@
 
   window.BC_UTIL = {
     DEFAULT_PICKUP: DEFAULT_PICKUP,
+    VERIFIED_TICK_SVG: VERIFIED_TICK_SVG,
+    calcFare: calcFare,
     escapeHtml: escapeHtml,
     normText: normText,
     mergePlaces: mergePlaces,
@@ -224,7 +255,7 @@
     if (!pkgGrid) return;
     pkgGrid.innerHTML = list.map(function (p) {
       var routeText = String(p.route || "").replace(/7$/, "");
-      var est = Math.max(600, (p.km || 100) * 12);
+      var est = calcFare(0, "sameday", p.km || 66);
       return (
         '<a class="bc-route-card" href="p/book-cab.html?dest=' + encodeURIComponent(p.name) + '&pkgKm=' + encodeURIComponent(p.km || 0) + '">' +
           '<div class="bc-route-left">' +
@@ -264,22 +295,19 @@
     function updateQuickFare() {
       var cabObj = DATA.fleet.find(function (f) { return f.id === cabSel.value; }) || DATA.fleet[0];
       var isAc = acSel.value === "ac";
-      var rate = isAc ? cabObj.acRate : cabObj.nonAcRate;
       var destObj = matchPlace(livePlaces, destInput.value);
 
       if (!destObj) {
-        fareOut.textContent = "Rs." + rate + "/km";
-        metaOut.textContent = cabObj.shortName + " (" + (isAc ? "AC" : "Non-AC") + ") • Custom route quote";
-        return { destObj: null, estText: "Rs." + rate + "/km", estNum: 0, cabObj: cabObj };
+        fareOut.textContent = "Ask Quote";
+        metaOut.textContent = cabObj.shortName + " (" + (isAc ? "AC" : "Non-AC") + ") • Instant WhatsApp quote";
+        return { destObj: null, estText: "Ask Quote on WhatsApp", estNum: 0, cabObj: cabObj };
       }
 
       var isRound = tripSel.value === "round";
-      var mult = isRound ? 2 : 1;
-      var km = destObj.km || 33;
-      var est = Math.max(cabObj.minFare, km * mult * rate);
+      var est = calcFare(destObj.km || 33, isRound ? "sameday" : "oneway", 0);
       var estText = "Rs." + est.toLocaleString("en-IN");
       fareOut.textContent = estText;
-      metaOut.textContent = (km * mult) + " km " + (isRound ? "Round Trip" : "One-Way") + " • " + cabObj.shortName + " (" + (isAc ? "AC" : "Non-AC") + ")";
+      metaOut.textContent = destObj.km + " km route • " + (isRound ? "Round Trip" : "One-Way Drop") + " • " + cabObj.shortName + " (" + (isAc ? "AC" : "Non-AC") + ")";
       return { destObj: destObj, estText: estText, estNum: est, cabObj: cabObj };
     }
 
@@ -590,9 +618,8 @@
 
     function renderGarage(animateSwitch) {
       var cab = DATA.fleet.find(function (f) { return f.id === gCabId; }) || DATA.fleet[0];
-      var rate = gAc ? cab.acRate : cab.nonAcRate;
-      var balajiEst = Math.max(cab.minFare, 66 * rate);
-      var jaipurEst = Math.max(cab.minFare, 90 * rate);
+      var balajiEst = calcFare(33, "sameday");
+      var jaipurEst = calcFare(90, "oneway");
 
       function applyGarageValues() {
         garageImg.src = cab.img;
@@ -600,7 +627,7 @@
         document.getElementById("bc-garage-badge").textContent = cab.seats + " • " + cab.luggage;
         document.getElementById("bc-garage-title").textContent = cab.name;
         document.getElementById("bc-garage-desc").textContent = cab.bestFor;
-        document.getElementById("bc-garage-rate").textContent = "Rs." + rate + "/km";
+        document.getElementById("bc-garage-rate").textContent = gAc ? "AC Equipped" : "Non-AC Standard";
         document.getElementById("bc-garage-balaji").textContent = "Rs." + balajiEst.toLocaleString("en-IN");
         document.getElementById("bc-garage-jaipur").textContent = "Rs." + jaipurEst.toLocaleString("en-IN");
         var ctaEl = document.getElementById("bc-garage-cta");
@@ -658,14 +685,13 @@
       var km = Number(node.getAttribute("data-rkm")) || 33;
       var time = node.getAttribute("data-rtime") || "~45 mins";
       var trip = node.getAttribute("data-rtrip") || "sameday";
-      var mult = trip === "oneway" ? 1 : 2;
-      var estHatch = Math.max(300, km * mult * 10);
-      var estSedan = Math.max(400, km * mult * 14);
+      var estRound = calcFare(km, "sameday");
+      var estOneWay = calcFare(km, "oneway");
 
       document.getElementById("bc-r-title").textContent = "Bandikui → " + name;
-      document.getElementById("bc-r-meta").textContent = km + " km each way • " + time + " • " + (trip === "oneway" ? "One-Way Drop" : "Same-Day Return (" + (km * 2) + " km)");
-      document.getElementById("bc-r-hatch").textContent = "Rs." + estHatch.toLocaleString("en-IN");
-      document.getElementById("bc-r-sedan").textContent = "Rs." + estSedan.toLocaleString("en-IN");
+      document.getElementById("bc-r-meta").textContent = km + " km each way • " + time + " • " + (trip === "oneway" ? "One-Way Drop" : "Same-Day Return");
+      document.getElementById("bc-r-hatch").textContent = "Rs." + estRound.toLocaleString("en-IN");
+      document.getElementById("bc-r-sedan").textContent = "Rs." + estOneWay.toLocaleString("en-IN");
       document.getElementById("bc-r-book").href = "p/book-cab.html?dest=" + encodeURIComponent(name) + "&km=" + km + "&trip=" + trip;
     }
 
@@ -695,7 +721,6 @@
         liveDriversGrid.innerHTML = list.slice(0, 4).map(function (v) {
           var init = (v.driver || "D").charAt(0).toUpperCase();
           var bg = AVATAR_COLORS[(v.driver || "D").charCodeAt(0) % AVATAR_COLORS.length];
-          var rate = (v.has_ac && v.ac_km > 0) ? v.ac_km : v.base_km;
           var cls = "sedan";
           var txt = ((v.type || "") + " " + (v.model || "")).toLowerCase();
           if (txt.indexOf("van") !== -1 || txt.indexOf("eeco") !== -1 || txt.indexOf("omni") !== -1 || txt.indexOf("other") !== -1) cls = "other";
@@ -708,8 +733,8 @@
               '<div class="bc-mini-left">' +
                 '<div class="bc-mini-avatar" style="background:' + bg + ';">' + escapeHtml(init) + '</div>' +
                 '<div style="min-width:0;">' +
-                  '<div class="bc-mini-name">' + escapeHtml(v.driver) + (v.badge ? ' <span style="color:#2563eb;">&#10004;</span>' : '') + '</div>' +
-                  '<div class="bc-mini-meta">' + escapeHtml(v.model) + ' &bull; Rs.' + escapeHtml(rate) + '/km</div>' +
+                  '<div class="bc-mini-name">' + escapeHtml(v.driver) + (v.badge ? ' ' + VERIFIED_TICK_SVG : '') + '</div>' +
+                  '<div class="bc-mini-meta">' + escapeHtml(v.model) + ' &bull; ' + escapeHtml(v.seats || 4) + ' Seats &bull; ' + (v.has_ac ? 'AC' : 'Non-AC') + '</div>' +
                 '</div>' +
               '</div>' +
               '<span class="bc-online-pill" style="' + (v.available ? "" : "background:#fefce8;color:#a16207;border-color:#fde047;") + '">' + (v.available ? "Online" : "Book") + '</span>' +
@@ -1392,7 +1417,7 @@
       '<p class="bc-review-quote">&ldquo;' + escapeHtml(r.comment) + '&rdquo;</p>' +
       '<div class="bc-reviewer">' +
         '<div class="bc-avatar">' + escapeHtml(initials) + '</div>' +
-        '<div><strong style="display:block;">' + escapeHtml(r.name) + ' <span style="font-size:11px;color:#16a34a;">&#10004; Verified</span></strong><small style="color:#64748b;">' + escapeHtml(r.route || "Verified Rider") + '</small></div>' +
+        '<div><strong style="display:inline-flex;align-items:center;gap:5px;">' + escapeHtml(r.name) + ' ' + VERIFIED_TICK_SVG + '</strong><small style="color:#64748b;display:block;">' + escapeHtml(r.route || "Verified Rider") + '</small></div>' +
       '</div>';
     return slide;
   }
@@ -1497,7 +1522,9 @@
       }, 5200);
     }
 
-    // Gated Review Composer (unlocks comment box ONLY if entered number has a booking)
+    // Gated Review Composer (revealed only on clicking "Write a Review", then unlocked by booked mobile number)
+    var revOpenBtn = document.getElementById("bc-rev-open-btn");
+    var revVerifyWrap = document.getElementById("bc-rev-verify-wrap");
     var revPhone = document.getElementById("bc-rev-phone");
     var revVerifyBtn = document.getElementById("bc-rev-verify-btn");
     var revStatus = document.getElementById("bc-rev-status");
@@ -1506,6 +1533,14 @@
     var revRoute = document.getElementById("bc-rev-route");
     var revText = document.getElementById("bc-rev-text");
     if (!revPhone || !revVerifyBtn || !revForm) return;
+
+    if (revOpenBtn && revVerifyWrap) {
+      revOpenBtn.addEventListener("click", function () {
+        var isNowOpen = revVerifyWrap.classList.toggle("open");
+        revOpenBtn.textContent = isNowOpen ? "Close" : "Write a Review";
+        if (isNowOpen && revPhone) revPhone.focus();
+      });
+    }
 
     var verifiedPhone = null;
     var selectedStars = 5;
@@ -1615,6 +1650,8 @@
       goTo(0);
       if (revText) revText.value = "";
       revForm.classList.remove("open");
+      if (revVerifyWrap) revVerifyWrap.classList.remove("open");
+      if (revOpenBtn) revOpenBtn.textContent = "Write a Review";
       revStatus.className = "bc-rev-status ok";
       revStatus.textContent = "Thank you! Your verified review is now live above.";
     });

@@ -2363,6 +2363,13 @@ body.bc-app-book #bc-pwa-banner {
   color: var(--ink);
   margin: 0;
 }
+.bc-rev-verify-wrap {
+  display: none;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.bc-rev-verify-wrap.open { display: block; }
 .bc-rev-gate {
   display: flex;
   gap: 10px;
@@ -2419,6 +2426,32 @@ body.bc-app-book #bc-pwa-banner {
   background: #fefce8;
   border-color: #facc15;
   color: #eab308;
+}
+
+/* Google Maps Route Embed Container */
+.bc-map-card {
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  padding: 14px;
+  margin: 22px 0;
+  box-shadow: var(--sh-sm);
+}
+.bc-map-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.bc-map-embed {
+  width: 100%;
+  height: 290px;
+  border: 0;
+  border-radius: 14px;
+  display: block;
+  background: #e2e8f0;
 }
 
 /* Smooth Page Transition Veil */

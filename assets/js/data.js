@@ -118,8 +118,8 @@ window.BC_DATA = {
       id: 4,
       name: "Bhangarh & Sariska",
       route: "Bandikui → Bhangarh → Sariska → Bandikui",
-      km: 180,
-      hours: "7–8 hrs",
+      km: 150,
+      hours: "6–7 hrs",
       popular: false
     }
   ],
@@ -133,6 +133,7 @@ window.BC_DATA = {
       category: "temple",
       tag: "Pilgrimage",
       highlight: "Top Devotee Route",
+      mapQuery: "Mehndipur Balaji Temple, Rajasthan",
       desc: "Direct pickup from Bandikui Junction to Mehndipur Balaji Temple with patient return waiting."
     },
     {
@@ -143,6 +144,7 @@ window.BC_DATA = {
       category: "heritage",
       tag: "Heritage",
       highlight: "Closest Landmark",
+      mapQuery: "Chand Baori Step Well Abhaneri, Rajasthan",
       desc: "Iconic 1,000-year-old stepwell and Harshat Mata Temple—just 7 km from Bandikui Junction."
     },
     {
@@ -153,6 +155,7 @@ window.BC_DATA = {
       category: "heritage",
       tag: "Heritage",
       highlight: "Historic Fort",
+      mapQuery: "Bhangarh Fort, Alwar, Rajasthan",
       desc: "17th-century heritage fort in the Aravalli hills—just 34 km by road from Bandikui."
     },
     {
@@ -163,26 +166,29 @@ window.BC_DATA = {
       category: "city",
       tag: "Local & City",
       highlight: "Express Link",
+      mapQuery: "Dausa, Rajasthan",
       desc: "Quick rides for court visits, hospitals, exams, and Delhi-Mumbai Expressway access."
     },
     {
       id: "narayani-mata",
       name: "Narayani Mata Temple (Alwar)",
-      km: 66,
-      duration: "1 hr 20 mins",
+      km: 30,
+      duration: "45 mins",
       category: "temple",
       tag: "Pilgrimage",
       highlight: "Aravalli Valley",
-      desc: "Peaceful valley temple route near Sariska with experienced local hill-road drivers."
+      mapQuery: "Narayani Mata Temple, Rajgarh, Rajasthan",
+      desc: "Peaceful 30 km valley temple route near Rajgarh/Sariska with experienced local hill-road drivers."
     },
     {
       id: "sariska",
       name: "Sariska Tiger Reserve & Pandupol",
-      km: 85,
-      duration: "1 hr 45 mins",
+      km: 62,
+      duration: "1 hr 25 mins",
       category: "wildlife",
       tag: "Wildlife",
       highlight: "Safari Gate Pickup",
+      mapQuery: "Sariska Tiger Reserve, Rajasthan",
       desc: "Early-morning safari gate transfers and Pandupol Hanuman Temple darshan cabs from Bandikui."
     },
     {
@@ -193,46 +199,51 @@ window.BC_DATA = {
       category: "city",
       tag: "Airport & City",
       highlight: "On-Time Flight Drops",
+      mapQuery: "Jaipur International Airport, Rajasthan",
       desc: "24/7 expressway & NH-21 drops to Jaipur Airport, Sindhi Camp, SMS Hospital & Pink City."
     },
     {
       id: "ranthambore",
       name: "Ranthambore National Park",
-      km: 145,
-      duration: "2 hrs 50 mins",
+      km: 142,
+      duration: "2 hrs 30 mins",
       category: "wildlife",
       tag: "Wildlife",
       highlight: "Jungle Safari",
+      mapQuery: "Ranthambore National Park, Sawai Madhopur, Rajasthan",
       desc: "Direct cab transfers from Bandikui to Sawai Madhopur / Ranthambore zone resorts."
     },
     {
       id: "agra",
       name: "Agra Taj Mahal & Fatehpur Sikri",
-      km: 152,
-      duration: "3 hrs",
+      km: 155,
+      duration: "2 hrs 45 mins",
       category: "heritage",
       tag: "Outstation",
       highlight: "Same-Day Taj Tour",
+      mapQuery: "Taj Mahal, Agra, Uttar Pradesh",
       desc: "Clean AC sedans and SUVs for Agra sightseeing, Taj Mahal visits & smooth evening return."
     },
     {
       id: "khatu-shyam",
       name: "Khatu Shyam Ji Temple",
       km: 162,
-      duration: "3 hrs 10 mins",
+      duration: "3 hrs",
       category: "temple",
       tag: "Pilgrimage",
       highlight: "Shyam Darshan",
+      mapQuery: "Khatu Shyam Ji Temple, Rajasthan",
       desc: "Comfortable family Eeco, AC Sedans & Ertiga SUVs with optional Salasar Balaji combo route."
     },
     {
       id: "delhi",
       name: "Delhi NCR & IGI Airport (DEL)",
       km: 218,
-      duration: "3 hrs 45 mins",
+      duration: "3 hrs 30 mins",
       category: "city",
       tag: "Outstation / Airport",
       highlight: "Expressway Direct",
+      mapQuery: "Indira Gandhi International Airport, New Delhi",
       desc: "Fast rides via Delhi-Mumbai Expressway straight to Terminal 1/2/3, Gurugram or Noida."
     },
     {
@@ -243,16 +254,18 @@ window.BC_DATA = {
       category: "temple",
       tag: "Pilgrimage",
       highlight: "Sacred Circuit",
+      mapQuery: "Ajmer Sharif Dargah, Rajasthan",
       desc: "Multi-day and same-day family cabs to Ajmer Dargah, Ana Sagar & Pushkar Brahma Temple."
     },
     {
       id: "salasar-balaji",
       name: "Salasar Balaji Temple",
-      km: 235,
+      km: 234,
       duration: "4 hrs 30 mins",
       category: "temple",
       tag: "Pilgrimage",
       highlight: "2-Temple Yatra",
+      mapQuery: "Salasar Balaji Temple, Rajasthan",
       desc: "Same-day or 2-day pilgrimage packages combining Khatu Shyam Ji and Salasar Balaji."
     }
   ],
@@ -260,17 +273,17 @@ window.BC_DATA = {
   guides: [
     { slug: "mehndipur-balaji-cab-guide.html", title: "Bandikui to Mehndipur Balaji Cab Guide: Timings, Distance & Return Fares", category: "Pilgrimage", readTime: "4 min read", excerpt: "Station exit tips, early-morning aarti timings, waiting packages, and round-trip fares from Bandikui Junction." },
     { slug: "abhaneri-bhangarh-day-tour.html", title: "Abhaneri Chand Baori & Bhangarh Fort One-Day Cab Itinerary", category: "Heritage", readTime: "5 min read", excerpt: "Combine Rajasthan's deepest geometric stepwell at Abhaneri with Bhangarh Fort in one smooth loop." },
-    { slug: "khatu-shyam-ji-yatra-from-bandikui.html", title: "Bandikui to Khatu Shyam Ji Taxi Planning & Best Departure Hours", category: "Pilgrimage", readTime: "4 min read", excerpt: "Highway route, Ekadashi crowd timings, and sedan vs Ertiga SUV fare comparison for families." },
-    { slug: "salasar-balaji-khatu-shyam-combo.html", title: "Khatu Shyam Ji & Salasar Balaji Combo Yatra from Bandikui", category: "Pilgrimage", readTime: "5 min read", excerpt: "How to cover both sacred temples comfortably in 1 or 2 days with a dedicated family SUV." },
-    { slug: "narayani-mata-temple-cab-guide.html", title: "Bandikui to Narayani Mata Temple Cab Guide: Route & Hill Tips", category: "Pilgrimage", readTime: "3 min read", excerpt: "66 km scenic drive through Alwar hills with verified local drivers and flexible darshan waiting." },
+    { slug: "khatu-shyam-ji-yatra-from-bandikui.html", title: "Bandikui to Khatu Shyam Ji Taxi Planning & Best Departure Hours", category: "Pilgrimage", readTime: "4 min read", excerpt: "Highway route, Ekadashi crowd timings, and fixed return vs one-way cab fares for families." },
+    { slug: "salasar-balaji-khatu-shyam-combo.html", title: "Khatu Shyam Ji & Salasar Balaji Combo Yatra from Bandikui", category: "Pilgrimage", readTime: "5 min read", excerpt: "How to cover both sacred temples comfortably in 1 or 2 days with a dedicated family cab." },
+    { slug: "narayani-mata-temple-cab-guide.html", title: "Bandikui to Narayani Mata Temple Cab Guide: Route & Hill Tips", category: "Pilgrimage", readTime: "3 min read", excerpt: "30 km scenic drive through Alwar hills with verified local drivers and flexible darshan waiting." },
     { slug: "sariska-wildlife-cab-tips.html", title: "How to Reach Sariska Tiger Reserve & Pandupol from Bandikui", category: "Wildlife", readTime: "4 min read", excerpt: "Early-morning gate check-in timings, Pandupol Tuesday darshan rules, and station pickup tips." },
     { slug: "jaipur-delhi-airport-transfers.html", title: "Jaipur (JAI) & Delhi (DEL) Airport Cabs from Bandikui: Fixed Rates", category: "Airport", readTime: "4 min read", excerpt: "Compare Jaipur–Bandikui Expressway and Delhi-Mumbai Expressway travel times so you never miss an early flight." },
     { slug: "jaipur-pink-city-day-tour.html", title: "Bandikui to Jaipur Same-Day Sightseeing: Amber Fort, Hawa Mahal & Markets", category: "Heritage", readTime: "5 min read", excerpt: "Complete 10-hour Jaipur sightseeing plan by private AC Sedan or Ertiga starting from Bandikui." },
     { slug: "agra-taj-mahal-fatehpur-sikri-tour.html", title: "Bandikui to Agra Taj Mahal & Fatehpur Sikri Day Tour by Cab", category: "Heritage", readTime: "4 min read", excerpt: "Friday closing notice, morning departure schedule, and highway stops along NH-21." },
-    { slug: "ranthambore-national-park-cab.html", title: "Bandikui to Ranthambore Safari Transfers: Routes & Vehicle Options", category: "Wildlife", readTime: "4 min read", excerpt: "Smooth 3-hour cab transfers from Bandikui Junction directly to Ranthambore zone hotels." },
-    { slug: "ajmer-sharif-pushkar-taxi-guide.html", title: "Bandikui to Ajmer Sharif Dargah & Pushkar Lake Cab Guide", category: "Pilgrimage", readTime: "4 min read", excerpt: "Plan a peaceful 1-day or weekend family visit via Jaipur bypass with transparent per-km rates." },
+    { slug: "ranthambore-national-park-cab.html", title: "Bandikui to Ranthambore Safari Transfers: Routes & Vehicle Options", category: "Wildlife", readTime: "4 min read", excerpt: "Smooth 2.5-hour cab transfers from Bandikui Junction directly to Ranthambore zone hotels." },
+    { slug: "ajmer-sharif-pushkar-taxi-guide.html", title: "Bandikui to Ajmer Sharif Dargah & Pushkar Lake Cab Guide", category: "Pilgrimage", readTime: "4 min read", excerpt: "Plan a peaceful 1-day or weekend family visit via Jaipur bypass with clear upfront fares." },
     { slug: "dausa-bandikui-local-station-cabs.html", title: "Bandikui Local Drops, Hospital Visits & Dausa City Quick Cabs", category: "Travel Tips", readTime: "3 min read", excerpt: "10-minute pickup near Railway Station, Agra Phatak, and Sikandra Road via WhatsApp message." },
     { slug: "bandikui-wedding-group-tempo-traveller.html", title: "Booking Ertiga SUVs & Tempo Travellers for Bandikui Weddings & Group Yatras", category: "Travel Tips", readTime: "4 min read", excerpt: "How to coordinate multiple station pickups for wedding guests without confusion." },
-    { slug: "local-cabs-vs-ride-apps.html", title: "Why Direct WhatsApp Cabs Beat Surge-Pricing Ride Apps in Bandikui", category: "Travel Tips", readTime: "3 min read", excerpt: "Book in seconds on WhatsApp with transparent per-km fares, zero surge, and verified local drivers." }
+    { slug: "local-cabs-vs-ride-apps.html", title: "Why Direct WhatsApp Cabs Beat Surge-Pricing Ride Apps in Bandikui", category: "Travel Tips", readTime: "3 min read", excerpt: "Book in seconds on WhatsApp with clear fixed fares, zero surge, and verified local drivers." }
   ]
 };

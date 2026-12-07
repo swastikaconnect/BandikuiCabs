@@ -340,6 +340,16 @@
     return DATA.fleet.find(function (f) { return f.id === fid; }) || DATA.fleet[0];
   }
 
+  function computeTripFare(oneWayKm, tripType, pkgKm) {
+    if (window.BC_UTIL && window.BC_UTIL.calcFare) {
+      return window.BC_UTIL.calcFare(oneWayKm, tripType, pkgKm);
+    }
+    if ((Number(pkgKm) || 0) > 0) return Math.max(400, Math.round(pkgKm * 10));
+    if ((Number(oneWayKm) || 0) <= 0) return 0;
+    var rt = Math.max(400, Math.round(oneWayKm * 20));
+    return tripType === "oneway" ? Math.max(300, rt - 100) : rt;
+  }
+
   function updateStep1Fare() {
     var pickup = (elPickup.value || "Bandikui").trim();
     var dest = (elDest.value || "Destination").trim();
@@ -348,17 +358,15 @@
     var km = resolveDestinationKm(elDest.value);
     state.destKm = km;
     var cab = activeFleetObj();
-    var rate = state.ac ? cab.acRate : cab.nonAcRate;
-    var tripLabel = state.tripType === "oneway" ? "One-Way" : (state.tripType === "multiday" ? "Multi-Day" : "Return Trip");
+    var tripLabel = state.tripType === "oneway" ? "One-Way Drop" : (state.tripType === "multiday" ? "Multi-Day Tour" : "Return Trip");
 
-    if (km > 0) {
-      var mult = state.pkgKm > 0 ? 1 : (state.tripType === "oneway" ? 1 : 2);
-      var total = Math.max(cab.minFare, km * mult * rate);
+    if (km > 0 || state.pkgKm > 0) {
+      var total = computeTripFare(km, state.tripType, state.pkgKm);
       elEstFare.textContent = "Rs." + total.toLocaleString("en-IN");
-      elEstNote.textContent = (km * mult) + " km (" + tripLabel + ") • From Rs." + rate + "/km (" + cab.shortName + " " + (state.ac ? "AC" : "Non-AC") + ")";
+      elEstNote.textContent = (state.pkgKm > 0 ? state.pkgKm : km) + " km • " + tripLabel + " • " + cab.shortName + " (" + (state.ac ? "AC" : "Non-AC") + ")";
     } else {
-      elEstFare.textContent = "Rs." + rate + "/km";
-      elEstNote.textContent = "Custom destination (" + tripLabel + ") • Select vehicle & driver next";
+      elEstFare.textContent = "Ask Quote";
+      elEstNote.textContent = "Custom destination (" + tripLabel + ") • Instant quote on WhatsApp";
     }
   }
 
@@ -542,19 +550,18 @@
 
     var totalOnline = state.vehicles.filter(function (v) { return v.available; }).length;
     var html = DATA.fleet.map(function (f, idx) {
-      var rate = state.ac ? f.acRate : f.nonAcRate;
       var sel = state.cabFilter === f.id ? "sel" : "";
       var matching = state.vehicles.filter(function (v) { return mapVehicleToClass(v) === f.id; });
       var onlineCount = matching.filter(function (v) { return v.available; }).length;
       var badge = idx === 0
         ? (onlineCount > 0 ? "#1 Popular • " + onlineCount + " Online" : "#1 Popular Pick")
-        : (f.id === recId && pax >= 5 ? "Best Fit" : (matching.length ? onlineCount + " Online" : "From Rs." + rate + "/km"));
+        : (f.id === recId && pax >= 5 ? "Best Fit" : (matching.length ? onlineCount + " Online" : "Ready Now"));
       return (
         '<button type="button" class="bc-vcard ' + sel + '" data-vclass="' + esc(f.id) + '">' +
           '<div class="bc-vcard-img"><img src="../' + esc(f.img) + '" alt="' + esc(f.shortName) + '" /></div>' +
           '<div>' +
             '<div class="bc-vname">' + esc(f.shortName) + '</div>' +
-            '<div class="bc-vsub">' + esc(f.seats) + ' &bull; Rs.' + rate + '/km</div>' +
+            '<div class="bc-vsub">' + esc(f.seats) + ' &bull; ' + esc(f.luggage) + '</div>' +
           '</div>' +
           '<div class="bc-vlive" style="background:' + (onlineCount > 0 || idx === 0 ? "#f0fdf4;color:#16a34a" : "#eff6ff;color:#2563eb") + ';">' + esc(badge) + '</div>' +
         '</button>'
@@ -628,13 +635,11 @@
 
     var cardsHtml = list.map(function (v) {
       var usingAc = state.ac && v.has_ac && v.ac_km > 0;
-      var rate = usingAc ? v.ac_km : v.base_km;
-      var estFare = totalKm ? Math.max(300, totalKm * rate) : 0;
+      var estFare = (km > 0 || state.pkgKm > 0) ? computeTripFare(km, state.tripType, state.pkgKm) : 0;
       var initial = (v.driver || "D").charAt(0).toUpperCase();
       var bg = AVATAR_COLORS[(v.driver || "D").charCodeAt(0) % AVATAR_COLORS.length];
-      var verifiedTick = v.badge
-        ? '<svg style="width:16px;height:16px;flex-shrink:0;" viewBox="0 0 16 16" fill="none"><path fill="#2563eb" d="M8 0l2 1.3 2.4-.1 1 2.2 2 1.3-.4 2.4 1 2.2-1.6 1.8-.3 2.4-2.3.7-1.5 1.8-2.3-.7-2.3.7-1.5-1.8-2.3-.7-.3-2.4L0 9.3l1-2.2-.4-2.4 2-1.3 1-2.2 2.4.1L8 0z"/><path fill="#fff" d="M10.4 5.2L7.2 8.6 6.1 7.5a.7.7 0 0 0-.9 1l1.5 1.6a.7.7 0 0 0 1 0l3.7-3.9a.7.7 0 0 0-1-1z"/></svg>'
-        : "";
+      var tickSvg = (window.BC_UTIL && window.BC_UTIL.VERIFIED_TICK_SVG) || '<svg style="width:16px;height:16px;flex-shrink:0;" viewBox="0 0 16 16" fill="none"><path fill="#2563eb" d="M8 0l2 1.3 2.4-.1 1 2.2 2 1.3-.4 2.4 1 2.2-1.6 1.8-.3 2.4-2.3.7-1.5 1.8-2.3-.7-2.3.7-1.5-1.8-2.3-.7-.3-2.4L0 9.3l1-2.2-.4-2.4 2-1.3 1-2.2 2.4.1L8 0z"/><path fill="#fff" d="M10.4 5.2L7.2 8.6 6.1 7.5a.7.7 0 0 0-.9 1l1.5 1.6a.7.7 0 0 0 1 0l3.7-3.9a.7.7 0 0 0-1-1z"/></svg>';
+      var verifiedTick = v.badge ? tickSvg : "";
 
       return (
         '<div class="bc-dcard">' +
@@ -653,12 +658,12 @@
           '</div>' +
           '<div class="bc-drate">' +
             '<div>' +
-              '<div class="bc-drate-amt">Rs.' + esc(rate) + '<span style="font-size:12px;font-weight:600;color:#64748b;">/km</span></div>' +
-              '<div class="bc-drate-lbl">' + (usingAc ? "AC Tariff" : "Standard Non-AC") + '</div>' +
+              '<div class="bc-drate-amt" style="font-size:15px;">' + (usingAc ? "AC Included" : "Standard Non-AC") + '</div>' +
+              '<div class="bc-drate-lbl">Zero Advance &bull; Pay UPI/Cash</div>' +
             '</div>' +
             '<div style="text-align:right;">' +
               '<div style="font-family:\'Space Grotesk\',sans-serif;font-size:20px;font-weight:700;color:#16a34a;">' + (estFare ? "Rs." + estFare.toLocaleString("en-IN") : "Ask Quote") + '</div>' +
-              '<div class="bc-drate-lbl">' + (totalKm ? totalKm + " km Est." : "Custom Route") + '</div>' +
+              '<div class="bc-drate-lbl">' + (km > 0 ? (state.tripType === "oneway" ? "One-Way Drop" : "Round Trip") : "Custom Route") + '</div>' +
             '</div>' +
           '</div>' +
           '<div class="bc-dactions">' +
@@ -671,8 +676,7 @@
 
     // Always include an Instant Dispatch Card so user can book even if filtered class is busy
     var fallbackCab = activeFleetObj();
-    var fRate = state.ac ? fallbackCab.acRate : fallbackCab.nonAcRate;
-    var fEst = totalKm ? Math.max(fallbackCab.minFare, totalKm * fRate) : 0;
+    var fEst = (km > 0 || state.pkgKm > 0) ? computeTripFare(km, state.tripType, state.pkgKm) : 0;
     var dispatchCard =
       '<div class="bc-dcard" style="border-style:dashed;background:#fffdf5;">' +
         '<div class="bc-dtop">' +
@@ -683,8 +687,8 @@
           '</div>' +
         '</div>' +
         '<div class="bc-drate">' +
-          '<div><div class="bc-drate-amt">Rs.' + fRate + '<span style="font-size:12px;color:#64748b;">/km</span></div><div class="bc-drate-lbl">' + (state.ac ? "AC" : "Non-AC") + ' Rate</div></div>' +
-          '<div style="text-align:right;"><div style="font-family:\'Space Grotesk\',sans-serif;font-size:20px;font-weight:700;color:#16a34a;">' + (fEst ? "Rs." + fEst.toLocaleString("en-IN") : "Quick Quote") + '</div><div class="bc-drate-lbl">WhatsApp +91 75976 92374</div></div>' +
+          '<div><div class="bc-drate-amt" style="font-size:15px;">' + (state.ac ? "AC Equipped" : "Non-AC") + '</div><div class="bc-drate-lbl">10&ndash;15 Min Arrival</div></div>' +
+          '<div style="text-align:right;"><div style="font-family:\'Space Grotesk\',sans-serif;font-size:20px;font-weight:700;color:#16a34a;">' + (fEst ? "Rs." + fEst.toLocaleString("en-IN") : "Ask Quote") + '</div><div class="bc-drate-lbl">WhatsApp +91 75976 92374</div></div>' +
         '</div>' +
         '<div style="padding:14px 18px 18px;">' +
           '<button type="button" class="bc-btn bc-btn-ink" data-pick-driver="dispatch" style="width:100%;padding:13px;border-radius:9999px;">Assign Nearest Available Driver &rarr;</button>' +
@@ -707,14 +711,11 @@
     var v = vehicleId !== null ? state.vehicles.find(function (x) { return x.id === vehicleId; }) : null;
     var cab = activeFleetObj();
     var usingAc = v ? (state.ac && v.has_ac && v.ac_km > 0) : state.ac;
-    var rate = v ? (usingAc ? v.ac_km : v.base_km) : (usingAc ? cab.acRate : cab.nonAcRate);
 
     var pickup = elPickup.value.trim();
     var dest = elDest.value.trim();
     var km = resolveDestinationKm(dest);
-    var mult = state.pkgKm > 0 ? 1 : (state.tripType === "oneway" ? 1 : 2);
-    var totalKm = km > 0 ? km * mult : 0;
-    var estFare = totalKm ? Math.max(v ? 300 : cab.minFare, totalKm * rate) : 0;
+    var estFare = (km > 0 || state.pkgKm > 0) ? computeTripFare(km, state.tripType, state.pkgKm) : 0;
 
     var timeLabel = (elHour.value || "08") + ":" + (elMin.value || "00") + " " + (elAmpm.value || "AM");
     var scheduleStr = state.rideMode === "scheduled" ? ((elDate.value || today) + " at " + timeLabel) : "Instant (~10–15 Min)";
@@ -738,13 +739,13 @@
 
     document.getElementById("bk-m-price").innerHTML = estFare
       ? '<div class="bc-price-box">' +
-          '<div style="font-size:11.5px;text-transform:uppercase;color:#cbd5e1;font-weight:700;">Estimated Fare (' + totalKm + ' km @ Rs.' + rate + '/km)</div>' +
+          '<div style="font-size:11.5px;text-transform:uppercase;color:#cbd5e1;font-weight:700;">Estimated Fare (' + esc(tripLabel) + ')</div>' +
           '<div class="bc-price-amt">Rs.' + estFare.toLocaleString("en-IN") + '</div>' +
           '<div style="font-size:11.5px;color:#fde047;font-weight:700;">ZERO ADVANCE &bull; PAY DRIVER DIRECTLY</div>' +
         '</div>'
       : '<div class="bc-price-box">' +
-          '<div style="font-size:11.5px;text-transform:uppercase;color:#cbd5e1;font-weight:700;">Tariff Rate</div>' +
-          '<div class="bc-price-amt">Rs.' + rate + '/km</div>' +
+          '<div style="font-size:11.5px;text-transform:uppercase;color:#cbd5e1;font-weight:700;">Fare Dispatch</div>' +
+          '<div class="bc-price-amt">Ask Quote</div>' +
           '<div style="font-size:11.5px;color:#fde047;font-weight:700;">EXACT QUOTE ON WHATSAPP (+91 75976 92374)</div>' +
         '</div>';
 
