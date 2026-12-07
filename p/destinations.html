@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/css/global.css?v=9.6" />
+  <link rel="stylesheet" href="../assets/css/global.css?v=9.7" />
   <script defer src="https://unpkg.com/lucide@latest"></script>
   
 </head>
@@ -138,10 +138,10 @@
     </div>
   </div>
 </footer>
-<script defer src="../assets/js/data.js?v=9.6"></script>
+<script defer src="../assets/js/data.js?v=9.7"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script defer src="../assets/js/supabase-client.js?v=9.6"></script>
-<script defer src="../assets/js/global.js?v=9.6"></script>
+<script defer src="../assets/js/supabase-client.js?v=9.7"></script>
+<script defer src="../assets/js/global.js?v=9.7"></script>
 <script>
 (function(){
   function runPage(){
@@ -176,8 +176,8 @@
 
       var tripParam = c === "city" ? "oneway" : "sameday";
       var calc = window.BC_UTIL.calcFare;
-      var roundEst = calc ? calc(d.km || 20, "sameday") : Math.max(400, (d.km || 20) * 40);
-      var oneWayEst = calc ? calc(d.km || 20, "oneway") : Math.max(300, roundEst - 100);
+      var roundEst = calc ? calc(d.km || 20, "sameday") : (Math.max(400, (d.km || 20) * 40) + 100);
+      var oneWayEst = calc ? calc(d.km || 20, "oneway") : Math.max(400, roundEst - 100);
       var tagText = d.tag ? (d.tag + " • " + (d.highlight || "Popular")) : (d.type || "Destination");
       var descText = d.desc || d.desc_text || "";
       var mapQ = d.mapQuery || (d.name + ", Rajasthan");
