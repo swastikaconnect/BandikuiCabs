@@ -22,9 +22,9 @@
   function calcFare(oneWayKm, tripType, pkgKm) {
     var pk = Number(pkgKm) || 0;
     var km = Number(oneWayKm) || 0;
-    if (pk > 0) return Math.max(400, Math.round(pk * 10));
+    if (pk > 0) return Math.max(400, Math.round(pk * 20));
     if (km <= 0) return 0;
-    var roundTrip = Math.max(400, Math.round(km * 20));
+    var roundTrip = Math.max(400, Math.round(km * 40));
     if (tripType === "oneway" || tripType === "one-way" || tripType === "1-way") {
       return Math.max(300, roundTrip - 100);
     }

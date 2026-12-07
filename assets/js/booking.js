@@ -344,9 +344,9 @@
     if (window.BC_UTIL && window.BC_UTIL.calcFare) {
       return window.BC_UTIL.calcFare(oneWayKm, tripType, pkgKm);
     }
-    if ((Number(pkgKm) || 0) > 0) return Math.max(400, Math.round(pkgKm * 10));
+    if ((Number(pkgKm) || 0) > 0) return Math.max(400, Math.round(pkgKm * 20));
     if ((Number(oneWayKm) || 0) <= 0) return 0;
-    var rt = Math.max(400, Math.round(oneWayKm * 20));
+    var rt = Math.max(400, Math.round(oneWayKm * 40));
     return tripType === "oneway" ? Math.max(300, rt - 100) : rt;
   }
 
