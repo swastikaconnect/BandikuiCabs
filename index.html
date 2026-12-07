@@ -22,7 +22,7 @@
   <link rel="dns-prefetch" href="https://nzoylzpbmrskhmrkgwxp.supabase.co" />
   <link rel="preload" as="image" href="assets/img/hero-cab.jpg" fetchpriority="high" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/global.css?v=7.1" />
+  <link rel="stylesheet" href="assets/css/global.css?v=8.0" />
   <script defer src="https://unpkg.com/lucide@latest"></script>
   <script type="application/ld+json">
   {
@@ -84,6 +84,7 @@
 <main>
 <!-- Full-Bleed Architectural Rajasthan Cab Hero + Floating Ride Dock -->
 <section class="bc-mobility-hero">
+  <canvas id="bc-hero-webgl" aria-hidden="true"></canvas>
   <div class="bc-container bc-hero-grid">
     <!-- Left: Crisp White Headlines over Scenic Cab Fleet -->
     <div class="bc-hero-visual">
@@ -338,6 +339,36 @@
       <div class="bc-cards-2" id="bc-packages-grid"></div>
     </div>
 
+    <!-- Animated SVG Corridor Route Track -->
+    <div class="bc-svg-route-wrap" aria-label="Animated Bandikui Highway Cab Route">
+      <div class="bc-svg-route-head">
+        <span>Live Corridor Network &bull; NH-21 Highway Express</span>
+        <small>Bandikui Station &rarr; Abhaneri &rarr; Mehndipur Balaji &rarr; Jaipur (JAI)</small>
+      </div>
+      <svg class="bc-svg-route-track" viewBox="0 0 880 108" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bcRouteGrad" x1="0" y1="0" x2="880" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#16a34a" />
+            <stop offset="45%" stop-color="#00d4ff" />
+            <stop offset="100%" stop-color="#f59e0b" />
+          </linearGradient>
+        </defs>
+        <path d="M55 62 Q 250 18, 435 58 T 825 48" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round" />
+        <path class="bc-svg-path-draw" d="M55 62 Q 250 18, 435 58 T 825 48" stroke="url(#bcRouteGrad)" stroke-width="5" stroke-linecap="round" />
+        <path class="bc-svg-path-flow" d="M55 62 Q 250 18, 435 58 T 825 48" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.85" />
+        <circle class="bc-svg-ping" cx="55" cy="62" r="9" fill="#16a34a" />
+        <circle cx="55" cy="62" r="6" fill="#16a34a" stroke="#ffffff" stroke-width="2" />
+        <circle cx="290" cy="40" r="6" fill="#0284c7" stroke="#ffffff" stroke-width="2" />
+        <circle cx="545" cy="66" r="6" fill="#f59e0b" stroke="#ffffff" stroke-width="2" />
+        <circle class="bc-svg-ping" cx="825" cy="48" r="9" fill="#00d4ff" />
+        <circle cx="825" cy="48" r="6" fill="#0d1321" stroke="#00d4ff" stroke-width="2" />
+        <text x="55" y="92" text-anchor="middle" fill="#0d1321" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Bandikui Hub (0 km)</text>
+        <text x="290" y="92" text-anchor="middle" fill="#334155" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Abhaneri (18 km)</text>
+        <text x="545" y="92" text-anchor="middle" fill="#334155" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Balaji Temple (38 km)</text>
+        <text x="815" y="92" text-anchor="middle" fill="#0d1321" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Jaipur / JAI (95 km)</text>
+      </svg>
+    </div>
+
     <div style="text-align:center;margin-top:28px;">
       <a class="bc-btn bc-btn-ink bc-btn-shine" href="p/destinations.html">Explore All 13+ Destinations &rarr;</a>
     </div>
@@ -432,7 +463,7 @@
 
       <div class="bc-bento-card bc-bento-volt">
         <div>
-          <div class="bc-bento-big">10 Min</div>
+          <div class="bc-bento-big"><span data-count-to="10" data-count-suffix=" Min">10 Min</span></div>
           <h3 style="font-size:20px;margin-bottom:6px;">Station Gate Pickup Guarantee</h3>
           <p style="font-size:14px;color:#1e293b;">Nearest available cab dispatched to Bandikui Junction, Agra Phatak, or Taxi Stand even at 4 AM.</p>
         </div>
@@ -450,7 +481,7 @@
 
       <div class="bc-bento-card bc-bento-steps">
         <span class="bc-eyebrow" style="width:max-content;">3 Simple Steps</span>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:10px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px;margin-top:10px;">
           <div><div class="bc-step-num" style="margin:0 0 10px;width:42px;height:42px;font-size:18px;">1</div><strong>Tap Route &amp; Time</strong><p style="font-size:13px;color:#64748b;margin-top:3px;">Pick Instant or Scheduled trip in Step 1.</p></div>
           <div><div class="bc-step-num" style="margin:0 0 10px;width:42px;height:42px;font-size:18px;">2</div><strong>Select Live Driver</strong><p style="font-size:13px;color:#64748b;margin-top:3px;">Compare real vehicle rates &amp; verified ticks.</p></div>
           <div><div class="bc-step-num" style="margin:0 0 10px;width:42px;height:42px;font-size:18px;">3</div><strong>Track &amp; Pay UPI/Cash</strong><p style="font-size:13px;color:#64748b;margin-top:3px;">Zero advance—lock agreed fare online.</p></div>
@@ -467,10 +498,23 @@
       <span class="bc-eyebrow">Rider Stories</span>
       <h2>Trusted Across Bandikui, Dausa &amp; Visiting Devotees</h2>
     </div>
-    <div class="bc-cards-3" style="margin-bottom:44px;">
-      <div class="bc-card"><div class="bc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="bc-review-quote">"Our train reached Bandikui Junction at 4:40 AM. The driver was waiting outside with a spotless Dzire for Mehndipur Balaji darshan and waited patiently for our return."</p><div class="bc-reviewer"><div class="bc-avatar">AK</div><div><strong style="display:block;">Amit Khandelwal</strong><small style="color:#64748b;">Devotee from Agra</small></div></div></div>
-      <div class="bc-card"><div class="bc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="bc-review-quote">"Booked the Heritage Circuit package for Abhaneri Chand Baori and Bhangarh Fort. Transparent rate, courteous driver, and zero hidden charges."</p><div class="bc-reviewer"><div class="bc-avatar">SG</div><div><strong style="display:block;">Sneha Gupta</strong><small style="color:#64748b;">Jaipur Family Trip</small></div></div></div>
-      <div class="bc-card"><div class="bc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="bc-review-quote">"My phone had no outgoing call balance at the station—just messaged 7597692374 on WhatsApp and got a cab in 8 minutes. Super convenient!"</p><div class="bc-reviewer"><div class="bc-avatar">RV</div><div><strong style="display:block;">Rajesh Verma</strong><small style="color:#64748b;">Bandikui Resident</small></div></div></div>
+    <div class="bc-slider-wrap" id="bc-review-slider">
+      <div class="bc-slider-viewport">
+        <div class="bc-slider-track">
+          <div class="bc-card bc-slide"><div class="bc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="bc-review-quote">"Our train reached Bandikui Junction at 4:40 AM. The driver was waiting outside with a spotless Dzire for Mehndipur Balaji darshan and waited patiently for our return."</p><div class="bc-reviewer"><div class="bc-avatar">AK</div><div><strong style="display:block;">Amit Khandelwal</strong><small style="color:#64748b;">Devotee from Agra</small></div></div></div>
+          <div class="bc-card bc-slide"><div class="bc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="bc-review-quote">"Booked the Heritage Circuit package for Abhaneri Chand Baori and Bhangarh Fort. Transparent rate, courteous driver, and zero hidden charges."</p><div class="bc-reviewer"><div class="bc-avatar">SG</div><div><strong style="display:block;">Sneha Gupta</strong><small style="color:#64748b;">Jaipur Family Trip</small></div></div></div>
+          <div class="bc-card bc-slide"><div class="bc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="bc-review-quote">"My phone had no outgoing call balance at the station—just messaged 7597692374 on WhatsApp and got a cab in 8 minutes. Super convenient!"</p><div class="bc-reviewer"><div class="bc-avatar">RV</div><div><strong style="display:block;">Rajesh Verma</strong><small style="color:#64748b;">Bandikui Resident</small></div></div></div>
+          <div class="bc-card bc-slide"><div class="bc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="bc-review-quote">"Booked an 8-seater Maruti Eeco for our entire family Balaji yatra. Driver Kalluram was punctual, super polite, and gave us Rs.12/km fixed rate."</p><div class="bc-reviewer"><div class="bc-avatar">MS</div><div><strong style="display:block;">Mahendra Sharma</strong><small style="color:#64748b;">Dausa Group Yatra</small></div></div></div>
+          <div class="bc-card bc-slide"><div class="bc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="bc-review-quote">"Direct Jaipur Airport JAI drop at 2:30 AM from Bandikui—live booking tracking gave complete peace of mind and zero surge pricing."</p><div class="bc-reviewer"><div class="bc-avatar">PJ</div><div><strong style="display:block;">Priya Joshi</strong><small style="color:#64748b;">Frequent Flyer</small></div></div></div>
+        </div>
+      </div>
+      <div class="bc-slider-controls">
+        <div class="bc-slider-dots" aria-label="Review slide pagination"></div>
+        <div class="bc-slider-arrows">
+          <button type="button" class="bc-slider-arrow bc-slider-prev" aria-label="Previous review">&larr;</button>
+          <button type="button" class="bc-slider-arrow bc-slider-next" aria-label="Next review">&rarr;</button>
+        </div>
+      </div>
     </div>
 
     <div class="bc-section-head" style="margin-bottom:24px;">
@@ -506,12 +550,12 @@
       <div>
         <div class="bc-brand" style="margin-bottom:12px;">
           <img src="assets/img/logo.svg" alt="BandikuiCabs Logo" />
-          <div class="bc-brand-name" style="color:#fff;">Bandikui<span>Cabs</span></div>
+          <div class="bc-brand-name">Bandikui<span>Cabs</span></div>
         </div>
         <p style="font-size:14px;line-height:1.65;max-width:300px;">
           Bandikui's modern local &amp; outstation mobility platform. Fast 10-minute station pickups, verified drivers, and instant WhatsApp support.
         </p>
-        <div style="margin-top:12px;font-size:13px;color:#cbd5e1;">Founder &amp; CEO: <strong style="color:#facc15;">Mr. Nirmal Sharma</strong></div>
+        <div class="bc-footer-founder">Founder &amp; CEO: <strong>Mr. Nirmal Sharma</strong></div>
       </div>
       <div>
         <h4>Services</h4>
@@ -558,9 +602,9 @@
     Book Cab
   </a>
 </div>
-<script defer src="assets/js/data.js?v=7.1"></script>
+<script defer src="assets/js/data.js?v=8.0"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script defer src="assets/js/supabase-client.js?v=7.1"></script>
-<script defer src="assets/js/global.js?v=7.1"></script>
+<script defer src="assets/js/supabase-client.js?v=8.0"></script>
+<script defer src="assets/js/global.js?v=8.0"></script>
 </body>
 </html>
