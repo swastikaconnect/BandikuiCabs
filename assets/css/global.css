@@ -310,14 +310,16 @@ img { max-width: 100%; height: auto; display: block; }
 }
 
 .bc-hero-trust-pills {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, max-content));
-  justify-content: start;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
   gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
-.bc-pill-row2 {
-  grid-column: 1 / -1;
-  justify-self: start;
+.bc-hero-trust-pills::-webkit-scrollbar {
+  display: none;
 }
 .bc-hero-cta-row {
   display: flex;
@@ -2594,5 +2596,5 @@ body.bc-app-book #bc-pwa-banner {
 
 @media (max-width: 390px) {
   .bc-hero-trust-pills { gap: 5px; }
-  .bc-glass-pill { padding: 5px 8px; font-size: 10.8px; gap: 4px; }
+  .bc-glass-pill { padding: 5px 8px; font-size: 10.5px; gap: 4px; }
 }
