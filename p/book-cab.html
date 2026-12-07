@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://nzoylzpbmrskhmrkgwxp.supabase.co; base-uri 'self';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta name="theme-color" content="#FACC15" />
+  <meta name="theme-color" content="#111827" />
   <title>Book & Track Cab | BandikuiCabs (BandikuiCabs.in)</title>
   <meta name="description" content="Book verified cabs in Bandikui with live driver availability, transparent fare estimate, and instant WhatsApp confirmation (+91 75976 92374)." />
   <link rel="canonical" href="https://bandikuicabs.in/p/book-cab.html" />
@@ -18,53 +18,26 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/css/global.css?v=8.0" />
+  <link rel="stylesheet" href="../assets/css/global.css?v=9.0" />
   <script defer src="https://unpkg.com/lucide@latest"></script>
   
 </head>
-<body>
-<header class="bc-nav">
-  <div class="bc-nav-inner">
-    <a class="bc-brand" href="../index.html">
-      <img src="../assets/img/logo.svg" alt="BandikuiCabs Logo" />
-      <div class="bc-brand-name">Bandikui<span>Cabs</span></div>
-    </a>
-    <nav class="bc-nav-links" aria-label="Main navigation">
-      <a class="bc-nav-link" href="../index.html">Home</a>
-      <a class="bc-nav-link active" href="../p/book-cab.html">Book Cab</a>
-      <a class="bc-nav-link" href="../p/book-cab.html#track">Track Ride</a>
-      <a class="bc-nav-link" href="../p/destinations.html">Destinations</a>
-      <a class="bc-nav-link" href="../p/blog.html">Travel Guides</a>
-    </nav>
-    <div class="bc-nav-actions">
-      <a class="bc-nav-wa" href="https://wa.me/917597692374?text=Namaste%20BandikuiCabs%21%20Mujhe%20cab%20book%20karni%20hai%20/%20fare%20jaanna%20hai." target="_blank" rel="noopener noreferrer">
-        <i data-lucide="message-circle" style="width:16px;height:16px;"></i>
-        <span>WhatsApp +91 75976 92374</span>
-      </a>
-      <button class="bc-menu-btn" type="button" aria-label="Open menu">
-        <i data-lucide="menu"></i>
-      </button>
-    </div>
-  </div>
+<body class="bc-app-book">
+<header class="bc-book-topbar">
+  <a class="bc-book-back" href="../index.html">
+    <i data-lucide="arrow-left" style="width:16px;height:16px;"></i>
+    <span>Home</span>
+  </a>
+  <a class="bc-brand" href="../index.html" style="gap:8px;">
+    <img src="../assets/img/logo.svg" alt="BandikuiCabs Logo" style="width:30px;height:30px;" />
+    <div class="bc-brand-name" style="font-size:17px;">Bandikui<span>Cabs</span></div>
+  </a>
+  <a class="bc-book-back" href="https://wa.me/917597692374?text=Namaste%20BandikuiCabs%21%20Mujhe%20cab%20book%20karni%20hai%20/%20fare%20jaanna%20hai." target="_blank" rel="noopener noreferrer" style="background:rgba(22,163,74,0.22);color:#bbf7d0;" aria-label="WhatsApp Dispatch Help">
+    <i data-lucide="message-circle" style="width:15px;height:15px;"></i>
+    <span>Help</span>
+  </a>
 </header>
-<div class="bc-mobile-drawer" id="bc-mobile-drawer">
-  <a class="" href="../index.html">Home</a>
-      <a class="active" href="../p/book-cab.html">Book Cab</a>
-      <a class="" href="../p/destinations.html">Destinations</a>
-      <a class="" href="../p/better-alternative-to-ola-uber-in.html">Why Us</a>
-      <a class="" href="../p/blog.html">Travel Guides</a>
-      <a class="" href="../p/about.html">About & Vision</a>
-      <a class="" href="../p/contact.html">Contact</a>
-  <a class="bc-mobile-cta" href="https://wa.me/917597692374?text=Namaste%20BandikuiCabs%21%20Mujhe%20cab%20book%20karni%20hai%20/%20fare%20jaanna%20hai." target="_blank" rel="noopener noreferrer">WhatsApp Message / WA Call</a>
-</div>
-<main>
-<section class="bc-page-hero">
-  <span class="bc-eyebrow" style="background:rgba(250,204,21,0.18);color:#fde047;border-color:rgba(250,204,21,0.35);">Verified Bandikui Fleet &bull; Live Availability</span>
-  <h1>Book &amp; Track Your Ride</h1>
-  <p>Quick 3-step cab booking—pick your route, select your vehicle class, choose a verified local driver, and confirm on WhatsApp (+91 75976 92374).</p>
-</section>
-
-<div class="bc-book-shell">
+<main class="bc-book-appwrap">
   <div class="bc-seg-tabs">
     <button class="bc-seg-btn active" id="tab-btn-new" type="button">
       <i data-lucide="plus-circle" style="width:17px;height:17px;"></i> New Trip
@@ -140,30 +113,47 @@
         </div>
       </div>
 
-      <div class="bc-grid-2" style="gap:14px;margin-bottom:14px;">
-        <div class="bc-form-group" style="margin:0;">
-          <label class="bc-soft-label" for="bk-pax"><i data-lucide="users" style="width:15px;height:15px;"></i> Passengers *</label>
-          <select class="bc-soft-select" id="bk-pax">
-            <option value="1">1 Passenger</option>
-            <option value="2" selected>2 Passengers</option>
-            <option value="3">3 Passengers</option>
-            <option value="4">4 Passengers</option>
-            <option value="5">5 Passengers (SUV / Eeco)</option>
-            <option value="6">6 Passengers (SUV / Eeco)</option>
-            <option value="7">7 Passengers (SUV / Eeco)</option>
-            <option value="8">8 Passengers (Eeco Van / Traveller)</option>
-            <option value="12">9–12 Guests (Tempo Traveller)</option>
-            <option value="16">13–17 Guests (Tempo Traveller)</option>
-          </select>
+      <div class="bc-form-group" style="margin-bottom:14px;">
+        <label class="bc-soft-label"><i data-lucide="users" style="width:15px;height:15px;"></i> Passengers Breakdown * (Type or tap +/-)</label>
+        <div class="bc-pax-grid">
+          <div class="bc-pax-box">
+            <label for="bk-pax-male">Male</label>
+            <div class="bc-pax-ctrl">
+              <button type="button" class="bc-pax-step" data-pax-step="-1" data-pax-target="bk-pax-male" aria-label="Decrease male passengers">-</button>
+              <input class="bc-pax-input" id="bk-pax-male" type="number" inputmode="numeric" min="0" max="50" value="1" aria-label="Male passengers count" />
+              <button type="button" class="bc-pax-step" data-pax-step="1" data-pax-target="bk-pax-male" aria-label="Increase male passengers">+</button>
+            </div>
+          </div>
+          <div class="bc-pax-box">
+            <label for="bk-pax-female">Female</label>
+            <div class="bc-pax-ctrl">
+              <button type="button" class="bc-pax-step" data-pax-step="-1" data-pax-target="bk-pax-female" aria-label="Decrease female passengers">-</button>
+              <input class="bc-pax-input" id="bk-pax-female" type="number" inputmode="numeric" min="0" max="50" value="1" aria-label="Female passengers count" />
+              <button type="button" class="bc-pax-step" data-pax-step="1" data-pax-target="bk-pax-female" aria-label="Increase female passengers">+</button>
+            </div>
+          </div>
+          <div class="bc-pax-box">
+            <label for="bk-pax-child">Children</label>
+            <div class="bc-pax-ctrl">
+              <button type="button" class="bc-pax-step" data-pax-step="-1" data-pax-target="bk-pax-child" aria-label="Decrease children passengers">-</button>
+              <input class="bc-pax-input" id="bk-pax-child" type="number" inputmode="numeric" min="0" max="50" value="0" aria-label="Children passengers count" />
+              <button type="button" class="bc-pax-step" data-pax-step="1" data-pax-target="bk-pax-child" aria-label="Increase children passengers">+</button>
+            </div>
+          </div>
         </div>
-        <div class="bc-form-group" style="margin:0;">
-          <label class="bc-soft-label" for="bk-trip-sel"><i data-lucide="repeat" style="width:15px;height:15px;"></i> Trip Plan</label>
-          <select class="bc-soft-select" id="bk-trip-sel">
-            <option value="sameday" selected>Same-Day Return</option>
-            <option value="oneway">One-Way Drop</option>
-            <option value="multiday">Multi-Day Tour</option>
-          </select>
+        <div class="bc-pax-total-pill" id="bk-pax-summary">
+          <span>Total: 2 Passengers</span>
+          <span>1 Male &bull; 1 Female &bull; 0 Child</span>
         </div>
+      </div>
+
+      <div class="bc-form-group" style="margin-bottom:14px;">
+        <label class="bc-soft-label" for="bk-trip-sel"><i data-lucide="repeat" style="width:15px;height:15px;"></i> Trip Plan</label>
+        <select class="bc-soft-select" id="bk-trip-sel">
+          <option value="sameday" selected>Same-Day Return</option>
+          <option value="oneway">One-Way Drop</option>
+          <option value="multiday">Multi-Day Tour</option>
+        </select>
       </div>
 
       <div style="border-top:1px solid var(--line);padding-top:18px;margin-bottom:18px;">
@@ -297,7 +287,7 @@
       <div id="bk-track-results"></div>
     </div>
   </div>
-</div>
+</main>
 
 <!-- CONFIRMATION MODAL (BandikuiCabs.App Style) -->
 <div class="bc-overlay" id="bk-overlay" aria-hidden="true">
@@ -353,68 +343,10 @@
     </div>
   </div>
 </div>
-</main>
-<footer class="bc-footer">
-  <div class="bc-container">
-    <div class="bc-footer-grid">
-      <div>
-        <div class="bc-brand" style="margin-bottom:12px;">
-          <img src="../assets/img/logo.svg" alt="BandikuiCabs Logo" />
-          <div class="bc-brand-name">Bandikui<span>Cabs</span></div>
-        </div>
-        <p style="font-size:14px;line-height:1.65;max-width:300px;">
-          Bandikui's modern local &amp; outstation mobility platform. Fast 10-minute station pickups, verified drivers, and instant WhatsApp support.
-        </p>
-      </div>
-      <div>
-        <h4>Services</h4>
-        <ul>
-          <li><a href="../p/book-cab.html">Book a Cab</a></li>
-          <li><a href="../p/book-cab.html#track">Track My Booking</a></li>
-          <li><a href="../p/destinations.html">Destinations &amp; Packages</a></li>
-          <li><a href="../p/bandikui-to-mehandipur-balaji-taxi.html">Mehndipur Balaji Cab</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Company</h4>
-        <ul>
-          <li><a href="../p/about.html">About &amp; Vision</a></li>
-          <li><a href="../p/better-alternative-to-ola-uber-in.html">Why BandikuiCabs</a></li>
-          <li><a href="../p/blog.html">14 Travel Guides</a></li>
-          <li><a href="../p/privacy.html">Privacy Policy</a></li>
-          <li><a href="../p/terms.html">Terms of Service</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>24/7 WhatsApp Dispatch</h4>
-        <ul>
-          <li><a href="https://wa.me/917597692374?text=Namaste%20BandikuiCabs%21%20Mujhe%20cab%20book%20karni%20hai%20/%20fare%20jaanna%20hai." target="_blank" rel="noopener noreferrer"><strong>WhatsApp Text / Call: +91 75976 92374</strong></a></li>
-          <li><a href="tel:+917597692374">Phone: +91 75976 92374</a></li>
-          <li><a href="mailto:nkspandit063@gmail.com">Email: nkspandit063@gmail.com</a></li>
-          <li><a href="https://maps.app.goo.gl/t37sC3Nw535McnMA7" target="_blank" rel="noopener noreferrer">Railway Station &amp; Taxi Stand, Bandikui 303313</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="bc-footer-bottom">
-      <div>&copy; <span id="bc-year"></span> BandikuiCabs (BandikuiCabs.in). All rights reserved.</div>
-      <div>Direct Mobility Platform &bull; Zero Surge Pricing</div>
-    </div>
-  </div>
-</footer>
-<div class="bc-mobile-wa-bar">
-  <a class="bc-btn bc-btn-wa" href="https://wa.me/917597692374?text=Namaste%20BandikuiCabs%21%20Mujhe%20cab%20book%20karni%20hai%20/%20fare%20jaanna%20hai." target="_blank" rel="noopener noreferrer" style="padding:11px 10px;font-size:13.5px;">
-    <i data-lucide="message-circle" style="width:17px;height:17px;"></i>
-    WhatsApp Now
-  </a>
-  <a class="bc-btn bc-btn-volt" href="../p/book-cab.html" style="padding:11px 10px;font-size:13.5px;">
-    <i data-lucide="car" style="width:17px;height:17px;"></i>
-    Book Cab Form
-  </a>
-</div>
-<script defer src="../assets/js/data.js?v=8.0"></script>
+<script defer src="../assets/js/data.js?v=9.0"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script defer src="../assets/js/supabase-client.js?v=8.0"></script>
-<script defer src="../assets/js/global.js?v=8.0"></script>
-<script defer src="../assets/js/booking.js?v=8.0"></script>
+<script defer src="../assets/js/supabase-client.js?v=9.0"></script>
+<script defer src="../assets/js/global.js?v=9.0"></script>
+<script defer src="../assets/js/booking.js?v=9.0"></script>
 </body>
 </html>

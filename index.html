@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://nzoylzpbmrskhmrkgwxp.supabase.co; base-uri 'self';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta name="theme-color" content="#FACC15" />
+  <meta name="theme-color" content="#111827" />
   <title>BandikuiCabs (BandikuiCabs.in) | Smart Cab Booking in Bandikui</title>
   <meta name="description" content="Book verified cabs in Bandikui like Ola/Uber—10-min station pickups, transparent fares, live booking tracking & WhatsApp dispatch (+91 75976 92374)." />
   <link rel="canonical" href="https://bandikuicabs.in/" />
@@ -22,7 +22,7 @@
   <link rel="dns-prefetch" href="https://nzoylzpbmrskhmrkgwxp.supabase.co" />
   <link rel="preload" as="image" href="assets/img/hero-cab.jpg" fetchpriority="high" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/global.css?v=8.0" />
+  <link rel="stylesheet" href="assets/css/global.css?v=9.0" />
   <script defer src="https://unpkg.com/lucide@latest"></script>
   <script type="application/ld+json">
   {
@@ -84,7 +84,6 @@
 <main>
 <!-- Full-Bleed Architectural Rajasthan Cab Hero + Floating Ride Dock -->
 <section class="bc-mobility-hero">
-  <canvas id="bc-hero-webgl" aria-hidden="true"></canvas>
   <div class="bc-container bc-hero-grid">
     <!-- Left: Crisp White Headlines over Scenic Cab Fleet -->
     <div class="bc-hero-visual">
@@ -99,7 +98,7 @@
       <div class="bc-hero-trust-pills">
         <div class="bc-glass-pill">&#9733; 5.0 Rated (1000+ Riders)</div>
         <div class="bc-glass-pill">&#9889; Zero Commission &bull; Pay UPI/Cash</div>
-        <div class="bc-glass-pill">&#128172; No Recharge? WhatsApp +91 75976 92374</div>
+        <div class="bc-glass-pill">&#128172; 24/7 WhatsApp +91 75976 92374</div>
       </div>
     </div>
 
@@ -144,11 +143,11 @@
           <div class="bc-form-group">
             <label for="qc-cab">Select Ride</label>
             <select class="bc-select" id="qc-cab">
+              <option value="other" selected>Maruti Eeco / Van (7–8 Seat)</option>
               <option value="hatchback">Hatchback (4 Seat)</option>
-              <option value="sedan" selected>Sedan (4 Seat)</option>
+              <option value="sedan">Sedan (4 Seat)</option>
               <option value="suv">Ertiga / Innova (7 Seat)</option>
               <option value="tempo">Tempo Traveller (12+ Seat)</option>
-              <option value="other">Other Vehicles (Eeco / Van)</option>
             </select>
           </div>
           <div class="bc-form-group">
@@ -193,17 +192,17 @@
 <div class="bc-marquee" aria-hidden="true">
   <div class="bc-marquee-track">
     <span class="bc-marquee-item">&#9889; <b>10-MIN PICKUP</b> NEAR BANDIKUI JUNCTION</span>
-    <span class="bc-marquee-item">&bull; <b>MEHNDIPUR BALAJI</b> FROM RS.836</span>
-    <span class="bc-marquee-item">&bull; <b>ABHANERI CHAND BAORI</b> FROM RS.396</span>
-    <span class="bc-marquee-item">&bull; <b>JAIPUR AIRPORT (JAI)</b> NH-21 EXPRESS</span>
+    <span class="bc-marquee-item">&bull; <b>MEHNDIPUR BALAJI (33 KM)</b> FROM RS.660</span>
+    <span class="bc-marquee-item">&bull; <b>ABHANERI CHAND BAORI (7 KM)</b> FROM RS.300</span>
+    <span class="bc-marquee-item">&bull; <b>JAIPUR AIRPORT (90 KM)</b> NH-21 EXPRESS</span>
     <span class="bc-marquee-item">&bull; <b>0% SURGE</b> FIXED TRANSPARENT RATES</span>
-    <span class="bc-marquee-item">&bull; <b>WHATSAPP +91 75976 92374</b> (WORKS WITHOUT VOICE RECHARGE)</span>
+    <span class="bc-marquee-item">&bull; <b>WHATSAPP +91 75976 92374</b> INSTANT 24/7 DISPATCH</span>
     <span class="bc-marquee-item">&#9889; <b>10-MIN PICKUP</b> NEAR BANDIKUI JUNCTION</span>
-    <span class="bc-marquee-item">&bull; <b>MEHNDIPUR BALAJI</b> FROM RS.836</span>
-    <span class="bc-marquee-item">&bull; <b>ABHANERI CHAND BAORI</b> FROM RS.396</span>
-    <span class="bc-marquee-item">&bull; <b>JAIPUR AIRPORT (JAI)</b> NH-21 EXPRESS</span>
+    <span class="bc-marquee-item">&bull; <b>MEHNDIPUR BALAJI (33 KM)</b> FROM RS.660</span>
+    <span class="bc-marquee-item">&bull; <b>ABHANERI CHAND BAORI (7 KM)</b> FROM RS.300</span>
+    <span class="bc-marquee-item">&bull; <b>JAIPUR AIRPORT (90 KM)</b> NH-21 EXPRESS</span>
     <span class="bc-marquee-item">&bull; <b>0% SURGE</b> FIXED TRANSPARENT RATES</span>
-    <span class="bc-marquee-item">&bull; <b>WHATSAPP +91 75976 92374</b> (WORKS WITHOUT VOICE RECHARGE)</span>
+    <span class="bc-marquee-item">&bull; <b>WHATSAPP +91 75976 92374</b> INSTANT 24/7 DISPATCH</span>
   </div>
 </div>
 
@@ -213,16 +212,16 @@
     <div class="bc-live-strip-head">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <span class="bc-dot-live"></span>
-        <strong style="font-family:'Space Grotesk',sans-serif;font-size:17px;color:#0d1321;">Verified Drivers Live Now</strong>
+        <strong style="font-family:'Space Grotesk',sans-serif;font-size:17px;color:#111827;">Verified Drivers Live Now</strong>
         <span class="bc-online-pill" id="bc-live-count-badge">Syncing Fleet...</span>
       </div>
-      <a href="p/book-cab.html" style="font-size:13.5px;font-weight:700;color:#0d1321;text-decoration:underline;">Open 3-Step Driver Selector &rarr;</a>
+      <a href="p/book-cab.html" style="font-size:13.5px;font-weight:700;color:#111827;text-decoration:underline;">Open 3-Step Driver Selector &rarr;</a>
     </div>
     <div class="bc-live-drivers-grid" id="bc-live-drivers-grid">
-      <a class="bc-mini-driver" href="p/book-cab.html?cab=sedan">
+      <a class="bc-mini-driver" href="p/book-cab.html?cab=other">
         <div class="bc-mini-left">
-          <div class="bc-mini-avatar" style="background:#0d1321;color:#facc15;">BC</div>
-          <div><div class="bc-mini-name">Bandikui Station Dispatch</div><div class="bc-mini-meta">Sedan / SUV &bull; From Rs.11/km</div></div>
+          <div class="bc-mini-avatar" style="background:#111827;color:#facc15;">BC</div>
+          <div><div class="bc-mini-name">Bandikui Station Dispatch</div><div class="bc-mini-meta">Eeco / Sedan / SUV &bull; From Rs.10/km</div></div>
         </div>
         <span class="bc-online-pill">10-Min Ready</span>
       </a>
@@ -247,51 +246,51 @@
     <!-- Visual Photo Postcards -->
     <div id="bc-pane-routes">
       <div class="bc-photo-grid">
-        <a class="bc-photo-card" href="p/book-cab.html?dest=Mehndipur%20Balaji&km=38">
+        <a class="bc-photo-card" href="p/book-cab.html?dest=Mehndipur%20Balaji&km=33">
           <img src="assets/img/dest-balaji.jpg" alt="Mehndipur Balaji Temple Darshan" loading="lazy" decoding="async" />
           <div class="bc-photo-top">
-            <span class="bc-photo-pill">38 km &bull; ~45 min</span>
+            <span class="bc-photo-pill">33 km &bull; ~45 min</span>
             <span class="bc-photo-tag">Top Yatra</span>
           </div>
           <div class="bc-photo-bottom">
             <h3>Mehndipur Balaji Temple</h3>
-            <div class="bc-photo-meta"><span>Same-Day Darshan Waiting</span><span class="bc-photo-price">From Rs.836 &rarr;</span></div>
+            <div class="bc-photo-meta"><span>Same-Day Darshan Waiting</span><span class="bc-photo-price">From Rs.660 &rarr;</span></div>
           </div>
         </a>
 
-        <a class="bc-photo-card" href="p/book-cab.html?dest=Abhaneri&km=18">
+        <a class="bc-photo-card" href="p/book-cab.html?dest=Abhaneri&km=7">
           <img src="assets/img/dest-abhaneri.jpg" alt="Abhaneri Chand Baori Stepwell" loading="lazy" decoding="async" />
           <div class="bc-photo-top">
-            <span class="bc-photo-pill">18 km &bull; ~25 min</span>
+            <span class="bc-photo-pill">7 km &bull; ~15 min</span>
             <span class="bc-photo-tag">Heritage</span>
           </div>
           <div class="bc-photo-bottom">
             <h3>Abhaneri Chand Baori</h3>
-            <div class="bc-photo-meta"><span>Harshat Mata Combo</span><span class="bc-photo-price">From Rs.396 &rarr;</span></div>
+            <div class="bc-photo-meta"><span>Harshat Mata Combo</span><span class="bc-photo-price">From Rs.300 &rarr;</span></div>
           </div>
         </a>
 
-        <a class="bc-photo-card" href="p/book-cab.html?dest=Jaipur&km=95">
+        <a class="bc-photo-card" href="p/book-cab.html?dest=Jaipur&km=90">
           <img src="assets/img/dest-jaipur.jpg" alt="Jaipur Pink City & Airport JAI" loading="lazy" decoding="async" />
           <div class="bc-photo-top">
-            <span class="bc-photo-pill">95 km &bull; NH-21</span>
+            <span class="bc-photo-pill">90 km &bull; 1h 20m</span>
             <span class="bc-photo-tag">Airport / City</span>
           </div>
           <div class="bc-photo-bottom">
             <h3>Jaipur City &amp; Airport (JAI)</h3>
-            <div class="bc-photo-meta"><span>24/7 Flight Drops</span><span class="bc-photo-price">From Rs.1,045 &rarr;</span></div>
+            <div class="bc-photo-meta"><span>24/7 Flight Drops</span><span class="bc-photo-price">From Rs.900 &rarr;</span></div>
           </div>
         </a>
 
-        <a class="bc-photo-card" href="p/book-cab.html?dest=Bhangarh&km=62">
-          <img src="assets/img/dest-safari.jpg" alt="Bhangarh Fort & Sariska Tiger Reserve" loading="lazy" decoding="async" />
+        <a class="bc-photo-card" href="p/book-cab.html?dest=Bhangarh&km=34">
+          <img src="assets/img/dest-safari.jpg" alt="Bhangarh Fort & Sariska Hills" loading="lazy" decoding="async" />
           <div class="bc-photo-top">
-            <span class="bc-photo-pill">62 km &bull; Day Tour</span>
+            <span class="bc-photo-pill">34 km &bull; ~50 min</span>
             <span class="bc-photo-tag">Aravalli Fort</span>
           </div>
           <div class="bc-photo-bottom">
-            <h3>Bhangarh &amp; Sariska Hills</h3>
-            <div class="bc-photo-meta"><span>Fort + Safari Transfers</span><span class="bc-photo-price">From Rs.1,364 &rarr;</span></div>
+            <h3>Bhangarh Fort &amp; Aravalli Hills</h3>
+            <div class="bc-photo-meta"><span>Fort + Waiting Transfers</span><span class="bc-photo-price">From Rs.680 &rarr;</span></div>
           </div>
         </a>
       </div>
@@ -305,28 +304,28 @@
           <div class="bc-radar-ring" style="width:240px;height:240px;"></div>
           <div class="bc-radar-ring" style="width:340px;height:340px;"></div>
           <div class="bc-radar-hub">Bandikui Hub</div>
-          <button type="button" class="bc-radar-node active" style="left:75%;top:55%;" data-rname="Mehndipur Balaji Temple" data-rkm="38" data-rtime="~45 mins" data-rtrip="sameday">Balaji (38 km)</button>
-          <button type="button" class="bc-radar-node" style="left:60%;top:28%;" data-rname="Abhaneri Chand Baori" data-rkm="18" data-rtime="~25 mins" data-rtrip="sameday">Abhaneri (18 km)</button>
-          <button type="button" class="bc-radar-node" style="left:22%;top:42%;" data-rname="Dausa City" data-rkm="34" data-rtime="~40 mins" data-rtrip="oneway">Dausa (34 km)</button>
-          <button type="button" class="bc-radar-node" style="left:36%;top:20%;" data-rname="Bhangarh Fort" data-rkm="62" data-rtime="~1h 25m" data-rtrip="sameday">Bhangarh (62 km)</button>
-          <button type="button" class="bc-radar-node" style="left:19%;top:74%;" data-rname="Jaipur City & Airport" data-rkm="95" data-rtime="~1h 50m" data-rtrip="oneway">Jaipur / JAI (95 km)</button>
-          <button type="button" class="bc-radar-node" style="left:78%;top:22%;" data-rname="Sariska Tiger Reserve" data-rkm="88" data-rtime="~1h 55m" data-rtrip="sameday">Sariska (88 km)</button>
+          <button type="button" class="bc-radar-node active" style="left:75%;top:55%;" data-rname="Mehndipur Balaji Temple" data-rkm="33" data-rtime="~45 mins" data-rtrip="sameday">Balaji (33 km)</button>
+          <button type="button" class="bc-radar-node" style="left:60%;top:28%;" data-rname="Abhaneri Chand Baori" data-rkm="7" data-rtime="~15 mins" data-rtrip="sameday">Abhaneri (7 km)</button>
+          <button type="button" class="bc-radar-node" style="left:22%;top:42%;" data-rname="Dausa City" data-rkm="35" data-rtime="~40 mins" data-rtrip="oneway">Dausa (35 km)</button>
+          <button type="button" class="bc-radar-node" style="left:36%;top:20%;" data-rname="Bhangarh Fort" data-rkm="34" data-rtime="~50 mins" data-rtrip="sameday">Bhangarh (34 km)</button>
+          <button type="button" class="bc-radar-node" style="left:19%;top:74%;" data-rname="Jaipur City & Airport" data-rkm="90" data-rtime="~1h 20m" data-rtrip="oneway">Jaipur / JAI (90 km)</button>
+          <button type="button" class="bc-radar-node" style="left:78%;top:22%;" data-rname="Sariska Tiger Reserve" data-rkm="85" data-rtime="~1h 45m" data-rtrip="sameday">Sariska (85 km)</button>
         </div>
         <div>
           <span class="bc-eyebrow" style="margin-bottom:8px;">Tap Any Destination Pin</span>
           <h3 id="bc-r-title" style="color:#fff;font-size:24px;margin-bottom:6px;">Bandikui &rarr; Mehndipur Balaji</h3>
-          <p id="bc-r-meta" style="color:#cbd5e1;font-size:14px;margin-bottom:18px;">38 km each way &bull; ~45 mins &bull; Same-Day Return</p>
+          <p id="bc-r-meta" style="color:#cbd5e1;font-size:14px;margin-bottom:18px;">33 km each way &bull; ~45 mins &bull; Same-Day Return (66 km)</p>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;">
             <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);border-radius:14px;padding:12px;">
-              <small style="display:block;font-size:11px;color:#94a3b8;text-transform:uppercase;">Hatchback Non-AC</small>
-              <strong id="bc-r-hatch" style="font-family:'Space Grotesk',sans-serif;font-size:22px;color:#facc15;">Rs.836</strong>
+              <small style="display:block;font-size:11px;color:#94a3b8;text-transform:uppercase;">Maruti Eeco Non-AC</small>
+              <strong id="bc-r-hatch" style="font-family:'Space Grotesk',sans-serif;font-size:22px;color:#facc15;">Rs.660</strong>
             </div>
             <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);border-radius:14px;padding:12px;">
               <small style="display:block;font-size:11px;color:#94a3b8;text-transform:uppercase;">Sedan With AC</small>
-              <strong id="bc-r-sedan" style="font-family:'Space Grotesk',sans-serif;font-size:22px;color:#22c55e;">Rs.1,064</strong>
+              <strong id="bc-r-sedan" style="font-family:'Space Grotesk',sans-serif;font-size:22px;color:#22c55e;">Rs.924</strong>
             </div>
           </div>
-          <a class="bc-btn bc-btn-volt bc-btn-shine bc-btn-swap" id="bc-r-book" href="p/book-cab.html?dest=Mehndipur%20Balaji%20Temple&km=38" style="width:100%;">
+          <a class="bc-btn bc-btn-volt bc-btn-shine bc-btn-swap" id="bc-r-book" href="p/book-cab.html?dest=Mehndipur%20Balaji%20Temple&km=33" style="width:100%;">
             <span class="bc-btn-swap-default">Auto-Fill &amp; Book Route &rarr;</span>
             <span class="bc-btn-swap-hover">Unlock Live Drivers &rarr;</span>
           </a>
@@ -349,8 +348,8 @@
         <defs>
           <linearGradient id="bcRouteGrad" x1="0" y1="0" x2="880" y2="0" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#16a34a" />
-            <stop offset="45%" stop-color="#00d4ff" />
-            <stop offset="100%" stop-color="#f59e0b" />
+            <stop offset="50%" stop-color="#f59e0b" />
+            <stop offset="100%" stop-color="#111827" />
           </linearGradient>
         </defs>
         <path d="M55 62 Q 250 18, 435 58 T 825 48" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round" />
@@ -358,14 +357,14 @@
         <path class="bc-svg-path-flow" d="M55 62 Q 250 18, 435 58 T 825 48" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.85" />
         <circle class="bc-svg-ping" cx="55" cy="62" r="9" fill="#16a34a" />
         <circle cx="55" cy="62" r="6" fill="#16a34a" stroke="#ffffff" stroke-width="2" />
-        <circle cx="290" cy="40" r="6" fill="#0284c7" stroke="#ffffff" stroke-width="2" />
+        <circle cx="290" cy="40" r="6" fill="#f59e0b" stroke="#ffffff" stroke-width="2" />
         <circle cx="545" cy="66" r="6" fill="#f59e0b" stroke="#ffffff" stroke-width="2" />
-        <circle class="bc-svg-ping" cx="825" cy="48" r="9" fill="#00d4ff" />
-        <circle cx="825" cy="48" r="6" fill="#0d1321" stroke="#00d4ff" stroke-width="2" />
-        <text x="55" y="92" text-anchor="middle" fill="#0d1321" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Bandikui Hub (0 km)</text>
-        <text x="290" y="92" text-anchor="middle" fill="#334155" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Abhaneri (18 km)</text>
-        <text x="545" y="92" text-anchor="middle" fill="#334155" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Balaji Temple (38 km)</text>
-        <text x="815" y="92" text-anchor="middle" fill="#0d1321" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Jaipur / JAI (95 km)</text>
+        <circle class="bc-svg-ping" cx="825" cy="48" r="9" fill="#facc15" />
+        <circle cx="825" cy="48" r="6" fill="#111827" stroke="#facc15" stroke-width="2" />
+        <text x="55" y="92" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Bandikui Hub (0 km)</text>
+        <text x="290" y="92" text-anchor="middle" fill="#334155" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Abhaneri (7 km)</text>
+        <text x="545" y="92" text-anchor="middle" fill="#334155" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Balaji Temple (33 km)</text>
+        <text x="815" y="92" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Jaipur / JAI (90 km)</text>
       </svg>
     </div>
 
@@ -386,11 +385,11 @@
 
     <div class="bc-garage-controls">
       <div class="bc-garage-tabs">
+        <button type="button" class="bc-garage-tab active" data-garage-cab="other">Maruti Eeco / Van</button>
         <button type="button" class="bc-garage-tab" data-garage-cab="hatchback">Hatchback</button>
-        <button type="button" class="bc-garage-tab active" data-garage-cab="sedan">Comfort Sedan</button>
+        <button type="button" class="bc-garage-tab" data-garage-cab="sedan">Comfort Sedan</button>
         <button type="button" class="bc-garage-tab" data-garage-cab="suv">Family SUV (7 Seat)</button>
         <button type="button" class="bc-garage-tab" data-garage-cab="tempo">Tempo Traveller</button>
-        <button type="button" class="bc-garage-tab" data-garage-cab="other">Other Vehicles (Eeco)</button>
       </div>
       <div class="bc-ac-switch">
         <button type="button" class="bc-ac-opt active" data-garage-ac="ac">With AC</button>
@@ -400,25 +399,25 @@
 
     <div class="bc-garage-stage">
       <div class="bc-garage-photo">
-        <img id="bc-garage-img" src="assets/img/fleet-sedan.jpg" alt="BandikuiCabs Comfort Sedan" loading="lazy" decoding="async" />
+        <img id="bc-garage-img" src="assets/img/fleet-eeco.jpg" alt="BandikuiCabs Maruti Eeco Van" loading="lazy" decoding="async" />
       </div>
       <div>
-        <span class="bc-fleet-badge" id="bc-garage-badge" style="margin-bottom:10px;display:inline-block;">Up to 4 Guests &bull; 3 Large Bags</span>
-        <h3 id="bc-garage-title" style="font-size:28px;margin-bottom:8px;">Comfort Sedan (Dzire / Amaze)</h3>
-        <p id="bc-garage-desc" style="color:#475569;font-size:15px;">Jaipur / Delhi airport transfers &amp; comfortable family highway rides.</p>
+        <span class="bc-fleet-badge" id="bc-garage-badge" style="margin-bottom:10px;display:inline-block;">7–8 Guests &bull; 3–4 Bags</span>
+        <h3 id="bc-garage-title" style="font-size:28px;margin-bottom:8px;">Maruti Eeco / Van (7–8 Seater)</h3>
+        <p id="bc-garage-desc" style="color:#475569;font-size:15px;">Budget-friendly 7–8 seater Maruti Eeco &amp; Van rides for Balaji darshan, family trips &amp; station pickups.</p>
 
         <div class="bc-garage-rates">
           <div class="bc-garage-stat">
             <small>Selected Tariff</small>
-            <strong id="bc-garage-rate">Rs.14/km</strong>
+            <strong id="bc-garage-rate">Rs.12/km</strong>
           </div>
           <div class="bc-garage-stat">
-            <small>Balaji Return (76 km)</small>
-            <strong id="bc-garage-balaji" style="color:#16a34a;">Rs.1,064</strong>
+            <small>Balaji Return (66 km)</small>
+            <strong id="bc-garage-balaji" style="color:#16a34a;">Rs.792</strong>
           </div>
           <div class="bc-garage-stat">
-            <small>Jaipur Drop (95 km)</small>
-            <strong id="bc-garage-jaipur">Rs.1,330</strong>
+            <small>Jaipur Drop (90 km)</small>
+            <strong id="bc-garage-jaipur">Rs.1,080</strong>
           </div>
           <div class="bc-garage-stat">
             <small>Advance Needed</small>
@@ -426,8 +425,8 @@
           </div>
         </div>
 
-        <a class="bc-btn bc-btn-volt bc-btn-shine bc-btn-pulse bc-btn-swap" id="bc-garage-cta" href="p/book-cab.html?cab=sedan&ac=ac" style="width:100%;padding:14px;">
-          <span class="bc-btn-swap-default">Select Comfort Sedan &amp; See Drivers &rarr;</span>
+        <a class="bc-btn bc-btn-volt bc-btn-shine bc-btn-pulse bc-btn-swap" id="bc-garage-cta" href="p/book-cab.html?cab=other&ac=ac" style="width:100%;padding:14px;">
+          <span class="bc-btn-swap-default">Select Maruti Eeco / Van &amp; See Drivers &rarr;</span>
           <span class="bc-btn-swap-hover">Book With 0% Advance &rarr;</span>
         </a>
       </div>
@@ -473,8 +472,8 @@
       <div class="bc-bento-card bc-bento-wa">
         <div>
           <div class="bc-bento-big" style="color:#16a34a;">WhatsApp</div>
-          <h3 style="font-size:19px;margin-bottom:6px;">No Voice Recharge?</h3>
-          <p style="font-size:14px;color:#166534;">Just message or WhatsApp Call <strong>+91 75976 92374</strong> using station Wi-Fi or data.</p>
+          <h3 style="font-size:19px;margin-bottom:6px;">Direct Instant Dispatch</h3>
+          <p style="font-size:14px;color:#166534;">Message or call <strong>+91 75976 92374</strong> to get cab &amp; driver confirmation in minutes.</p>
         </div>
         <a class="bc-btn bc-btn-wa" href="https://wa.me/917597692374?text=Namaste%20BandikuiCabs%21%20Cab%20chahiye." target="_blank" rel="noopener noreferrer" style="margin-top:16px;padding:10px 14px;font-size:13.5px;">Message Dispatch &rarr;</a>
       </div>
@@ -522,7 +521,7 @@
       <h2 style="font-size:clamp(24px,3.2vw,32px);">Common Questions</h2>
     </div>
     <div class="bc-faq-list">
-      <div class="bc-faq-item"><button class="bc-faq-q" type="button">Can I book even if my SIM doesn't have voice recharge? <i data-lucide="chevron-down"></i></button><div class="bc-faq-a">Yes! Simply tap WhatsApp Book or message/WhatsApp Call +91 75976 92374 using mobile data or station Wi-Fi—our dispatch confirms right on WhatsApp.</div></div>
+      <div class="bc-faq-item"><button class="bc-faq-q" type="button">How quickly can I get a cab confirmed on WhatsApp? <i data-lucide="chevron-down"></i></button><div class="bc-faq-a">Simply tap WhatsApp Book or message +91 75976 92374—our Bandikui dispatch team confirms driver details within minutes, 24/7.</div></div>
       <div class="bc-faq-item"><button class="bc-faq-q" type="button">How do I track my booking status online? <i data-lucide="chevron-down"></i></button><div class="bc-faq-a">Open Track Ride, enter your 10-digit phone number, and view live Pending / Confirmed status directly from our database.</div></div>
       <div class="bc-faq-item"><button class="bc-faq-q" type="button">Do you provide same-day waiting at Mehndipur Balaji or Abhaneri? <i data-lucide="chevron-down"></i></button><div class="bc-faq-a">Yes. Select Same-Day Return or pick one of our Darshan/Heritage Packages—our driver waits comfortably while your family completes darshan.</div></div>
     </div>
@@ -592,19 +591,9 @@
     </div>
   </div>
 </footer>
-<div class="bc-mobile-wa-bar">
-  <a class="bc-btn bc-btn-wa" href="https://wa.me/917597692374?text=Namaste%20BandikuiCabs%21%20Mujhe%20cab%20book%20karni%20hai%20/%20fare%20jaanna%20hai." target="_blank" rel="noopener noreferrer" style="padding:11px 10px;font-size:13.5px;">
-    <i data-lucide="message-circle" style="width:17px;height:17px;"></i>
-    WhatsApp Now
-  </a>
-  <a class="bc-btn bc-btn-volt" href="p/book-cab.html" style="padding:11px 10px;font-size:13.5px;">
-    <i data-lucide="car" style="width:17px;height:17px;"></i>
-    Book Cab
-  </a>
-</div>
-<script defer src="assets/js/data.js?v=8.0"></script>
+<script defer src="assets/js/data.js?v=9.0"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script defer src="assets/js/supabase-client.js?v=8.0"></script>
-<script defer src="assets/js/global.js?v=8.0"></script>
+<script defer src="assets/js/supabase-client.js?v=9.0"></script>
+<script defer src="assets/js/global.js?v=9.0"></script>
 </body>
 </html>

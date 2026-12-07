@@ -12,7 +12,30 @@
       .replace(/'/g, "&#39;");
   }
 
-  window.BC_UTIL = { escapeHtml: escapeHtml };
+  function mergePlaces(canonical, remote) {
+    var base = Array.isArray(canonical) ? canonical.slice() : [];
+    if (!Array.isArray(remote) || !remote.length) return base;
+    var normText = function (s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); };
+    var keys = ["abhaneri", "baori", "balaji", "mehndipur", "mehandipur", "bhangarh", "dausa", "narayani", "sariska", "pandupol", "jaipur", "ranthambore", "agra", "taj", "khatu", "delhi", "igi", "ajmer", "pushkar", "salasar"];
+    var seenNames = {};
+    var seenKeys = {};
+    base.forEach(function (d) {
+      var n = normText(d.name);
+      seenNames[n] = true;
+      keys.forEach(function (k) { if (n.indexOf(k) !== -1) seenKeys[k] = true; });
+    });
+    remote.forEach(function (p) {
+      var n = normText(p.name);
+      if (!n || seenNames[n]) return;
+      var hasDupKey = keys.some(function (k) { return n.indexOf(k) !== -1 && seenKeys[k]; });
+      if (hasDupKey) return;
+      seenNames[n] = true;
+      base.push(p);
+    });
+    return base;
+  }
+
+  window.BC_UTIL = { escapeHtml: escapeHtml, mergePlaces: mergePlaces };
 
   if (typeof lucide !== "undefined") {
     lucide.createIcons();
@@ -153,7 +176,7 @@
     }
 
     function updateQuickFare() {
-      var cabObj = DATA.fleet.find(function (f) { return f.id === cabSel.value; }) || DATA.fleet[1];
+      var cabObj = DATA.fleet.find(function (f) { return f.id === cabSel.value; }) || DATA.fleet[0];
       var isAc = acSel.value === "ac";
       var rate = isAc ? cabObj.acRate : cabObj.nonAcRate;
 
@@ -165,7 +188,7 @@
 
       if (activeMode === "packages") {
         var pkg = livePackages.find(function (p) { return "pkg:" + p.id === routeSel.value; });
-        var kmP = pkg ? pkg.km : 110;
+        var kmP = pkg ? pkg.km : 66;
         var estP = Math.max(cabObj.minFare, kmP * rate);
         fareOut.textContent = "Rs." + estP.toLocaleString("en-IN");
         metaOut.textContent = kmP + " km Package (" + (pkg ? pkg.hours : "") + ") • " + cabObj.shortName;
@@ -269,7 +292,7 @@
 
     if (waBtn) {
       waBtn.addEventListener("click", function () {
-        var cabObj = DATA.fleet.find(function (f) { return f.id === cabSel.value; }) || DATA.fleet[1];
+        var cabObj = DATA.fleet.find(function (f) { return f.id === cabSel.value; }) || DATA.fleet[0];
         var pickup = (pickupInput.value || "Bandikui Railway Station").trim().slice(0, 120);
         var dropLabel = routeSel.options[routeSel.selectedIndex] ? routeSel.options[routeSel.selectedIndex].textContent : "Custom";
         var msg =
@@ -312,11 +335,7 @@
         sb.from("packages").select("*").order("id")
       ]).then(function (results) {
         if (results[0] && !results[0].error && results[0].data && results[0].data.length) {
-          var seen = {};
-          var merged = [];
-          results[0].data.forEach(function (p) { seen[p.name.toLowerCase()] = true; merged.push(p); });
-          DATA.destinations.forEach(function (d) { if (!seen[d.name.toLowerCase()]) merged.push(d); });
-          livePlaces = merged;
+          livePlaces = mergePlaces(DATA.destinations, results[0].data);
         }
         if (results[1] && !results[1].error && results[1].data && results[1].data.length) {
           livePackages = results[1].data;
@@ -365,31 +384,19 @@
     });
   }
 
-  // Interactive Fleet Garage Spotlight (Ola / Uber Car Showcase + Animmaster Blur Crossfade)
+  // Interactive Fleet Garage Spotlight (Maruti Eeco 1st + Crisp Switch)
   var garageImg = document.getElementById("bc-garage-img");
   if (garageImg && DATA.fleet) {
-    var gCabId = "sedan";
+    var gCabId = "other";
     var gAc = true;
     var garageStageEl = document.querySelector(".bc-garage-stage");
     var garageTimer = null;
 
     function renderGarage(animateSwitch) {
-      var EECO_DEF = {
-        id: "other",
-        name: "Other Vehicles (Maruti Eeco / Van)",
-        shortName: "Other (Eeco / Van)",
-        seats: "7–8 Guests",
-        luggage: "3–4 Bags",
-        nonAcRate: 10,
-        acRate: 12,
-        minFare: 300,
-        img: "assets/img/fleet-eeco.jpg",
-        bestFor: "Budget-friendly 7–8 seater Maruti Eeco & Van rides for Balaji darshan, family trips & station pickups."
-      };
-      var cab = DATA.fleet.find(function (f) { return f.id === gCabId; }) || (gCabId === "other" ? EECO_DEF : DATA.fleet[1]);
+      var cab = DATA.fleet.find(function (f) { return f.id === gCabId; }) || DATA.fleet[0];
       var rate = gAc ? cab.acRate : cab.nonAcRate;
-      var balajiEst = Math.max(cab.minFare, 76 * rate);
-      var jaipurEst = Math.max(cab.minFare, 95 * rate);
+      var balajiEst = Math.max(cab.minFare, 66 * rate);
+      var jaipurEst = Math.max(cab.minFare, 90 * rate);
 
       function applyGarageValues() {
         garageImg.src = cab.img;
@@ -452,11 +459,11 @@
     function selectRadarNode(node) {
       radarNodes.forEach(function (n) { n.classList.toggle("active", n === node); });
       var name = node.getAttribute("data-rname");
-      var km = Number(node.getAttribute("data-rkm")) || 38;
+      var km = Number(node.getAttribute("data-rkm")) || 33;
       var time = node.getAttribute("data-rtime") || "~45 mins";
       var trip = node.getAttribute("data-rtrip") || "sameday";
       var mult = trip === "oneway" ? 1 : 2;
-      var estHatch = Math.max(300, km * mult * 11);
+      var estHatch = Math.max(300, km * mult * 10);
       var estSedan = Math.max(400, km * mult * 14);
 
       document.getElementById("bc-r-title").textContent = "Bandikui → " + name;
@@ -581,7 +588,7 @@
                 '<div class="bc-form-group" style="margin:0;"><label>Date</label><input class="bc-input" id="bc-w-date" type="date" style="padding:9px;" /></div>' +
                 '<div class="bc-form-group" style="margin:0;"><label>Time</label><input class="bc-input" id="bc-w-time" type="time" style="padding:9px;" /></div>' +
               '</div>' +
-              '<div class="bc-form-group"><label id="bc-lbl-cab">Cab Type</label><select class="bc-select" id="bc-w-cab"><option>Mini / Hatchback</option><option selected>Premium Sedan</option><option>SUV (Innova / Ertiga)</option><option>Other Vehicles (Maruti Eeco / Van)</option><option>Tempo Traveller</option></select></div>' +
+              '<div class="bc-form-group"><label id="bc-lbl-cab">Cab Type</label><select class="bc-select" id="bc-w-cab"><option selected>Maruti Eeco / Van (7-8 Seater)</option><option>Mini / Hatchback</option><option>Premium Sedan</option><option>SUV (Innova / Ertiga)</option><option>Tempo Traveller</option></select></div>' +
               '<button type="button" class="bc-wa-submit" id="bc-w-book-go">' + waSvg + '<span id="bc-b-book">Send Request on WhatsApp</span></button>' +
             '</div>' +
           '</div>' +
@@ -710,32 +717,40 @@
     });
   }
 
-  // PWA Install Banner (from BandikuiCabs.App manifest experience)
+  // PWA Install Banner (Delayed & Dismissible so mobile hero stays clean)
   var deferredPrompt = null;
   window.addEventListener("beforeinstallprompt", function (e) {
     e.preventDefault();
     deferredPrompt = e;
     if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return;
+    try { if (localStorage.getItem("bc_pwa_hide") === "1") return; } catch (err) {}
     if (document.getElementById("bc-pwa-banner")) return;
 
-    var banner = document.createElement("div");
-    banner.id = "bc-pwa-banner";
-    banner.style.cssText = "position:fixed;bottom:84px;left:12px;right:84px;z-index:980;background:#fff;border:1.5px solid #e2e8f0;border-radius:16px;padding:10px 12px;box-shadow:0 14px 32px rgba(13,19,33,.16);display:flex;align-items:center;gap:10px;max-width:340px;";
-    banner.innerHTML =
-      '<div style="width:38px;height:38px;border-radius:10px;background:#0d1321;color:#facc15;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">BC</div>' +
-      '<div style="flex:1;"><strong style="display:block;font-size:13.5px;color:#0d1321;">BandikuiCabs App</strong><span style="font-size:11.5px;color:#64748b;">Install for 1-tap booking</span></div>' +
-      '<button type="button" id="bc-pwa-install" style="background:#f97316;color:#fff;border:none;padding:7px 13px;border-radius:9999px;font-size:12px;font-weight:700;">Install</button>' +
-      '<button type="button" id="bc-pwa-close" aria-label="Dismiss" style="background:none;border:none;color:#94a3b8;font-size:16px;padding:2px;">&#10005;</button>';
-    document.body.appendChild(banner);
+    setTimeout(function () {
+      if (!deferredPrompt || document.getElementById("bc-pwa-banner")) return;
+      var banner = document.createElement("div");
+      banner.id = "bc-pwa-banner";
+      banner.style.cssText = "position:fixed;bottom:14px;left:12px;right:78px;z-index:980;background:#fff;border:1.5px solid #e2e8f0;border-radius:16px;padding:10px 12px;box-shadow:0 14px 32px rgba(17,24,39,.16);display:flex;align-items:center;gap:10px;max-width:340px;";
+      banner.innerHTML =
+        '<div style="width:38px;height:38px;border-radius:10px;background:#111827;color:#facc15;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">BC</div>' +
+        '<div style="flex:1;"><strong style="display:block;font-size:13.5px;color:#111827;">BandikuiCabs App</strong><span style="font-size:11.5px;color:#64748b;">Install for 1-tap booking</span></div>' +
+        '<button type="button" id="bc-pwa-install" style="background:#facc15;color:#111827;border:none;padding:7px 13px;border-radius:9999px;font-size:12px;font-weight:800;">Install</button>' +
+        '<button type="button" id="bc-pwa-close" aria-label="Dismiss" style="background:none;border:none;color:#94a3b8;font-size:16px;padding:2px;">&#10005;</button>';
+      document.body.appendChild(banner);
 
-    document.getElementById("bc-pwa-install").addEventListener("click", function () {
-      banner.remove();
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        deferredPrompt.userChoice.then(function () { deferredPrompt = null; });
-      }
-    });
-    document.getElementById("bc-pwa-close").addEventListener("click", function () { banner.remove(); });
+      document.getElementById("bc-pwa-install").addEventListener("click", function () {
+        banner.remove();
+        try { localStorage.setItem("bc_pwa_hide", "1"); } catch (err) {}
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then(function () { deferredPrompt = null; });
+        }
+      });
+      document.getElementById("bc-pwa-close").addEventListener("click", function () {
+        banner.remove();
+        try { localStorage.setItem("bc_pwa_hide", "1"); } catch (err) {}
+      });
+    }, 8000);
   });
 
   // =========================================================================
@@ -1358,7 +1373,6 @@
 
   function bootAnimmaster() {
     initHeroChoreography();
-    initHeroWebGL();
     initRotateTextHeader();
     initShinyTextSweep();
     initScrollWatcher();
@@ -1370,13 +1384,11 @@
       requestIdleCallback(function () {
         attachSpotlightHover();
         initSpringPhysics();
-        initMouseHalo();
       }, { timeout: 500 });
     } else {
       setTimeout(function () {
         attachSpotlightHover();
         initSpringPhysics();
-        initMouseHalo();
       }, 120);
     }
 

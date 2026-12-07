@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://nzoylzpbmrskhmrkgwxp.supabase.co; base-uri 'self';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta name="theme-color" content="#FACC15" />
+  <meta name="theme-color" content="#111827" />
   <title>Destinations Near Bandikui | BandikuiCabs (BandikuiCabs.in)</title>
   <meta name="description" content="Explore distances, travel times, and cab fares from Bandikui to Mehndipur Balaji, Abhaneri, Bhangarh, Khatu Shyam Ji, Sariska & Jaipur." />
   <link rel="canonical" href="https://bandikuicabs.in/p/destinations.html" />
@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/css/global.css?v=8.0" />
+  <link rel="stylesheet" href="../assets/css/global.css?v=9.0" />
   <script defer src="https://unpkg.com/lucide@latest"></script>
   
 </head>
@@ -128,20 +128,10 @@
     </div>
   </div>
 </footer>
-<div class="bc-mobile-wa-bar">
-  <a class="bc-btn bc-btn-wa" href="https://wa.me/917597692374?text=Namaste%20BandikuiCabs%21%20Mujhe%20cab%20book%20karni%20hai%20/%20fare%20jaanna%20hai." target="_blank" rel="noopener noreferrer" style="padding:11px 10px;font-size:13.5px;">
-    <i data-lucide="message-circle" style="width:17px;height:17px;"></i>
-    WhatsApp Now
-  </a>
-  <a class="bc-btn bc-btn-volt" href="../p/book-cab.html" style="padding:11px 10px;font-size:13.5px;">
-    <i data-lucide="car" style="width:17px;height:17px;"></i>
-    Book Cab Form
-  </a>
-</div>
-<script defer src="../assets/js/data.js?v=8.0"></script>
+<script defer src="../assets/js/data.js?v=9.0"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script defer src="../assets/js/supabase-client.js?v=8.0"></script>
-<script defer src="../assets/js/global.js?v=8.0"></script>
+<script defer src="../assets/js/supabase-client.js?v=9.0"></script>
+<script defer src="../assets/js/global.js?v=9.0"></script>
 <script>
 (function(){
   function runPage(){
@@ -175,7 +165,7 @@
       else if (nLow.indexOf("delhi") !== -1 || nLow.indexOf("dausa") !== -1 || c === "city") imgFile = "fleet-sedan.jpg";
 
       var tripParam = c === "city" ? "oneway" : "sameday";
-      var est = Math.max(300, (d.km || 20) * 11 * (c === "city" ? 1 : 2));
+      var est = Math.max(300, (d.km || 20) * 10 * (c === "city" ? 1 : 2));
       var tagText = d.tag ? (d.tag + " • " + (d.highlight || "Popular")) : (d.type || "Destination");
       var descText = d.desc || d.desc_text || "";
       var href = "book-cab.html?dest=" + encodeURIComponent(d.name) + "&km=" + encodeURIComponent(d.km || 0) + "&trip=" + tripParam;
@@ -206,11 +196,9 @@
   if (sb) {
     sb.from("places").select("*").order("name").then(function(res){
       if (res && !res.error && res.data && res.data.length) {
-        var seen = {};
-        var merged = [];
-        res.data.forEach(function(p){ seen[p.name.toLowerCase()] = true; merged.push(p); });
-        DATA.destinations.forEach(function(d){ if (!seen[d.name.toLowerCase()]) merged.push(d); });
-        placesList = merged;
+        placesList = (window.BC_UTIL && window.BC_UTIL.mergePlaces)
+          ? window.BC_UTIL.mergePlaces(DATA.destinations, res.data)
+          : DATA.destinations.slice();
         render();
       }
     });

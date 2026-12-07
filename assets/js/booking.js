@@ -35,7 +35,10 @@
   var elTrain = document.getElementById("bk-train");
   var elDest = document.getElementById("bk-dest");
   var elDestSugg = document.getElementById("bk-dest-suggestions");
-  var elPax = document.getElementById("bk-pax");
+  var elPaxMale = document.getElementById("bk-pax-male");
+  var elPaxFemale = document.getElementById("bk-pax-female");
+  var elPaxChild = document.getElementById("bk-pax-child");
+  var elPaxSummary = document.getElementById("bk-pax-summary");
   var elTripSel = document.getElementById("bk-trip-sel");
   var elDateRow = document.getElementById("bk-schedule-fields");
   var elDate = document.getElementById("bk-date");
@@ -284,15 +287,47 @@
     return "sedan";
   }
 
+  function clampPaxVal(el) {
+    if (!el) return 0;
+    var n = parseInt(el.value, 10);
+    if (isNaN(n) || n < 0) n = 0;
+    if (n > 50) n = 50;
+    return n;
+  }
+
+  function getPaxInfo() {
+    var m = clampPaxVal(elPaxMale);
+    var f = clampPaxVal(elPaxFemale);
+    var c = clampPaxVal(elPaxChild);
+    var total = m + f + c;
+    return {
+      male: m,
+      female: f,
+      child: c,
+      total: total,
+      label: total + " Guest" + (total === 1 ? "" : "s") + " (" + m + "M, " + f + "F" + (c > 0 ? ", " + c + "C" : "") + ")",
+      fullText: m + " Male, " + f + " Female, " + c + " Children (Total: " + total + ")"
+    };
+  }
+
+  function updatePaxUI() {
+    var info = getPaxInfo();
+    if (elPaxSummary) {
+      elPaxSummary.innerHTML =
+        "<span>Total: " + info.total + " Passenger" + (info.total === 1 ? "" : "s") + "</span>" +
+        "<span>" + info.male + " Male &bull; " + info.female + " Female &bull; " + info.child + " Child</span>";
+    }
+  }
+
   function recommendedCabForPax(paxCount) {
     if (paxCount >= 9) return "tempo";
-    if (paxCount >= 5) return state.cabFilter === "other" ? "other" : "suv";
-    return "sedan";
+    if (paxCount >= 5) return state.cabFilter === "suv" ? "suv" : "other";
+    return "other";
   }
 
   function activeFleetObj() {
-    var fid = state.cabFilter === "all" ? recommendedCabForPax(parseInt(elPax.value || "2", 10) || 2) : state.cabFilter;
-    return DATA.fleet.find(function (f) { return f.id === fid; }) || DATA.fleet[1];
+    var fid = state.cabFilter === "all" ? recommendedCabForPax(Math.max(1, getPaxInfo().total)) : state.cabFilter;
+    return DATA.fleet.find(function (f) { return f.id === fid; }) || DATA.fleet[0];
   }
 
   function updateStep1Fare() {
@@ -354,7 +389,27 @@
     saveDraft();
   });
 
-  [elName, elPhone, elTrain, elPax, elDate, elHour, elMin, elAmpm, elReturnDate, elNotes].forEach(function (el) {
+  [elPaxMale, elPaxFemale, elPaxChild].forEach(function (el) {
+    if (!el) return;
+    el.addEventListener("input", function () { updatePaxUI(); updateStep1Fare(); saveDraft(); });
+    el.addEventListener("change", function () { el.value = String(clampPaxVal(el)); updatePaxUI(); updateStep1Fare(); saveDraft(); });
+    el.addEventListener("blur", function () { el.value = String(clampPaxVal(el)); updatePaxUI(); updateStep1Fare(); saveDraft(); });
+  });
+
+  document.querySelectorAll("[data-pax-step]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var target = document.getElementById(btn.getAttribute("data-pax-target"));
+      if (!target) return;
+      var delta = parseInt(btn.getAttribute("data-pax-step"), 10) || 0;
+      var next = Math.max(0, Math.min(50, clampPaxVal(target) + delta));
+      target.value = String(next);
+      updatePaxUI();
+      updateStep1Fare();
+      saveDraft();
+    });
+  });
+
+  [elName, elPhone, elTrain, elDate, elHour, elMin, elAmpm, elReturnDate, elNotes].forEach(function (el) {
     if (!el) return;
     el.addEventListener("input", function () { updateStep1Fare(); saveDraft(); });
     el.addEventListener("change", function () { updateStep1Fare(); saveDraft(); });
@@ -363,13 +418,16 @@
   // Draft Auto-Save / Restore
   function saveDraft() {
     try {
+      var paxInfo = getPaxInfo();
       localStorage.setItem(DRAFT_KEY, JSON.stringify({
         name: elName.value,
         phone: elPhone.value,
         pickup: elPickup.value,
         train: elTrain ? elTrain.value : "",
         dest: elDest.value,
-        pax: elPax.value,
+        paxMale: paxInfo.male,
+        paxFemale: paxInfo.female,
+        paxChild: paxInfo.child,
         tripType: state.tripType,
         rideMode: state.rideMode,
         ac: state.ac,
@@ -394,7 +452,10 @@
         if (d.dest) elDest.value = d.dest;
       }
       if (d.train && elTrain) elTrain.value = d.train;
-      if (d.pax && elPax) elPax.value = d.pax;
+      if (typeof d.paxMale === "number" && elPaxMale) elPaxMale.value = String(d.paxMale);
+      if (typeof d.paxFemale === "number" && elPaxFemale) elPaxFemale.value = String(d.paxFemale);
+      if (typeof d.paxChild === "number" && elPaxChild) elPaxChild.value = String(d.paxChild);
+      updatePaxUI();
       if (d.notes && elNotes) elNotes.value = d.notes;
       if (d.date && elDate && d.date >= today) elDate.value = d.date;
       if (d.hour && elHour) elHour.value = d.hour;
@@ -439,7 +500,13 @@
       return;
     }
 
-    var pax = parseInt(elPax.value || "2", 10) || 2;
+    var paxInfo = getPaxInfo();
+    if (paxInfo.total < 1) {
+      showToast("Please add at least 1 passenger (Male, Female, or Children).");
+      if (elPaxMale) elPaxMale.focus();
+      return;
+    }
+    var pax = paxInfo.total;
     if (pax >= 9 && state.cabFilter === "all") state.cabFilter = "tempo";
     else if (pax >= 5 && pax <= 8 && (state.cabFilter === "hatchback" || state.cabFilter === "sedan")) state.cabFilter = "other";
 
@@ -450,30 +517,26 @@
   document.getElementById("bk-back-1").addEventListener("click", function () { goToStep(1); });
   document.getElementById("bk-back-2").addEventListener("click", function () { goToStep(2); });
 
-  // STEP 2: Render Vehicle Selection Grid
+  // STEP 2: Render Vehicle Selection Grid (Maruti Eeco 1st)
   function renderVehicleGrid() {
-    var pax = parseInt(elPax.value || "2", 10) || 2;
+    var paxInfo = getPaxInfo();
+    var pax = paxInfo.total;
     var recId = recommendedCabForPax(pax);
     if (elPaxHint) {
-      if (pax >= 9) elPaxHint.textContent = "Recommended for " + pax + " guests: Tempo Traveller";
-      else if (pax >= 5) elPaxHint.textContent = "Recommended for " + pax + " guests: Other Vehicles (Maruti Eeco / Van) or Family SUV";
-      else elPaxHint.textContent = "Showing all inspected vehicles for " + pax + " passenger" + (pax > 1 ? "s" : "");
+      if (pax >= 9) elPaxHint.textContent = "Recommended for " + paxInfo.label + ": Tempo Traveller";
+      else if (pax >= 5) elPaxHint.textContent = "Recommended for " + paxInfo.label + ": Maruti Eeco / Van or Family SUV";
+      else elPaxHint.textContent = "Maruti Eeco #1 popular pick • Showing all inspected cabs for " + paxInfo.label;
     }
 
     var totalOnline = state.vehicles.filter(function (v) { return v.available; }).length;
-    var html =
-      '<button type="button" class="bc-vcard ' + (state.cabFilter === "all" ? "sel" : "") + '" data-vclass="all">' +
-        '<div class="bc-vicon"><i data-lucide="car-front" style="width:24px;height:24px;"></i></div>' +
-        '<div><div class="bc-vname">All Vehicles</div><div class="bc-vsub">Compare every option</div></div>' +
-        '<div class="bc-vlive" style="background:#f0fdf4;color:#16a34a;">' + (state.vehicles.length ? totalOnline + " Online" : "Live Fleet") + '</div>' +
-      '</button>';
-
-    html += DATA.fleet.map(function (f) {
+    var html = DATA.fleet.map(function (f, idx) {
       var rate = state.ac ? f.acRate : f.nonAcRate;
       var sel = state.cabFilter === f.id ? "sel" : "";
       var matching = state.vehicles.filter(function (v) { return mapVehicleToClass(v) === f.id; });
       var onlineCount = matching.filter(function (v) { return v.available; }).length;
-      var badge = f.id === recId && pax >= 5 ? "Best Fit" : (matching.length ? onlineCount + " Online" : "From Rs." + rate + "/km");
+      var badge = idx === 0
+        ? (onlineCount > 0 ? "#1 Popular • " + onlineCount + " Online" : "#1 Popular Pick")
+        : (f.id === recId && pax >= 5 ? "Best Fit" : (matching.length ? onlineCount + " Online" : "From Rs." + rate + "/km"));
       return (
         '<button type="button" class="bc-vcard ' + sel + '" data-vclass="' + esc(f.id) + '">' +
           '<div class="bc-vcard-img"><img src="../' + esc(f.img) + '" alt="' + esc(f.shortName) + '" /></div>' +
@@ -481,10 +544,17 @@
             '<div class="bc-vname">' + esc(f.shortName) + '</div>' +
             '<div class="bc-vsub">' + esc(f.seats) + ' &bull; Rs.' + rate + '/km</div>' +
           '</div>' +
-          '<div class="bc-vlive" style="background:' + (onlineCount > 0 ? "#f0fdf4;color:#16a34a" : "#eff6ff;color:#2563eb") + ';">' + esc(badge) + '</div>' +
+          '<div class="bc-vlive" style="background:' + (onlineCount > 0 || idx === 0 ? "#f0fdf4;color:#16a34a" : "#eff6ff;color:#2563eb") + ';">' + esc(badge) + '</div>' +
         '</button>'
       );
     }).join("");
+
+    html +=
+      '<button type="button" class="bc-vcard ' + (state.cabFilter === "all" ? "sel" : "") + '" data-vclass="all">' +
+        '<div class="bc-vicon"><i data-lucide="car-front" style="width:24px;height:24px;"></i></div>' +
+        '<div><div class="bc-vname">All Vehicles</div><div class="bc-vsub">Compare every option</div></div>' +
+        '<div class="bc-vlive" style="background:#f8fafc;color:#111827;">' + (state.vehicles.length ? totalOnline + " Online" : "Live Fleet") + '</div>' +
+      '</button>';
 
     elVTypeGrid.innerHTML = html;
     elVTypeGrid.querySelectorAll("[data-vclass]").forEach(function (card) {
@@ -523,7 +593,7 @@
         (elPickup.value || "Bandikui") + " → " + (elDest.value || "Destination") +
         (totalKm ? " (" + totalKm + " km)" : "") +
         " • " + (state.ac ? "AC" : "Non-AC") +
-        " • " + (elPax.value || "2") + " Guest(s)";
+        " • " + getPaxInfo().label;
     }
 
     var sort = elSortSel ? elSortSel.value : "rating";
@@ -643,8 +713,9 @@
     document.getElementById("bk-m-from").textContent = pickup;
     document.getElementById("bk-m-to").textContent = dest;
 
+    var paxInfo = getPaxInfo();
     var chips = [
-      (elPax.value || "2") + " Guests",
+      paxInfo.label,
       usingAc ? "AC" : "Non-AC",
       scheduleStr,
       tripLabel
@@ -675,13 +746,14 @@
       driver_name: v ? v.driver : "BandikuiCabs Dispatch",
       driver_phone: DATA.phoneRaw,
       vehicle_model: v ? v.model : cab.shortName,
-      passengers: Math.max(1, parseInt(elPax.value || "2", 10) || 2),
+      passengers: Math.max(1, paxInfo.total),
       trip_type: state.rideMode === "instant" ? "instant" : "schedule",
       ac_preference: usingAc,
-      travel_datetime: scheduleStr + " (" + tripLabel + ")" + (elTrain && elTrainWrap.style.display !== "none" && elTrain.value.trim() ? " | Train: " + elTrain.value.trim() : ""),
+      travel_datetime: scheduleStr + " (" + tripLabel + ") | Pax: " + paxInfo.fullText + (elTrain && elTrainWrap.style.display !== "none" && elTrain.value.trim() ? " | Train: " + elTrain.value.trim() : ""),
       estimated_fare: estFare,
       status: "pending",
-      _notes: (elNotes ? elNotes.value.trim() : "")
+      _notes: (elNotes ? elNotes.value.trim() : ""),
+      _paxText: paxInfo.fullText
     };
 
     document.getElementById("bk-m-direct-wa").href =
@@ -714,7 +786,7 @@
       "Destination: " + p.destination,
       "Schedule: " + p.travel_datetime,
       "Driver / Vehicle: " + p.driver_name + " (" + p.vehicle_model + " • " + (p.ac_preference ? "AC" : "Non-AC") + ")",
-      "Passengers: " + p.passengers,
+      "Passengers: " + (p._paxText || p.passengers),
       "Estimated Fare: " + (p.estimated_fare ? "Rs." + p.estimated_fare.toLocaleString("en-IN") : "Custom Quote")
     ];
     if (p._notes) lines.push("Notes: " + p._notes);
@@ -757,6 +829,7 @@
 
         var dbPayload = Object.assign({}, p);
         delete dbPayload._notes;
+        delete dbPayload._paxText;
         var ins = await sb.from("bookings").insert([dbPayload]).select();
         if (!ins.error && ins.data && ins.data[0] && ins.data[0].id) {
           refId = "#" + ins.data[0].id;
@@ -902,6 +975,7 @@
   var hasUrlRoute = Boolean(pDest || pPickup);
 
   loadDraft(hasUrlRoute);
+  updatePaxUI();
 
   function applyUrlParams() {
     if (pPkgKm > 0 && params.get("pkgKm")) state.pkgKm = pPkgKm;
@@ -963,11 +1037,9 @@
         if (state.curStep === 3) renderDriverList();
       }
       if (res[1] && !res[1].error && res[1].data && res[1].data.length) {
-        var seen = {};
-        var merged = [];
-        res[1].data.forEach(function (p) { seen[norm(p.name)] = true; merged.push(p); });
-        DATA.destinations.forEach(function (d) { if (!seen[norm(d.name)]) merged.push(d); });
-        state.places = merged;
+        state.places = (window.BC_UTIL && window.BC_UTIL.mergePlaces)
+          ? window.BC_UTIL.mergePlaces(DATA.destinations, res[1].data)
+          : DATA.destinations.slice();
         if (pDest) {
           var liveMatch = findPlaceMatch(pDest.replace(/^Bandikui to\s+/i, "").trim());
           if (liveMatch && state.pkgKm === 0) {
