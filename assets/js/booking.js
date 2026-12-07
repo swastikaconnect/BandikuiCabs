@@ -277,6 +277,7 @@
 
   function mapVehicleToClass(v) {
     var text = ((v.type || "") + " " + (v.model || "")).toLowerCase();
+    if (text.indexOf("van") !== -1 || text.indexOf("eeco") !== -1 || text.indexOf("omni") !== -1 || text.indexOf("other") !== -1) return "other";
     if (text.indexOf("tempo") !== -1 || text.indexOf("traveller") !== -1 || (v.seats || 0) >= 10) return "tempo";
     if (text.indexOf("suv") !== -1 || text.indexOf("ertiga") !== -1 || text.indexOf("innova") !== -1 || (v.seats || 0) >= 6) return "suv";
     if (text.indexOf("hatch") !== -1 || text.indexOf("swift") !== -1 || text.indexOf("wagon") !== -1 || text.indexOf("alto") !== -1) return "hatchback";
@@ -284,8 +285,8 @@
   }
 
   function recommendedCabForPax(paxCount) {
-    if (paxCount >= 8) return "tempo";
-    if (paxCount >= 5) return "suv";
+    if (paxCount >= 9) return "tempo";
+    if (paxCount >= 5) return state.cabFilter === "other" ? "other" : "suv";
     return "sedan";
   }
 
@@ -439,8 +440,8 @@
     }
 
     var pax = parseInt(elPax.value || "2", 10) || 2;
-    if (pax >= 8 && state.cabFilter === "all") state.cabFilter = "tempo";
-    else if (pax >= 5 && (state.cabFilter === "hatchback" || state.cabFilter === "sedan")) state.cabFilter = "suv";
+    if (pax >= 9 && state.cabFilter === "all") state.cabFilter = "tempo";
+    else if (pax >= 5 && pax <= 8 && (state.cabFilter === "hatchback" || state.cabFilter === "sedan")) state.cabFilter = "other";
 
     saveDraft();
     goToStep(2);
@@ -454,8 +455,8 @@
     var pax = parseInt(elPax.value || "2", 10) || 2;
     var recId = recommendedCabForPax(pax);
     if (elPaxHint) {
-      if (pax >= 8) elPaxHint.textContent = "Recommended for " + pax + " guests: Tempo Traveller";
-      else if (pax >= 5) elPaxHint.textContent = "Recommended for " + pax + " guests: Family SUV (Ertiga / Innova)";
+      if (pax >= 9) elPaxHint.textContent = "Recommended for " + pax + " guests: Tempo Traveller";
+      else if (pax >= 5) elPaxHint.textContent = "Recommended for " + pax + " guests: Other Vehicles (Maruti Eeco / Van) or Family SUV";
       else elPaxHint.textContent = "Showing all inspected vehicles for " + pax + " passenger" + (pax > 1 ? "s" : "");
     }
 
@@ -911,8 +912,10 @@
       elDest.value = match ? match.name : cleaned;
       state.destKm = state.pkgKm > 0 ? state.pkgKm : ((match && match.km) || pPkgKm || 0);
     }
-    if (params.get("cab") && DATA.fleet.some(function (f) { return f.id === params.get("cab"); })) {
-      state.cabFilter = params.get("cab");
+    var pCab = (params.get("cab") || "").toLowerCase();
+    if (pCab === "van" || pCab === "eeco" || pCab === "omni") pCab = "other";
+    if (pCab && DATA.fleet.some(function (f) { return f.id === pCab; })) {
+      state.cabFilter = pCab;
     }
     if (params.get("ac") === "nonac") {
       state.ac = false;

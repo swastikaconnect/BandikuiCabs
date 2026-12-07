@@ -341,7 +341,11 @@
       document.getElementById("bc-garage-rate").textContent = "Rs." + rate + "/km";
       document.getElementById("bc-garage-balaji").textContent = "Rs." + balajiEst.toLocaleString("en-IN");
       document.getElementById("bc-garage-jaipur").textContent = "Rs." + jaipurEst.toLocaleString("en-IN");
-      document.getElementById("bc-garage-cta").href = "p/book-cab.html?cab=" + encodeURIComponent(cab.id) + "&ac=" + (gAc ? "ac" : "nonac");
+      var ctaEl = document.getElementById("bc-garage-cta");
+      if (ctaEl) {
+        ctaEl.href = "p/book-cab.html?cab=" + encodeURIComponent(cab.id) + "&ac=" + (gAc ? "ac" : "nonac");
+        ctaEl.innerHTML = "Select " + escapeHtml(cab.shortName) + " &amp; See Drivers &rarr;";
+      }
 
       document.querySelectorAll("[data-garage-cab]").forEach(function (t) {
         t.classList.toggle("active", t.getAttribute("data-garage-cab") === gCabId);
@@ -415,7 +419,8 @@
           var rate = (v.has_ac && v.ac_km > 0) ? v.ac_km : v.base_km;
           var cls = "sedan";
           var txt = ((v.type || "") + " " + (v.model || "")).toLowerCase();
-          if (txt.indexOf("tempo") !== -1 || (v.seats || 0) >= 10) cls = "tempo";
+          if (txt.indexOf("van") !== -1 || txt.indexOf("eeco") !== -1 || txt.indexOf("omni") !== -1 || txt.indexOf("other") !== -1) cls = "other";
+          else if (txt.indexOf("tempo") !== -1 || (v.seats || 0) >= 10) cls = "tempo";
           else if (txt.indexOf("suv") !== -1 || txt.indexOf("ertiga") !== -1 || txt.indexOf("innova") !== -1 || (v.seats || 0) >= 6) cls = "suv";
           else if (txt.indexOf("hatch") !== -1 || txt.indexOf("swift") !== -1 || txt.indexOf("wagon") !== -1) cls = "hatchback";
 
@@ -499,7 +504,7 @@
                 '<div class="bc-form-group" style="margin:0;"><label>Date</label><input class="bc-input" id="bc-w-date" type="date" style="padding:9px;" /></div>' +
                 '<div class="bc-form-group" style="margin:0;"><label>Time</label><input class="bc-input" id="bc-w-time" type="time" style="padding:9px;" /></div>' +
               '</div>' +
-              '<div class="bc-form-group"><label id="bc-lbl-cab">Cab Type</label><select class="bc-select" id="bc-w-cab"><option>Mini / Hatchback</option><option selected>Premium Sedan</option><option>SUV (Innova / Ertiga)</option></select></div>' +
+              '<div class="bc-form-group"><label id="bc-lbl-cab">Cab Type</label><select class="bc-select" id="bc-w-cab"><option>Mini / Hatchback</option><option selected>Premium Sedan</option><option>SUV (Innova / Ertiga)</option><option>Other Vehicles (Maruti Eeco / Van)</option><option>Tempo Traveller</option></select></div>' +
               '<button type="button" class="bc-wa-submit" id="bc-w-book-go">' + waSvg + '<span id="bc-b-book">Send Request on WhatsApp</span></button>' +
             '</div>' +
           '</div>' +

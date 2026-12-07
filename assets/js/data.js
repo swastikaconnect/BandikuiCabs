@@ -61,6 +61,19 @@ window.BC_DATA = {
       minFare: 1500,
       img: "assets/img/fleet-tempo.jpg",
       bestFor: "Large family yatras, wedding guest shuttles & group tours."
+    },
+    {
+      id: "other",
+      name: "Other Vehicles (Maruti Eeco / Van)",
+      shortName: "Other (Eeco / Van)",
+      maxPax: 8,
+      seats: "7–8 Guests",
+      luggage: "3–4 Bags",
+      nonAcRate: 10,
+      acRate: 12,
+      minFare: 300,
+      img: "assets/img/fleet-eeco.jpg",
+      bestFor: "Budget-friendly 7–8 seater Maruti Eeco & Van rides for Balaji darshan, family trips & station pickups."
     }
   ],
 
