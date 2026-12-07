@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel | BandikuiCabs</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="color-scheme" content="light" />
+  <link rel="icon" href="../favicon.ico" />
+  <link rel="stylesheet" href="../assets/css/global.css?v=10.0" />
+  <style>
+    body.adm-body { padding-top: 0; background: #f8fafc; color: #0f172a; }
+    .adm-topbar { background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; position: sticky; top: 0; z-index: 40; }
+    .adm-wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px 60px; }
+    .adm-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .adm-stat { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 14px 16px; }
+    .adm-stat span { display: block; font-size: 12px; font-weight: 700; color: #64748b; }
+    .adm-stat strong { display: block; font-size: 22px; font-weight: 800; color: #0f172a; margin-top: 4px; }
+    .adm-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .adm-tab { padding: 9px 16px; border-radius: 9999px; border: 1px solid #e2e8f0; background: #ffffff; color: #334155; font-weight: 700; font-size: 13.5px; }
+    .adm-tab.active { background: #facc15; color: #0f172a; border-color: #eab308; }
+    .adm-toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .adm-toolbar input, .adm-toolbar select { padding: 10px 14px; border-radius: 12px; border: 1px solid #cbd5e1; background: #ffffff; font-size: 14px; }
+    .adm-toolbar input { flex: 1; min-width: 220px; }
+    .adm-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 15px 16px; margin-bottom: 12px; }
+    .adm-card-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .adm-card-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .adm-muted { font-size: 12.5px; color: #64748b; font-weight: 600; }
+    .adm-route, .adm-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13.5px; color: #334155; margin-bottom: 8px; }
+    .adm-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; }
+    .adm-sel, .adm-inp-sm { padding: 7px 10px; border-radius: 10px; border: 1px solid #cbd5e1; background: #ffffff; font-size: 13px; font-weight: 600; }
+    .adm-inp-sm { width: 92px; }
+    .adm-fare-edit { display: inline-flex; align-items: center; gap: 6px; }
+    .adm-btn-sm { padding: 7px 12px; border-radius: 10px; border: 1px solid #e2e8f0; background: #f8fafc; color: #0f172a; font-size: 12.5px; font-weight: 700; text-decoration: none; }
+    .adm-btn-wa { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
+    .adm-btn-call { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .adm-btn-del { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+    .adm-badge { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 9999px; }
+    .adm-b-ok { background: #dcfce7; color: #15803d; }
+    .adm-b-info { background: #dbeafe; color: #1d4ed8; }
+    .adm-b-warn { background: #fef9c3; color: #a16207; }
+    .adm-b-err { background: #fee2e2; color: #b91c1c; }
+    .adm-form-box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px; margin-bottom: 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .adm-form-box input, .adm-form-box select { padding: 9px 12px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 13.5px; }
+    .adm-empty { text-align: center; padding: 32px; background: #ffffff; border: 1px dashed #cbd5e1; border-radius: 16px; color: #64748b; font-weight: 600; }
+    #adm-gate { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .adm-gate-card { width: 100%; max-width: 380px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 22px; padding: 28px 24px; box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08); text-align: center; }
+    #adm-toast { position: fixed; bottom: 20px; right: 20px; z-index: 999; padding: 10px 16px; border-radius: 12px; border: 1px solid; font-size: 13.5px; font-weight: 700; display: none; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12); }
+  </style>
+</head>
+<body class="adm-body">
+  <div id="adm-gate">
+    <form class="adm-gate-card" id="adm-gate-form">
+      <div style="font-size:22px;font-weight:800;margin-bottom:6px;">BandikuiCabs Admin</div>
+      <p style="font-size:13.5px;color:#64748b;margin-bottom:16px;">Bookings, Drivers, Places &amp; Packages manage karne ke liye PIN enter karein.</p>
+      <input id="adm-pin-inp" type="password" inputmode="numeric" placeholder="Enter Admin PIN (default: 2374)" style="width:100%;padding:12px 14px;border-radius:12px;border:1px solid #cbd5e1;font-size:15px;margin-bottom:12px;text-align:center;" required />
+      <button type="submit" class="bc-btn bc-btn-volt" style="width:100%;padding:12px;border-radius:9999px;font-weight:800;">Unlock Admin Panel</button>
+    </form>
+  </div>
+
+  <div id="adm-app" style="display:none;">
+    <header class="adm-topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="../index.html" style="font-weight:800;font-size:18px;color:#0f172a;">BandikuiCabs Admin</a>
+        <a href="book-cab.html" class="adm-btn-sm">Open Booking App</a>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button type="button" class="adm-btn-sm" id="adm-refresh">Refresh Data</button>
+        <button type="button" class="adm-btn-sm adm-btn-wa" id="adm-csv">Export CSV</button>
+        <button type="button" class="adm-btn-sm" id="adm-change-pin">Change PIN</button>
+        <button type="button" class="adm-btn-sm adm-btn-del" id="adm-lock">Lock</button>
+      </div>
+    </header>
+
+    <main class="adm-wrap">
+      <section class="adm-stats">
+        <div class="adm-stat"><span>Total Bookings</span><strong id="stat-total">0</strong></div>
+        <div class="adm-stat"><span>Pending</span><strong id="stat-pending">0</strong></div>
+        <div class="adm-stat"><span>Confirmed</span><strong id="stat-confirmed">0</strong></div>
+        <div class="adm-stat"><span>Completed</span><strong id="stat-completed">0</strong></div>
+        <div class="adm-stat"><span>Est. Revenue</span><strong id="stat-rev">₹0</strong></div>
+        <div class="adm-stat"><span>Drivers Online</span><strong id="stat-drivers">0/0</strong></div>
+      </section>
+
+      <div class="adm-tabs">
+        <button type="button" class="adm-tab active" data-adm-tab="bookings">Bookings</button>
+        <button type="button" class="adm-tab" data-adm-tab="vehicles">Drivers &amp; Fleet</button>
+        <button type="button" class="adm-tab" data-adm-tab="places">Places &amp; Routes</button>
+        <button type="button" class="adm-tab" data-adm-tab="packages">Packages</button>
+      </div>
+
+      <section id="pane-bookings">
+        <div class="adm-toolbar">
+          <input id="adm-search" type="search" placeholder="Search name, phone, pickup, drop, driver..." />
+          <select id="adm-filter-status">
+            <option value="all">All Status</option>
+            <option value="pending">Pending</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+        <div id="adm-bookings-list"></div>
+      </section>
+
+      <section id="pane-vehicles" style="display:none;">
+        <form class="adm-form-box" id="adm-add-vehicle">
+          <input id="v-driver" type="text" placeholder="Driver Name *" required />
+          <input id="v-model" type="text" placeholder="Car Model (e.g. Maruti Eeco) *" required />
+          <select id="v-type">
+            <option value="other">Maruti Eeco / Van</option>
+            <option value="hatchback">Hatchback</option>
+            <option value="sedan">Sedan</option>
+            <option value="suv">SUV / Ertiga</option>
+            <option value="tempo">Tempo Traveller</option>
+          </select>
+          <input id="v-seats" type="number" min="2" max="26" value="7" style="width:80px;" />
+          <input id="v-badge" type="text" placeholder="Badge (e.g. Verified)" />
+          <label style="font-size:13px;font-weight:700;"><input id="v-ac" type="checkbox" checked /> AC</label>
+          <button type="submit" class="bc-btn bc-btn-volt" style="padding:9px 16px;border-radius:10px;font-weight:800;">+ Add Driver</button>
+        </form>
+        <div id="adm-vehicles-list"></div>
+      </section>
+
+      <section id="pane-places" style="display:none;">
+        <form class="adm-form-box" id="adm-add-place">
+          <input id="p-name" type="text" placeholder="Place / Temple / City Name *" required style="flex:1;min-width:200px;" />
+          <input id="p-km" type="number" min="1" placeholder="Distance (km) *" required style="width:130px;" />
+          <button type="submit" class="bc-btn bc-btn-volt" style="padding:9px 16px;border-radius:10px;font-weight:800;">+ Add Place</button>
+        </form>
+        <div id="adm-places-list"></div>
+      </section>
+
+      <section id="pane-packages" style="display:none;">
+        <form class="adm-form-box" id="adm-add-package">
+          <input id="k-name" type="text" placeholder="Package Name (e.g. 8Hr 80Km Local) *" required style="flex:1;min-width:200px;" />
+          <input id="k-km" type="number" min="1" placeholder="Km *" required style="width:100px;" />
+          <input id="k-price" type="number" min="100" placeholder="Price ₹ *" required style="width:110px;" />
+          <button type="submit" class="bc-btn bc-btn-volt" style="padding:9px 16px;border-radius:10px;font-weight:800;">+ Add Package</button>
+        </form>
+        <div id="adm-packages-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="adm-toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/supabase-client.js?v=10.0"></script>
+  <script src="../assets/js/admin.js?v=10.0"></script>
+</body>
+</html>
