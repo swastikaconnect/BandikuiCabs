@@ -782,6 +782,10 @@ body.bc-app-book {
   background: #f1f5f9;
   min-height: 100vh;
 }
+body.bc-app-book #bc-wa-widget,
+body.bc-app-book #bc-pwa-banner {
+  display: none !important;
+}
 .bc-book-topbar {
   background: #111827;
   color: #fff;

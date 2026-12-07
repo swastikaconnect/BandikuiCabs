@@ -525,8 +525,12 @@
       .catch(function () {});
   }
 
-  // Floating Bilingual WhatsApp Concierge Widget v2 (3 Tabs: Check Fare, Chat, Quick Book)
-  if (!document.getElementById("bc-wa-widget")) {
+  function isBookingAppPage() {
+    return Boolean((document.body && document.body.classList.contains("bc-app-book")) || /\/book-cab(?:\.html)?$/i.test(window.location.pathname || ""));
+  }
+
+  // Floating Bilingual WhatsApp Concierge Widget v2 (hidden during focused booking flow)
+  if (!isBookingAppPage() && !document.getElementById("bc-wa-widget")) {
     var waSvg = '<svg viewBox="0 0 32 32"><path fill="#fff" d="M16.001 3C9.373 3 4 8.373 4 15c0 2.386.702 4.61 1.912 6.474L4 29l7.727-1.876A11.94 11.94 0 0 0 16.001 27C22.628 27 28 21.627 28 15S22.628 3 16.001 3Zm6.995 16.478c-.29.816-1.44 1.5-2.354 1.696-.626.132-1.443.238-4.195-.9-3.523-1.457-5.79-5.036-5.966-5.269-.171-.234-1.44-1.914-1.44-3.653 0-1.738.913-2.593 1.238-2.95.29-.318.63-.397.842-.397.211 0 .422.002.607.011.195.01.457-.074.715.545.29.699.983 2.412 1.069 2.587.086.176.144.381.029.615-.115.234-.172.38-.343.585-.171.205-.36.457-.514.615-.171.176-.35.367-.15.72.2.352.887 1.464 1.905 2.372 1.309 1.167 2.412 1.529 2.766 1.7.354.176.56.147.769-.088.211-.234.9-1.05 1.14-1.41.24-.36.48-.3.81-.18.33.117 2.096.988 2.457 1.167.36.176.6.264.688.41.086.147.086.85-.204 1.667Z"/></svg>';
     var widget = document.createElement("div");
     widget.id = "bc-wa-widget";
@@ -717,10 +721,11 @@
     });
   }
 
-  // PWA Install Banner (Delayed & Dismissible so mobile hero stays clean)
+  // PWA Install Banner (Delayed & Dismissible; disabled on focused booking page)
   var deferredPrompt = null;
   window.addEventListener("beforeinstallprompt", function (e) {
     e.preventDefault();
+    if (isBookingAppPage()) return;
     deferredPrompt = e;
     if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return;
     try { if (localStorage.getItem("bc_pwa_hide") === "1") return; } catch (err) {}
