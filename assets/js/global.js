@@ -328,7 +328,19 @@
     var gAc = true;
 
     function renderGarage() {
-      var cab = DATA.fleet.find(function (f) { return f.id === gCabId; }) || DATA.fleet[1];
+      var EECO_DEF = {
+        id: "other",
+        name: "Other Vehicles (Maruti Eeco / Van)",
+        shortName: "Other (Eeco / Van)",
+        seats: "7–8 Guests",
+        luggage: "3–4 Bags",
+        nonAcRate: 10,
+        acRate: 12,
+        minFare: 300,
+        img: "assets/img/fleet-eeco.jpg",
+        bestFor: "Budget-friendly 7–8 seater Maruti Eeco & Van rides for Balaji darshan, family trips & station pickups."
+      };
+      var cab = DATA.fleet.find(function (f) { return f.id === gCabId; }) || (gCabId === "other" ? EECO_DEF : DATA.fleet[1]);
       var rate = gAc ? cab.acRate : cab.nonAcRate;
       var balajiEst = Math.max(cab.minFare, 76 * rate);
       var jaipurEst = Math.max(cab.minFare, 95 * rate);
@@ -643,7 +655,7 @@
 
     var banner = document.createElement("div");
     banner.id = "bc-pwa-banner";
-    banner.style.cssText = "position:fixed;bottom:84px;left:16px;z-index:990;background:#fff;border:1.5px solid #e2e8f0;border-radius:16px;padding:12px 14px;box-shadow:0 14px 32px rgba(13,19,33,.16);display:flex;align-items:center;gap:12px;max-width:330px;";
+    banner.style.cssText = "position:fixed;bottom:84px;left:12px;right:84px;z-index:980;background:#fff;border:1.5px solid #e2e8f0;border-radius:16px;padding:10px 12px;box-shadow:0 14px 32px rgba(13,19,33,.16);display:flex;align-items:center;gap:10px;max-width:340px;";
     banner.innerHTML =
       '<div style="width:38px;height:38px;border-radius:10px;background:#0d1321;color:#facc15;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">BC</div>' +
       '<div style="flex:1;"><strong style="display:block;font-size:13.5px;color:#0d1321;">BandikuiCabs App</strong><span style="font-size:11.5px;color:#64748b;">Install for 1-tap booking</span></div>' +
