@@ -178,24 +178,22 @@ img { max-width: 100%; height: auto; display: block; }
   border-radius: var(--r-pill);
   font-size: 13.5px;
   font-weight: 700;
-  box-shadow: inset 0 1px 0 hsla(0, 0%, 100%, 0.38), 0 6px 18px rgba(0, 212, 255, 0.25);
-  animation: bcProPulseHeader 2.8s ease-in-out infinite;
+  box-shadow: inset 0 1px 0 hsla(0, 0%, 100%, 0.38), 0 0 18px rgba(0, 212, 255, 0.35), 0 6px 18px rgba(22, 163, 74, 0.25);
   white-space: nowrap;
   overflow: hidden;
-  transition: transform 0.3s var(--ease-anim), box-shadow 0.3s ease;
+  transition: transform 0.28s var(--ease-anim), box-shadow 0.28s ease;
 }
 .bc-nav-wa:hover {
   transform: translateY(-2px);
-  box-shadow: inset 0 1px 0 hsla(0, 0%, 100%, 0.5), 0 10px 26px rgba(0, 212, 255, 0.42);
+  box-shadow: inset 0 1px 0 hsla(0, 0%, 100%, 0.5), 0 10px 26px rgba(0, 212, 255, 0.45);
 }
 .bc-nav-wa .bc-btn-text {
   display: inline-block;
-  transition: opacity 0.65s cubic-bezier(0.33, 1, 0.68, 1), filter 0.65s cubic-bezier(0.33, 1, 0.68, 1), transform 0.65s cubic-bezier(0.33, 1, 0.68, 1);
+  transition: opacity 0.45s cubic-bezier(0.33, 1, 0.68, 1), transform 0.45s cubic-bezier(0.33, 1, 0.68, 1);
 }
 .bc-nav-wa .bc-btn-text.fade {
   opacity: 0;
-  filter: blur(2px);
-  transform: translateY(-2px);
+  transform: translateY(-3px);
 }
 @media (min-width: 641px) {
   .bc-nav-wa { min-width: 246px; }
@@ -221,15 +219,13 @@ img { max-width: 100%; height: auto; display: block; }
   top: 74px;
   left: 0;
   width: 100%;
-  background: rgba(2, 6, 23, 0.96);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: rgba(2, 6, 23, 0.97);
   border-bottom: 1px solid rgba(0, 212, 255, 0.25);
   box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
   padding: 14px 20px 22px;
   z-index: 99;
 }
-.bc-mobile-drawer.open { display: block; animation: bcDrawerIn 0.28s var(--ease-anim) both; }
+.bc-mobile-drawer.open { display: block; animation: bcDrawerIn 0.24s var(--ease-anim) both; }
 .bc-mobile-drawer a { display: block; padding: 11px 14px; border-radius: 10px; font-weight: 600; font-size: 15px; color: hsla(0, 0%, 100%, 0.78); transition: background 0.2s, color 0.2s; }
 .bc-mobile-drawer a.active, .bc-mobile-drawer a:hover { background: rgba(0, 212, 255, 0.14); color: #5be7ff; }
 .bc-mobile-drawer .bc-mobile-cta { margin-top: 10px; background: linear-gradient(135deg, #25d366, #16a34a); color: #fff; text-align: center; }
@@ -250,14 +246,12 @@ img { max-width: 100%; height: auto; display: block; }
 .bc-mobility-hero::before {
   content: "";
   position: absolute;
-  inset: -25%;
+  inset: 0;
   background:
-    radial-gradient(45% 45% at 18% 28%, rgba(0, 212, 255, 0.22), transparent 65%),
-    radial-gradient(40% 40% at 82% 72%, rgba(250, 204, 21, 0.16), transparent 65%);
-  filter: blur(28px);
+    radial-gradient(50% 60% at 16% 24%, rgba(0, 212, 255, 0.18), transparent 68%),
+    radial-gradient(45% 55% at 84% 78%, rgba(250, 204, 21, 0.14), transparent 68%);
   pointer-events: none;
   z-index: 1;
-  animation: bcHeroAmbient 10s ease-in-out infinite alternate;
 }
 
 .bc-hero-grid {
@@ -276,10 +270,9 @@ img { max-width: 100%; height: auto; display: block; }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(15, 23, 42, 0.65);
-  backdrop-filter: blur(14px);
-  border: 1px solid rgba(0, 212, 255, 0.35);
-  box-shadow: 0 0 24px rgba(0, 212, 255, 0.16), inset 0 1px 0 hsla(0, 0%, 100%, 0.15);
+  background: rgba(15, 23, 42, 0.84);
+  border: 1px solid rgba(0, 212, 255, 0.38);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.16), inset 0 1px 0 hsla(0, 0%, 100%, 0.15);
   padding: 7px 15px;
   border-radius: var(--r-pill);
   font-size: 12.5px;
@@ -341,16 +334,15 @@ img { max-width: 100%; height: auto; display: block; }
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  background: rgba(15, 23, 42, 0.72);
-  backdrop-filter: blur(12px);
-  border: 1px solid hsla(0, 0%, 100%, 0.14);
+  background: rgba(15, 23, 42, 0.84);
+  border: 1px solid hsla(0, 0%, 100%, 0.16);
   box-shadow: inset 0 1px 0 hsla(0, 0%, 100%, 0.12), 0 8px 20px rgba(0, 0, 0, 0.28);
   color: #fff;
   padding: 9px 15px;
   border-radius: 13px;
   font-size: 13px;
   font-weight: 700;
-  transition: transform 0.35s var(--ease-anim), border-color 0.3s ease, box-shadow 0.35s ease;
+  transition: transform 0.3s var(--ease-anim), border-color 0.3s ease, box-shadow 0.3s ease;
 }
 .bc-glass-pill:hover {
   transform: translateY(-2px);
@@ -360,12 +352,11 @@ img { max-width: 100%; height: auto; display: block; }
 
 /* Right: Crisp Floating White Uber/Ola Ride Request Dock */
 .bc-ride-box {
-  background: rgba(255, 255, 255, 0.98);
-  backdrop-filter: blur(18px);
+  background: rgba(255, 255, 255, 0.97);
   border-radius: 26px;
   padding: 24px;
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.36);
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.8);
 }
 
 .bc-mode-tabs {
@@ -520,18 +511,23 @@ img { max-width: 100%; height: auto; display: block; }
 .bc-btn-outline { background: #fff; border: 1.5px solid var(--line); color: var(--ink); }
 .bc-btn-outline:hover { border-color: var(--ink); background: var(--bg-canvas); }
 
-/* Animmaster ShineSweep + ProPulse + Blur-Text Swap */
+/* Animmaster GPU ShineSweep + ProGlow + Crisp Text Swap */
 .bc-btn-shine::before {
   content: "";
   position: absolute;
-  inset: -30%;
+  top: -10%;
+  bottom: -10%;
+  left: 0;
+  width: 45%;
   border-radius: inherit;
   pointer-events: none;
-  background: linear-gradient(120deg, hsla(0, 0%, 100%, 0) 30%, hsla(0, 0%, 100%, 0.38) 50%, hsla(0, 0%, 100%, 0) 70%);
-  background-size: 200% 100%;
-  animation: bcShineSweep 4s linear infinite;
+  background: linear-gradient(90deg, hsla(0, 0%, 100%, 0) 0%, hsla(0, 0%, 100%, 0.36) 50%, hsla(0, 0%, 100%, 0) 100%);
+  transform: translate3d(-160%, 0, 0) skewX(-22deg);
+  animation: bcShineSweep 4.5s linear infinite;
 }
-.bc-btn-pulse { animation: bcProPulse 3s ease-in-out infinite; }
+.bc-btn-pulse {
+  box-shadow: 0 0 22px rgba(0, 212, 255, 0.34), 0 10px 26px rgba(234, 179, 8, 0.3);
+}
 .bc-btn-swap-hover { display: none; }
 @media (any-hover: hover) and (pointer: fine) and (min-width: 641px) {
   .bc-btn-swap-default, .bc-btn-swap-hover {
@@ -539,25 +535,22 @@ img { max-width: 100%; height: auto; display: block; }
     align-items: center;
     justify-content: center;
     gap: 6px;
-    transition: opacity 0.45s cubic-bezier(0.33, 1, 0.68, 1), transform 0.45s cubic-bezier(0.33, 1, 0.68, 1), filter 0.45s cubic-bezier(0.33, 1, 0.68, 1);
+    transition: opacity 0.35s cubic-bezier(0.33, 1, 0.68, 1), transform 0.35s cubic-bezier(0.33, 1, 0.68, 1);
   }
   .bc-btn-swap-hover {
     position: absolute;
     inset: 0;
     opacity: 0;
-    filter: blur(4px);
-    transform: translateY(8px);
+    transform: translate3d(0, 8px, 0);
     pointer-events: none;
   }
   .bc-btn-swap:hover .bc-btn-swap-default {
     opacity: 0;
-    filter: blur(4px);
-    transform: translateY(-8px);
+    transform: translate3d(0, -8px, 0);
   }
   .bc-btn-swap:hover .bc-btn-swap-hover {
     opacity: 1;
-    filter: blur(0);
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -809,7 +802,6 @@ img { max-width: 100%; height: auto; display: block; }
   top: -210px;
   right: -130px;
   pointer-events: none;
-  animation: bcHeroAmbient 9s ease-in-out infinite alternate;
 }
 .bc-page-hero h1 {
   color: #fff;
@@ -1647,8 +1639,7 @@ img { max-width: 100%; height: auto; display: block; }
   gap: 8px;
 }
 .bc-photo-pill {
-  background: rgba(13, 19, 33, 0.72);
-  backdrop-filter: blur(8px);
+  background: rgba(13, 19, 33, 0.86);
   border: 1px solid rgba(255, 255, 255, 0.22);
   color: #fff;
   font-size: 11.5px;
@@ -1888,54 +1879,23 @@ img { max-width: 100%; height: auto; display: block; }
 }
 
 @keyframes bcShineSweep {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+  0% { transform: translate3d(-160%, 0, 0) skewX(-22deg); }
+  45%, 100% { transform: translate3d(280%, 0, 0) skewX(-22deg); }
 }
 
-@keyframes bcProPulseHeader {
-  0%, 100% {
-    box-shadow: inset 0 1px 0 hsla(0, 0%, 100%, 0.35), 0 0 10px rgba(0, 212, 255, 0.32), 0 0 22px rgba(22, 163, 74, 0.32);
-  }
-  50% {
-    box-shadow: inset 0 1px 0 hsla(0, 0%, 100%, 0.55), 0 0 16px rgba(0, 212, 255, 0.62), 0 0 34px rgba(0, 212, 255, 0.32);
-  }
-}
-
-@keyframes bcProPulse {
-  0%, 100% {
-    box-shadow: 0 0 18px rgba(0, 212, 255, 0.3), 0 10px 26px rgba(234, 179, 8, 0.25);
-    transform: translateY(0);
-  }
-  50% {
-    box-shadow: 0 0 28px rgba(0, 212, 255, 0.55), 0 14px 36px rgba(0, 212, 255, 0.22);
-    transform: translateY(-2px);
-  }
-}
-
-@keyframes bcBadgePulse {
-  0%, 100% {
-    box-shadow: 0 0 10px rgba(250, 204, 21, 0.45), 0 0 22px rgba(249, 115, 22, 0.22);
-    transform: translateY(0);
-  }
-  50% {
-    box-shadow: 0 0 16px rgba(250, 204, 21, 0.8), 0 0 32px rgba(0, 212, 255, 0.3);
-    transform: translateY(-2px);
-  }
+@keyframes bcShinyCssSweep {
+  0% { background-position: 150% center; }
+  100% { background-position: -50% center; }
 }
 
 @keyframes bcFaqFade {
-  0% { opacity: 0; transform: translateY(-8px); filter: blur(3px); }
-  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
-}
-
-@keyframes bcHeroAmbient {
-  0% { transform: translate3d(-2%, -2%, 0) scale(1); opacity: 0.78; }
-  100% { transform: translate3d(3%, 2%, 0) scale(1.06); opacity: 1; }
+  0% { opacity: 0; transform: translate3d(0, -6px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 @keyframes bcDrawerIn {
-  0% { opacity: 0; transform: translateY(-10px); }
-  100% { opacity: 1; transform: translateY(0); }
+  0% { opacity: 0; transform: translate3d(0, -10px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 /* SplitText 3D word & char containers */
@@ -1947,10 +1907,9 @@ img { max-width: 100%; height: auto; display: block; }
   display: inline-block;
   transform-style: preserve-3d;
   backface-visibility: hidden;
-  will-change: transform, opacity, filter;
 }
 
-/* Metallic light sweep driven via requestAnimationFrame */
+/* Metallic light sweep driven smoothly by CSS when visible (zero JS rAF loop) */
 .bc-shiny-text {
   background: linear-gradient(120deg, #0d1321, #0d1321 34%, #0284c7 47%, #facc15 53%, #0d1321 66%, #0d1321);
   background-size: 200% auto;
@@ -1960,6 +1919,9 @@ img { max-width: 100%; height: auto; display: block; }
   -webkit-text-fill-color: transparent;
   color: transparent;
   display: inline-block;
+}
+.bc-shiny-text.in-view {
+  animation: bcShinyCssSweep 4.6s linear infinite;
 }
 .bc-cta-banner .bc-shiny-text,
 .bc-radar-card .bc-shiny-text,
@@ -1974,17 +1936,17 @@ img { max-width: 100%; height: auto; display: block; }
   -webkit-text-fill-color: transparent;
 }
 
-/* Animated pill badges */
+/* Static ambient highlight on pill badges (zero paint loop) */
 .bc-photo-tag,
 .bc-rec-pill {
-  animation: bcBadgePulse 3.2s ease-in-out infinite;
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.5), 0 0 22px rgba(249, 115, 22, 0.22);
 }
 
 /* Upgraded active tabs with Animmaster easing */
 .bc-garage-tab,
 .bc-explore-tab,
 .bc-mode-tab {
-  transition: background-color 0.4s var(--ease-anim), color 0.35s var(--ease-anim), border-color 0.35s ease, box-shadow 0.4s ease, transform 0.25s ease;
+  transition: background-color 0.3s var(--ease-anim), color 0.25s ease, border-color 0.25s ease, box-shadow 0.3s ease, transform 0.2s ease;
 }
 .bc-garage-tab.active,
 .bc-explore-tab.active,
@@ -1996,20 +1958,19 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .bc-garage-tab.active { color: #fde047; }
 
-/* Garage showcase & explore pane blur-focus crossfade */
+/* Garage showcase & explore pane crisp crossfade (zero blur lag) */
 #bc-garage-stage,
 .bc-garage-stage {
   position: relative;
   overflow: hidden;
-  transition: transform 0.5s var(--ease-anim), box-shadow 0.55s var(--ease-anim), border-color 0.45s ease, opacity 0.28s ease, filter 0.28s ease;
+  transition: transform 0.35s var(--ease-anim), box-shadow 0.45s var(--ease-anim), border-color 0.35s ease, opacity 0.2s ease;
 }
 #bc-garage-stage.is-switching {
-  opacity: 0.45;
-  filter: blur(6px);
-  transform: scale(0.985);
+  opacity: 0.35;
+  transform: translate3d(0, 4px, 0) scale(0.99);
 }
 .bc-pane-fade-in {
-  animation: bcFaqFade 0.4s var(--ease-anim) both;
+  animation: bcFaqFade 0.32s var(--ease-anim) both;
 }
 
 /* Interactive pointer spotlight & 3D depth on cards */
@@ -2021,7 +1982,7 @@ img { max-width: 100%; height: auto; display: block; }
 .bc-compare-row {
   position: relative;
   overflow: hidden;
-  transition: transform 0.55s var(--ease-anim), box-shadow 0.55s var(--ease-anim), border-color 0.4s ease, opacity 0.4s ease;
+  transition: transform 0.45s var(--ease-anim), box-shadow 0.45s var(--ease-anim), border-color 0.35s ease, opacity 0.35s ease;
 }
 
 .bc-photo-card::before,
@@ -2037,8 +1998,8 @@ img { max-width: 100%; height: auto; display: block; }
   pointer-events: none;
   opacity: 0;
   z-index: 0;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 10%), rgba(0, 212, 255, 0.16), transparent 55%);
-  transition: opacity 0.5s var(--ease-anim);
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 10%), rgba(0, 212, 255, 0.14), transparent 55%);
+  transition: opacity 0.4s var(--ease-anim);
 }
 .bc-photo-top,
 .bc-photo-bottom,
@@ -2052,10 +2013,10 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .bc-bento-story::before,
 .bc-radar-card::before {
-  background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 15%), rgba(0, 212, 255, 0.28), transparent 55%);
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 15%), rgba(0, 212, 255, 0.25), transparent 55%);
 }
 .bc-photo-card::before {
-  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 15%), rgba(91, 231, 255, 0.30), transparent 55%);
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 15%), rgba(91, 231, 255, 0.26), transparent 55%);
 }
 
 @media (any-hover: hover) and (pointer: fine) {
@@ -2072,18 +2033,17 @@ img { max-width: 100%; height: auto; display: block; }
   .bc-route-card:hover,
   .bc-bento-card:hover {
     border-color: rgba(0, 212, 255, 0.55);
-    box-shadow: 0 22px 46px rgba(2, 6, 23, 0.14), 0 0 24px rgba(0, 212, 255, 0.14);
+    box-shadow: 0 20px 40px rgba(2, 6, 23, 0.14), 0 0 20px rgba(0, 212, 255, 0.14);
   }
   .bc-bento-story:hover {
     border-color: rgba(0, 212, 255, 0.7);
-    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55), 0 0 36px rgba(0, 212, 255, 0.28);
+    box-shadow: 0 26px 56px rgba(0, 0, 0, 0.52), 0 0 32px rgba(0, 212, 255, 0.26);
   }
-  /* Sibling dim-focus effect from animmasterlib.dev pricing/showcase grids */
   .bc-photo-grid:hover .bc-photo-card,
   .bc-live-drivers-grid:hover .bc-mini-driver,
   .bc-cards-3:hover .bc-card,
   .bc-cards-2:hover .bc-route-card {
-    opacity: 0.85;
+    opacity: 0.86;
   }
   .bc-photo-grid:hover .bc-photo-card:hover,
   .bc-live-drivers-grid:hover .bc-mini-driver:hover,
@@ -2094,39 +2054,39 @@ img { max-width: 100%; height: auto; display: block; }
   }
 }
 
-/* ScrollWatcher blur-slide reveal (zero-specificity :where so hover lifts & 3D tilt always win) */
+/* ScrollWatcher GPU-only reveal (zero blur lag, zero-spec :where so hover always wins) */
 :where(html.bc-watch-ready) :where([data-anim-watcher]) {
   opacity: 0;
-  transform: translate3d(0, 26px, 0) scale(0.985);
-  filter: blur(6px);
-  transition: opacity 0.72s var(--ease-anim), transform 0.72s var(--ease-anim), filter 0.72s var(--ease-anim), box-shadow 0.55s var(--ease-anim), border-color 0.4s ease;
+  transform: translate3d(0, 18px, 0) scale(0.988);
+  transition: opacity 0.52s var(--ease-anim), transform 0.52s var(--ease-anim), box-shadow 0.45s var(--ease-anim), border-color 0.35s ease;
   transition-delay: var(--anim-delay, 0ms);
-  will-change: transform, opacity, filter;
 }
 :where(html.bc-watch-ready) :where([data-anim-watcher].--watcher-view) {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
-  filter: blur(0);
+}
+
+/* Skip off-screen layout/paint cleanly until scrolled nearby */
+@supports (content-visibility: auto) {
+  main > section.bc-section,
+  .bc-cta-banner,
+  .bc-footer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 480px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .bc-anim-color,
-  .bc-hero-badge-top,
+  .bc-shiny-text.in-view,
   .bc-btn-shine::before,
-  .bc-btn-pulse,
-  .bc-nav-wa,
-  .bc-photo-tag,
-  .bc-rec-pill,
   .bc-marquee-track,
-  .bc-mobility-hero::before,
-  .bc-page-hero::after,
   .bc-dot-live {
     animation: none !important;
   }
   html.bc-watch-ready [data-anim-watcher] {
     opacity: 1 !important;
     transform: none !important;
-    filter: none !important;
     transition: none !important;
   }
 }
@@ -2138,6 +2098,14 @@ img { max-width: 100%; height: auto; display: block; }
   .bc-bento-story, .bc-bento-volt, .bc-bento-wa, .bc-bento-steps { grid-column: span 12; }
   .bc-metrics-grid { grid-template-columns: repeat(2, 1fr); }
   .bc-footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  .bc-nav {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(2, 6, 23, 0.96);
+  }
 }
 
 @media (max-width: 640px) {

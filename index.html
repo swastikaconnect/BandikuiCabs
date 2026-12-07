@@ -17,9 +17,13 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="dns-prefetch" href="https://unpkg.com" />
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
+  <link rel="dns-prefetch" href="https://nzoylzpbmrskhmrkgwxp.supabase.co" />
+  <link rel="preload" as="image" href="assets/img/hero-cab.jpg" fetchpriority="high" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/global.css?v=7.0" />
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="assets/css/global.css?v=7.1" />
+  <script defer src="https://unpkg.com/lucide@latest"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -365,7 +369,7 @@
 
     <div class="bc-garage-stage">
       <div class="bc-garage-photo">
-        <img id="bc-garage-img" src="assets/img/fleet-sedan.jpg" alt="BandikuiCabs Comfort Sedan" />
+        <img id="bc-garage-img" src="assets/img/fleet-sedan.jpg" alt="BandikuiCabs Comfort Sedan" loading="lazy" decoding="async" />
       </div>
       <div>
         <span class="bc-fleet-badge" id="bc-garage-badge" style="margin-bottom:10px;display:inline-block;">Up to 4 Guests &bull; 3 Large Bags</span>
@@ -554,9 +558,9 @@
     Book Cab
   </a>
 </div>
-<script src="assets/js/data.js?v=7.0"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="assets/js/supabase-client.js?v=7.0"></script>
-<script src="assets/js/global.js?v=7.0"></script>
+<script defer src="assets/js/data.js?v=7.1"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script defer src="assets/js/supabase-client.js?v=7.1"></script>
+<script defer src="assets/js/global.js?v=7.1"></script>
 </body>
 </html>
