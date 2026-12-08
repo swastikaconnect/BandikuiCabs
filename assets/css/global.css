@@ -1661,11 +1661,18 @@ body.bc-app-book #bc-pwa-banner {
   margin-bottom: 16px;
 }
 .bc-live-drivers-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
   gap: 14px;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
+.bc-live-drivers-grid::-webkit-scrollbar { display: none; }
 .bc-mini-driver {
+  flex: 0 0 calc((100% - 42px) / 4);
+  scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -2613,7 +2620,7 @@ body.bc-app-book #bc-pwa-banner {
   .bc-photo-card { flex: 0 0 82%; scroll-snap-align: start; min-height: 240px; }
   .bc-live-drivers-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 4px; scrollbar-width: none; -ms-overflow-style: none; }
   .bc-live-drivers-grid::-webkit-scrollbar { display: none; }
-  .bc-mini-driver { flex: 0 0 185px; aspect-ratio: 1 / 1; scroll-snap-align: start; }
+  .bc-mini-driver { flex: 0 0 calc((100% - 10px) / 2); aspect-ratio: 1 / 1; scroll-snap-align: start; padding: 12px; }
   .bc-svg-route-wrap { padding: 14px; }
   #bc-wa-widget { bottom: 18px; right: 14px; }
   .bc-hud-1 { left: 8px; bottom: 8px; }

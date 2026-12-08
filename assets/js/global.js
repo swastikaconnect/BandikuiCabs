@@ -1894,6 +1894,21 @@
       }
     }
 
+    var liveGrid = document.getElementById("bc-live-drivers-grid");
+    if (liveGrid) {
+      var livePaused = false;
+      liveGrid.addEventListener("mouseenter", function () { livePaused = true; });
+      liveGrid.addEventListener("mouseleave", function () { livePaused = false; });
+      liveGrid.addEventListener("touchstart", function () { livePaused = true; }, { passive: true });
+      liveGrid.addEventListener("touchend", function () { setTimeout(function () { livePaused = false; }, 3000); }, { passive: true });
+      setInterval(function () {
+        if (livePaused || liveGrid.scrollWidth <= liveGrid.clientWidth + 10) return;
+        var nextLeft = liveGrid.scrollLeft + liveGrid.clientWidth;
+        if (nextLeft >= liveGrid.scrollWidth - 10) nextLeft = 0;
+        liveGrid.scrollTo({ left: nextLeft, behavior: "smooth" });
+      }, 3500);
+    }
+
     var shallowGrids = document.querySelectorAll("#dest-grid, #blog-grid");
     if (shallowGrids.length && typeof MutationObserver !== "undefined") {
       var mo = new MutationObserver(function () { window.BC_ANIM_REFRESH(); });
