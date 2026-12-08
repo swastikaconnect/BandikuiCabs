@@ -1825,6 +1825,75 @@
       });
     }
 
+    var trackBtn = document.getElementById("bc-hero-track-btn");
+    var trackOverlay = document.getElementById("bc-track-overlay");
+    var trackClose = document.getElementById("bc-track-close");
+    var trackForm = document.getElementById("bc-track-form");
+    var trackPhone = document.getElementById("bc-track-phone");
+    var trackResults = document.getElementById("bc-track-results");
+
+    if (trackBtn && trackOverlay) {
+      var closeTrack = function () {
+        trackOverlay.classList.remove("open");
+        trackOverlay.setAttribute("aria-hidden", "true");
+      };
+      trackBtn.addEventListener("click", function () {
+        if (trackPhone && !trackPhone.value) {
+          try { trackPhone.value = localStorage.getItem("bc_last_phone") || ""; } catch (e) {}
+        }
+        trackOverlay.classList.add("open");
+        trackOverlay.setAttribute("aria-hidden", "false");
+        if (trackPhone && trackPhone.value.replace(/\D/g, "").length >= 10 && trackForm) {
+          trackForm.dispatchEvent(new Event("submit"));
+        }
+      });
+      if (trackClose) trackClose.addEventListener("click", closeTrack);
+      trackOverlay.addEventListener("click", function (e) {
+        if (e.target === trackOverlay) closeTrack();
+      });
+      if (trackForm && trackResults) {
+        trackForm.addEventListener("submit", async function (e) {
+          e.preventDefault();
+          var digits = (trackPhone.value || "").replace(/\D/g, "").slice(-10);
+          if (digits.length !== 10) {
+            trackResults.innerHTML = '<div style="padding:12px;background:#fef2f2;color:#b91c1c;border-radius:12px;font-size:13px;font-weight:700;">10-digit valid mobile number enter karein.</div>';
+            return;
+          }
+          trackResults.innerHTML = '<div style="padding:14px;text-align:center;color:#64748b;font-size:13px;font-weight:600;">Checking live bookings...</div>';
+          var sb = window.BC_SB;
+          if (!sb) {
+            trackResults.innerHTML = '<div style="padding:12px;color:#b91c1c;font-size:13px;">Live server se connect nahi ho paya.</div>';
+            return;
+          }
+          try {
+            var res = await sb.from("bookings").select("*").eq("customer_phone", digits).order("created_at", { ascending: false }).limit(10);
+            var rows = (res && res.data) || [];
+            if (!rows.length) {
+              trackResults.innerHTML = '<div style="padding:16px;text-align:center;background:#f8fafc;border-radius:12px;color:#64748b;font-size:13px;font-weight:600;">Is number (' + escapeHtml(digits) + ') par koi booking nahi mili.</div>';
+              return;
+            }
+            trackResults.innerHTML = rows.map(function (b) {
+              var st = String(b.status || "pending").toLowerCase();
+              var bg = st === "completed" ? "#dcfce7;color:#15803d" : st === "confirmed" ? "#dbeafe;color:#1d4ed8" : st === "cancelled" ? "#fee2e2;color:#b91c1c" : "#fef9c3;color:#a16207";
+              var fare = b.final_fare || b.fare || b.estimated_fare || "";
+              return (
+                '<div style="border:1px solid #e2e8f0;border-radius:14px;padding:12px 14px;margin-bottom:10px;background:#fff;">' +
+                  '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">' +
+                    '<strong style="font-size:14px;">#' + escapeHtml(b.id) + ' &bull; ' + escapeHtml(b.customer_name || "Rider") + '</strong>' +
+                    '<span style="font-size:11px;font-weight:800;padding:3px 10px;border-radius:9999px;background:' + bg + ';">' + escapeHtml(st.toUpperCase()) + '</span>' +
+                  '</div>' +
+                  '<div style="font-size:13px;color:#334155;margin-bottom:4px;"><b>Route:</b> ' + escapeHtml(b.pickup || "-") + ' &rarr; ' + escapeHtml(b.destination || "-") + '</div>' +
+                  '<div style="font-size:12.5px;color:#64748b;"><b>Cab:</b> ' + escapeHtml(b.vehicle_name || b.vehicle_model || "-") + (b.driver_name ? " (" + escapeHtml(b.driver_name) + ")" : "") + (fare ? " &bull; <b>Fare:</b> ₹" + escapeHtml(fare) : "") + '</div>' +
+                '</div>'
+              );
+            }).join("");
+          } catch (err) {
+            trackResults.innerHTML = '<div style="padding:12px;color:#b91c1c;font-size:13px;">Error: ' + escapeHtml(err.message || "failed") + '</div>';
+          }
+        });
+      }
+    }
+
     var shallowGrids = document.querySelectorAll("#dest-grid, #blog-grid");
     if (shallowGrids.length && typeof MutationObserver !== "undefined") {
       var mo = new MutationObserver(function () { window.BC_ANIM_REFRESH(); });
