@@ -1,3 +1,11 @@
 User-agent: *
 Allow: /
+
+Disallow: /p/admin.html
+Disallow: /p/book.html
+Disallow: /scripts/
+Disallow: /attachments/
+Disallow: /routes-list.json
+Disallow: /404.html
+
 Sitemap: https://bandikuicabs.in/sitemap.xml
