@@ -534,7 +534,6 @@
     var preDriverId = new URLSearchParams(window.location.search).get("driverId");
     if (preDriverId) {
       state.selectedDriverId = preDriverId;
-      renderStep3();
       goToStep(3);
       return;
     }
