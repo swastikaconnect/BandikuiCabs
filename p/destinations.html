@@ -178,7 +178,21 @@
       var descText = d.desc || d.desc_text || "";
       var mapQ = d.mapQuery || (d.name + ", Rajasthan");
       var href = "book-cab.html?dest=" + encodeURIComponent(d.name) + "&km=" + encodeURIComponent(d.km || 0) + "&trip=" + tripParam;
-      var fallbackSlug = (d.name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      var SLUG_MAP = {
+        "mehndipur balaji temple": "mehndipur-balaji",
+        "abhaneri chand baori & harshat mata": "abhaneri-chand-baori",
+        "dausa city & district hq": "dausa",
+        "narayani mata temple (alwar)": "narayani-mata",
+        "sariska tiger reserve & pandupol": "sariska-tiger-reserve",
+        "jaipur city & airport (jai)": "jaipur",
+        "ranthambore national park": "ranthambore",
+        "agra taj mahal & fatehpur sikri": "agra",
+        "khatu shyam ji temple": "khatu-shyam-ji",
+        "delhi ncr & igi airport (del)": "delhi-igi-airport",
+        "ajmer sharif & pushkar": "ajmer-pushkar",
+        "salasar balaji temple": "salasar-balaji"
+      };
+      var fallbackSlug = SLUG_MAP[nLow] || (d.name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
       var routeLink = d.routeUrl || ("../routes/bandikui-to-" + fallbackSlug + "-taxi.html");
       return '<div class="bc-card" style="display:flex;flex-direction:column;justify-content:space-between;padding:18px;">' +
         '<div>' +
