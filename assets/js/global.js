@@ -1805,6 +1805,26 @@
       }, 120);
     }
 
+    var heroBookBtn = document.querySelector(".bc-hero-book-btn");
+    if (heroBookBtn) {
+      heroBookBtn.addEventListener("click", function (e) {
+        var qp = document.getElementById("qc-pickup");
+        var qd = document.getElementById("qc-dest");
+        var qc = document.getElementById("qc-cab");
+        var qt = document.getElementById("qc-trip");
+        var qa = document.getElementById("qc-ac");
+        if (!qp && !qd) return;
+        e.preventDefault();
+        var params = new URLSearchParams();
+        if (qp && qp.value.trim()) params.set("pickup", qp.value.trim());
+        if (qd && qd.value.trim()) params.set("dest", qd.value.trim());
+        if (qc && qc.value) params.set("cab", qc.value);
+        if (qt && qt.value) params.set("trip", qt.value);
+        if (qa && qa.value) params.set("ac", qa.value);
+        window.location.href = "p/book-cab.html?" + params.toString();
+      });
+    }
+
     var shallowGrids = document.querySelectorAll("#dest-grid, #blog-grid");
     if (shallowGrids.length && typeof MutationObserver !== "undefined") {
       var mo = new MutationObserver(function () { window.BC_ANIM_REFRESH(); });

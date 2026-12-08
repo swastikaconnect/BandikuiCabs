@@ -869,6 +869,10 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(localList.slice(0, 20)));
       localStorage.setItem("bc_last_name", p.customer_name);
       localStorage.setItem("bc_last_phone", p.customer_phone);
+      localStorage.setItem("bc_last_pickup", p.pickup);
+      var profs = JSON.parse(localStorage.getItem("bc_rider_profiles_v1") || "{}");
+      profs[p.customer_phone] = { name: p.customer_name, pickup: p.pickup };
+      localStorage.setItem("bc_rider_profiles_v1", JSON.stringify(profs));
       localStorage.removeItem(DRAFT_KEY);
     } catch (e) {}
 
@@ -876,7 +880,9 @@
     elConfirmBtn.disabled = false;
     elConfirmBtn.innerHTML = orig;
 
-    var waUrl = "https://wa.me/" + DATA.whatsapp + "?text=" + encodeURIComponent(buildWhatsAppMsg(p, refId));
+    var waText = buildWhatsAppMsg(p, refId);
+    var waUrl = "https://wa.me/" + DATA.whatsapp + "?text=" + encodeURIComponent(waText);
+    window._bcLastRideSlip = waText + "\nTrack Status: https://bandikuicabs.in/p/book-cab.html#track";
     document.getElementById("bk-ref-code").textContent = refId;
     document.getElementById("bk-success-note").textContent = "Saved for " + p.customer_phone + " (Booking " + (activeCount + 1) + "/5 active slots). Track status anytime.";
     document.getElementById("bk-wa-send-btn").href = waUrl;
@@ -885,6 +891,53 @@
     refreshIcons();
     window.open(waUrl, "_blank", "noopener,noreferrer");
   });
+
+  var shareSlipBtn = document.getElementById("bk-share-slip-btn");
+  if (shareSlipBtn) {
+    shareSlipBtn.addEventListener("click", async function () {
+      var slip = window._bcLastRideSlip || "";
+      if (!slip) return;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "BandikuiCabs Ride Slip", text: slip });
+          return;
+        } catch (e) {}
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(slip);
+          var origTxt = shareSlipBtn.textContent;
+          shareSlipBtn.textContent = "Ride Slip Copied!";
+          setTimeout(function () { shareSlipBtn.textContent = origTxt; }, 2200);
+        } catch (e2) {}
+      }
+    });
+  }
+
+  if (elPhone) {
+    elPhone.addEventListener("input", async function () {
+      var digits = (elPhone.value || "").replace(/\D/g, "");
+      if (digits.length !== 10) return;
+      try {
+        var profs = JSON.parse(localStorage.getItem("bc_rider_profiles_v1") || "{}");
+        if (profs[digits]) {
+          if (elName && !elName.value.trim()) elName.value = profs[digits].name || "";
+          if (elPickup && profs[digits].pickup) elPickup.value = profs[digits].pickup;
+          return;
+        }
+      } catch (e) {}
+      var sb = window.BC_SB;
+      if (sb) {
+        try {
+          var r = await sb.from("bookings").select("customer_name,pickup").eq("customer_phone", digits).order("created_at", { ascending: false }).limit(1);
+          if (r && r.data && r.data[0]) {
+            if (elName && !elName.value.trim()) elName.value = r.data[0].customer_name || "";
+            if (elPickup && r.data[0].pickup) elPickup.value = r.data[0].pickup;
+          }
+        } catch (e2) {}
+      }
+    });
+  }
 
   document.getElementById("bk-go-track-btn").addEventListener("click", function () {
     closeConfirmModal();

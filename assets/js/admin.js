@@ -124,7 +124,7 @@
       else if (st === "confirmed") confirmed++;
       else if (st === "completed") completed++;
       var f = Number(b.final_fare || b.fare || b.estimated_fare || 0);
-      if (st !== "cancelled" && !isNaN(f)) rev += f;
+      if (st === "completed" && !isNaN(f)) rev += f;
     });
     var set = function (id, val) {
       var el = document.getElementById(id);
@@ -339,6 +339,49 @@
     a.download = "bandikuicabs-bookings-" + new Date().toISOString().slice(0, 10) + ".csv";
     a.click();
   }
+
+  function playAlertBeep() {
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      var ctx = new Ctx();
+      [880, 1174].forEach(function (freq, i) {
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.12, ctx.currentTime + i * 0.14);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.14 + 0.16);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + i * 0.14);
+        osc.stop(ctx.currentTime + i * 0.14 + 0.17);
+      });
+    } catch (e) {}
+  }
+
+  var lastTopBookingId = null;
+
+  async function pollNewBookings() {
+    if (sessionStorage.getItem(AUTH_KEY) !== "1") return;
+    var client = sb();
+    if (!client) return;
+    try {
+      var res = await client.from("bookings").select("*").order("created_at", { ascending: false }).limit(200);
+      if (!res || !res.data || !res.data.length) return;
+      var topId = res.data[0].id;
+      if (lastTopBookingId !== null && topId !== lastTopBookingId) {
+        state.bookings = res.data;
+        renderStats();
+        if (state.tab === "bookings") renderBookings();
+        playAlertBeep();
+        toast("New Booking #" + topId + " (" + (res.data[0].customer_name || "Guest") + ")!");
+      }
+      lastTopBookingId = topId;
+    } catch (e) {}
+  }
+
+  setInterval(pollNewBookings, 18000);
 
   document.addEventListener("DOMContentLoaded", function () {
     var gateForm = document.getElementById("adm-gate-form");
