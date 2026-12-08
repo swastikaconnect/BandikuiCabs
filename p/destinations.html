@@ -255,7 +255,8 @@
       window.BC_DATA.destinations.push({
         name: nm,
         km: Number(r.km || 15),
-        cat: catKey,
+        category: catKey,
+        type: catKey,
         desc: r.cat + " (" + r.time + ") — Dedicated route page & 10-min Bandikui pickup.",
         routeUrl: "../routes/bandikui-to-" + r.slug + "-taxi.html"
       });
