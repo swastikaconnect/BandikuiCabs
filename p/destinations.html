@@ -169,12 +169,15 @@
     grid.innerHTML = list.map(function(d){
       var c = (d.category || "").toLowerCase();
       var nLow = (d.name || "").toLowerCase();
-      var imgFile = "hero-cab.jpg";
-      if (nLow.indexOf("balaji") !== -1 || nLow.indexOf("khatu") !== -1 || nLow.indexOf("mata") !== -1 || nLow.indexOf("ajmer") !== -1 || c === "temple") imgFile = "dest-balaji.jpg";
-      else if (nLow.indexOf("abhaneri") !== -1) imgFile = "dest-abhaneri.jpg";
-      else if (nLow.indexOf("jaipur") !== -1 || nLow.indexOf("agra") !== -1) imgFile = "dest-jaipur.jpg";
-      else if (nLow.indexOf("bhangarh") !== -1 || nLow.indexOf("sariska") !== -1 || nLow.indexOf("ranthambore") !== -1 || c === "wildlife" || c === "heritage") imgFile = "dest-safari.jpg";
-      else if (nLow.indexOf("delhi") !== -1 || nLow.indexOf("dausa") !== -1 || c === "city") imgFile = "fleet-sedan.jpg";
+      var imgFile = d.img || "hero-cab.jpg";
+      if (!d.img) {
+        if (nLow.indexOf("balaji") !== -1 || nLow.indexOf("khatu") !== -1 || nLow.indexOf("mata") !== -1 || nLow.indexOf("ajmer") !== -1 || nLow.indexOf("pandupol") !== -1 || nLow.indexOf("mahavir") !== -1 || nLow.indexOf("kaila") !== -1 || c === "temple") imgFile = "dest-balaji.jpg";
+        else if (nLow.indexOf("abhaneri") !== -1) imgFile = "dest-abhaneri.jpg";
+        else if (nLow.indexOf("jaipur") !== -1 || nLow.indexOf("agra") !== -1) imgFile = "dest-jaipur.jpg";
+        else if (nLow.indexOf("bhangarh") !== -1 || nLow.indexOf("sariska") !== -1 || nLow.indexOf("ranthambore") !== -1 || c === "wildlife" || c === "heritage") imgFile = "dest-safari.jpg";
+        else if (c === "hospital") imgFile = "fleet-sedan.jpg";
+        else if (nLow.indexOf("delhi") !== -1 || nLow.indexOf("airport") !== -1) imgFile = "fleet-suv.jpg";
+      }
 
       var tripParam = c === "city" ? "oneway" : "sameday";
       var calc = window.BC_UTIL.calcFare;
@@ -192,9 +195,10 @@
           '<div style="font-size:13px;font-weight:700;color:#16a34a;margin:6px 0 10px;">' + esc(d.km) + ' km' + (d.duration ? ' &bull; ' + esc(d.duration) : '') + ' &bull; Round Trip Rs.' + roundEst.toLocaleString("en-IN") + ' &bull; 1-Way Rs.' + oneWayEst.toLocaleString("en-IN") + '</div>' +
           '<p style="margin-bottom:16px;">' + esc(descText) + '</p>' +
         '</div>' +
-        '<div style="display:grid;grid-template-columns:1fr auto;gap:8px;">' +
-          '<a class="bc-btn bc-btn-volt" href="' + href + '" style="padding:10px 12px;font-size:13.5px;">Book Cab &rarr;</a>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+          '<a class="bc-btn bc-btn-volt" href="' + href + '" style="flex:1;padding:10px 12px;font-size:13px;justify-content:center;">Book Cab &rarr;</a>' +
           '<button type="button" class="bc-btn bc-btn-outline" data-map-q="' + esc(mapQ) + '" data-map-name="' + esc(d.name) + '" data-map-km="' + esc(d.km) + '" style="padding:10px 12px;font-size:13px;">View Map</button>' +
+          (d.routeUrl ? '<a class="bc-btn bc-btn-outline" href="' + esc(d.routeUrl) + '" style="width:100%;padding:8px 12px;font-size:12.5px;justify-content:center;">View Route &amp; Info &rarr;</a>' : '') +
         '</div>' +
       '</div>';
     }).join("");
@@ -263,6 +267,7 @@
             category: catKey,
             type: catKey,
             desc: r.cat + " (" + r.time + ") — Dedicated route page & 10-min Bandikui pickup.",
+            img: r.img || "",
             routeUrl: "../routes/bandikui-to-" + r.slug + "-taxi.html"
           });
           existingNames[nm.toLowerCase()] = true;
