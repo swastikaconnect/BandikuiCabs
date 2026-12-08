@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Your Ride | BandikuiCabs</title>
+  <meta name="description" content="Track your BandikuiCabs booking status live using your 10-digit mobile number." />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="color-scheme" content="light" />
+  <link rel="icon" href="../favicon.ico" />
+  <link rel="stylesheet" href="../assets/css/global.css?v=10.7" />
+  <style>
+    body.trk-body { padding-top: 0; background: #f8fafc; color: #0f172a; min-height: 100vh; }
+    .trk-topbar { background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 13px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; position: sticky; top: 0; z-index: 30; }
+    .trk-wrap { max-width: 680px; margin: 0 auto; padding: 26px 16px 60px; }
+    .trk-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 22px; padding: 22px 20px; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05); margin-bottom: 18px; }
+    .trk-form { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .trk-input { flex: 1; min-width: 200px; padding: 13px 16px; border-radius: 14px; border: 1.5px solid #cbd5e1; font-size: 15px; font-weight: 600; outline: none; background: #f8fafc; }
+    .trk-input:focus { border-color: #eab308; background: #ffffff; box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.22); }
+    .trk-item { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 16px 18px; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04); }
+    .trk-item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .trk-badge { font-size: 11px; font-weight: 800; padding: 4px 11px; border-radius: 9999px; }
+    .trk-row { font-size: 13.5px; color: #334155; margin-bottom: 5px; line-height: 1.5; }
+  </style>
+</head>
+<body class="trk-body">
+  <header class="trk-topbar">
+    <a href="../index.html" class="bc-btn bc-btn-outline" style="padding:8px 14px;border-radius:9999px;font-size:13px;">&larr; Home</a>
+    <strong style="font-size:16px;">Track Your Ride</strong>
+    <a href="book-cab.html" class="bc-btn bc-btn-volt" style="padding:8px 14px;border-radius:9999px;font-size:13px;">Book Cab</a>
+  </header>
+
+  <main class="trk-wrap">
+    <section class="trk-card">
+      <h1 style="font-size:24px;margin-bottom:6px;">Live Booking Status</h1>
+      <p style="font-size:13.5px;color:#64748b;">Apna 10-digit WhatsApp / mobile number daalkar cab, driver aur live status dekhein.</p>
+      <form class="trk-form" id="trk-form">
+        <input class="trk-input" id="trk-phone" type="tel" inputmode="numeric" maxlength="13" placeholder="10-digit mobile number" required />
+        <button type="submit" class="bc-btn bc-btn-volt bc-btn-shine" style="padding:13px 22px;border-radius:9999px;font-size:14.5px;font-weight:800;">Check Status</button>
+      </form>
+    </section>
+
+    <section id="trk-results"></section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/supabase-client.js?v=10.7"></script>
+  <script>
+    (function () {
+      var form = document.getElementById("trk-form");
+      var inp = document.getElementById("trk-phone");
+      var out = document.getElementById("trk-results");
+
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      async function lookup(digits) {
+        if (digits.length !== 10) {
+          out.innerHTML = '<div class="trk-item" style="background:#fef2f2;border-color:#fecaca;color:#b91c1c;font-weight:700;">Kripya 10-digit valid mobile number enter karein.</div>';
+          return;
+        }
+        out.innerHTML = '<div class="trk-item" style="text-align:center;color:#64748b;font-weight:600;">Live booking status check ho raha hai...</div>';
+        var sb = window.BC_SB;
+        if (!sb) {
+          out.innerHTML = '<div class="trk-item" style="color:#b91c1c;font-weight:700;">Live server se connect nahi ho paya.</div>';
+          return;
+        }
+        try {
+          var res = await sb.from("bookings").select("*").eq("customer_phone", digits).order("created_at", { ascending: false }).limit(15);
+          var rows = (res && res.data) || [];
+          if (!rows.length) {
+            out.innerHTML = '<div class="trk-item" style="text-align:center;color:#64748b;font-weight:600;">Is number (' + esc(digits) + ') par koi booking nahi mili.</div>';
+            return;
+          }
+          out.innerHTML = rows.map(function (b) {
+            var st = String(b.status || "pending").toLowerCase();
+            var bg = st === "completed" ? "#dcfce7;color:#15803d" : st === "confirmed" ? "#dbeafe;color:#1d4ed8" : st === "cancelled" ? "#fee2e2;color:#b91c1c" : "#fef9c3;color:#a16207";
+            var fare = b.final_fare || b.fare || b.estimated_fare || "";
+            var dt = b.created_at ? new Date(b.created_at).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+            return (
+              '<div class="trk-item">' +
+                '<div class="trk-item-top">' +
+                  '<div><strong style="font-size:15px;">#' + esc(b.id) + ' &bull; ' + esc(b.customer_name || "Rider") + '</strong> <span style="font-size:12px;color:#64748b;">' + esc(dt) + '</span></div>' +
+                  '<span class="trk-badge" style="background:' + bg + ';">' + esc(st.toUpperCase()) + '</span>' +
+                '</div>' +
+                '<div class="trk-row"><b>Route:</b> ' + esc(b.pickup || "-") + ' &rarr; ' + esc(b.destination || "-") + '</div>' +
+                '<div class="trk-row"><b>Cab &amp; Driver:</b> ' + esc(b.vehicle_name || b.vehicle_model || "-") + (b.driver_name ? " (" + esc(b.driver_name) + ")" : "") + '</div>' +
+                '<div class="trk-row"><b>Trip:</b> ' + esc(b.trip_type || "-") + ' &bull; ' + esc(b.ac_pref || "AC") + (fare ? ' &bull; <b>Fare:</b> ₹' + esc(fare) : '') + '</div>' +
+                '<div style="margin-top:10px;padding-top:10px;border-top:1px solid #f1f5f9;">' +
+                  '<a href="https://wa.me/917597692374?text=' + encodeURIComponent("Namaste BandikuiCabs, Booking #" + b.id + " (" + digits + ") ka update chahiye.") + '" target="_blank" rel="noopener" class="bc-btn bc-btn-wa" style="padding:8px 14px;border-radius:9999px;font-size:12.5px;">WhatsApp Help</a>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join("");
+        } catch (err) {
+          out.innerHTML = '<div class="trk-item" style="color:#b91c1c;">Error: ' + esc(err.message || "failed") + '</div>';
+        }
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        lookup((inp.value || "").replace(/\D/g, "").slice(-10));
+      });
+
+      try {
+        var saved = (localStorage.getItem("bc_last_phone") || "").replace(/\D/g, "").slice(-10);
+        if (saved.length === 10) {
+          inp.value = saved;
+          lookup(saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
