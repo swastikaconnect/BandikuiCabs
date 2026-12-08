@@ -443,8 +443,9 @@
       if (!bid) return;
       var client = sb();
       if (!client) return;
-      var res = await client.from("bookings").update({ status: e.target.value }).eq("id", bid);
+      var res = await client.from("bookings").update({ status: e.target.value }).eq("id", bid).select();
       if (res.error) return toast("Status update failed: " + res.error.message, true);
+      if (!res.data || !res.data.length) return toast("Supabase RLS blocked UPDATE on bookings! Enable UPDATE policy in Supabase.", true);
       var item = state.bookings.find(function (x) { return String(x.id) === String(bid); });
       if (item) item.status = e.target.value;
       renderStats();
@@ -484,8 +485,9 @@
       var fareBid = t.getAttribute("data-b-fare-save");
       if (fareBid) {
         var val = Number(document.querySelector('[data-b-fare-inp="' + fareBid + '"]').value || 0);
-        var res = await client.from("bookings").update({ final_fare: val }).eq("id", fareBid);
+        var res = await client.from("bookings").update({ final_fare: val }).eq("id", fareBid).select();
         if (res.error) return toast("Fare save failed: " + res.error.message, true);
+        if (!res.data || !res.data.length) return toast("Supabase RLS blocked UPDATE on bookings! Enable UPDATE policy in Supabase.", true);
         var item = state.bookings.find(function (x) { return String(x.id) === String(fareBid); });
         if (item) item.final_fare = val;
         renderStats();
@@ -494,8 +496,9 @@
 
       var delBid = t.getAttribute("data-b-del");
       if (delBid && confirm("Booking #" + delBid + " delete karein?")) {
-        var res = await client.from("bookings").delete().eq("id", delBid);
+        var res = await client.from("bookings").delete().eq("id", delBid).select();
         if (res.error) return toast("Delete failed: " + res.error.message, true);
+        if (!res.data || !res.data.length) return toast("Supabase RLS blocked DELETE on bookings! Enable DELETE policy in Supabase.", true);
         state.bookings = state.bookings.filter(function (x) { return String(x.id) !== String(delBid); });
         renderStats();
         return renderBookings();
@@ -504,8 +507,9 @@
       var vVer = t.getAttribute("data-v-verify");
       if (vVer) {
         var nextBadge = t.getAttribute("data-v-verified") === "1" ? "" : "Verified";
-        var res = await client.from("vehicles").update({ badge: nextBadge }).eq("id", vVer);
+        var res = await client.from("vehicles").update({ badge: nextBadge }).eq("id", vVer).select();
         if (res.error) return toast("Badge update failed: " + res.error.message, true);
+        if (!res.data || !res.data.length) return toast("Supabase RLS blocked UPDATE on vehicles! Enable UPDATE policy in Supabase.", true);
         var v = state.vehicles.find(function (x) { return String(x.id) === String(vVer); });
         if (v) v.badge = nextBadge;
         renderVehicles();
@@ -515,8 +519,9 @@
       var vTog = t.getAttribute("data-v-toggle");
       if (vTog) {
         var nextAvail = t.getAttribute("data-v-avail") !== "1";
-        var res = await client.from("vehicles").update({ available: nextAvail }).eq("id", vTog);
+        var res = await client.from("vehicles").update({ available: nextAvail }).eq("id", vTog).select();
         if (res.error) return toast("Update failed: " + res.error.message, true);
+        if (!res.data || !res.data.length) return toast("Supabase RLS blocked UPDATE on vehicles! Enable UPDATE policy in Supabase.", true);
         var v = state.vehicles.find(function (x) { return String(x.id) === String(vTog); });
         if (v) v.available = nextAvail;
         renderStats();
@@ -536,8 +541,9 @@
           badge: document.querySelector('[data-ve-badge="' + vSave + '"]').value.trim(),
           has_ac: document.querySelector('[data-ve-ac="' + vSave + '"]').checked
         };
-        var res = await client.from("vehicles").update(payload).eq("id", vSave);
+        var res = await client.from("vehicles").update(payload).eq("id", vSave).select();
         if (res.error) return toast("Profile save failed: " + res.error.message, true);
+        if (!res.data || !res.data.length) return toast("Supabase RLS blocked UPDATE on vehicles! Enable UPDATE policy in Supabase.", true);
         var v = state.vehicles.find(function (x) { return String(x.id) === String(vSave); });
         if (v) Object.assign(v, payload);
         renderVehicles();
@@ -546,8 +552,9 @@
 
       var vDel = t.getAttribute("data-v-del");
       if (vDel && confirm("Driver #" + vDel + " remove karein?")) {
-        var res = await client.from("vehicles").delete().eq("id", vDel);
+        var res = await client.from("vehicles").delete().eq("id", vDel).select();
         if (res.error) return toast("Delete failed: " + res.error.message, true);
+        if (!res.data || !res.data.length) return toast("Supabase RLS blocked DELETE on vehicles! Enable DELETE policy in Supabase.", true);
         state.vehicles = state.vehicles.filter(function (x) { return String(x.id) !== String(vDel); });
         renderStats();
         return renderVehicles();
@@ -559,8 +566,9 @@
           name: document.querySelector('[data-pe-name="' + pSave + '"]').value.trim(),
           km: Number(document.querySelector('[data-pe-km="' + pSave + '"]').value || 0)
         };
-        var res = await client.from("places").update(pPayload).eq("id", pSave);
+        var res = await client.from("places").update(pPayload).eq("id", pSave).select();
         if (res.error) return toast("Place save failed: " + res.error.message, true);
+        if (!res.data || !res.data.length) return toast("Supabase RLS blocked UPDATE on places! Enable UPDATE policy in Supabase.", true);
         var p = state.places.find(function (x) { return String(x.id || x.name) === String(pSave); });
         if (p) Object.assign(p, pPayload);
         return toast("Place updated!");
@@ -568,8 +576,9 @@
 
       var pDel = t.getAttribute("data-p-del");
       if (pDel && confirm("Place delete karein?")) {
-        var res = await client.from("places").delete().eq("id", pDel);
+        var res = await client.from("places").delete().eq("id", pDel).select();
         if (res.error) return toast("Delete failed: " + res.error.message, true);
+        if (!res.data || !res.data.length) return toast("Supabase RLS blocked DELETE on places! Enable DELETE policy in Supabase.", true);
         state.places = state.places.filter(function (x) { return String(x.id || x.name) !== String(pDel); });
         return renderPlaces();
       }
@@ -581,8 +590,9 @@
           km: Number(document.querySelector('[data-ke-km="' + kSave + '"]').value || 0),
           price: Number(document.querySelector('[data-ke-price="' + kSave + '"]').value || 0)
         };
-        var res = await client.from("packages").update(kPayload).eq("id", kSave);
+        var res = await client.from("packages").update(kPayload).eq("id", kSave).select();
         if (res.error) return toast("Package save failed: " + res.error.message, true);
+        if (!res.data || !res.data.length) return toast("Supabase RLS blocked UPDATE on packages! Enable UPDATE policy in Supabase.", true);
         var k = state.packages.find(function (x) { return String(x.id) === String(kSave); });
         if (k) Object.assign(k, kPayload);
         return toast("Package updated!");
@@ -590,8 +600,9 @@
 
       var kDel = t.getAttribute("data-k-del");
       if (kDel && confirm("Package delete karein?")) {
-        var res = await client.from("packages").delete().eq("id", kDel);
+        var res = await client.from("packages").delete().eq("id", kDel).select();
         if (res.error) return toast("Delete failed: " + res.error.message, true);
+        if (!res.data || !res.data.length) return toast("Supabase RLS blocked DELETE on packages! Enable DELETE policy in Supabase.", true);
         state.packages = state.packages.filter(function (x) { return String(x.id) !== String(kDel); });
         return renderPackages();
       }
