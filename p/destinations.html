@@ -98,6 +98,16 @@
       <h2 style="font-size:clamp(22px,3vw,30px);margin-top:6px;">Bandikui to Nearby Villages, Temples &amp; Hotels</h2>
       <p style="font-size:14px;color:#64748b;margin-top:4px;">Har route ka dedicated fare, Google Map aur direct booking page:</p>
     </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px;">
+      <div class="bc-chips" id="route-chips" style="display:flex;flex-wrap:wrap;gap:8px;flex:1;">
+        <button type="button" class="bc-chip-btn active" data-rcat="all">All (33+)</button>
+        <button type="button" class="bc-chip-btn" data-rcat="Temple">Temples</button>
+        <button type="button" class="bc-chip-btn" data-rcat="Nearby">Villages &amp; Towns</button>
+        <button type="button" class="bc-chip-btn" data-rcat="Heritage">Heritage &amp; Safari</button>
+        <button type="button" class="bc-chip-btn" data-rcat="City">City &amp; Hotels</button>
+      </div>
+      <input id="route-search" type="search" class="bc-soft-input" placeholder="Search village, mandir..." style="max-width:250px;" />
+    </div>
     <div class="bc-cards-3" id="all-route-pages"></div>
   </div>
 </section>
@@ -252,25 +262,62 @@
 
   var routeGrid = document.getElementById("all-route-pages");
   if (routeGrid) {
-    fetch("../routes-list.json?v=11.5").then(function (r) { return r.json(); }).then(function (list) {
-      if (!Array.isArray(list) || !list.length) return;
-      routeGrid.innerHTML = list.map(function (r) {
+    var allRoutes = [];
+    var rCat = "all";
+    var rQuery = "";
+
+    function renderRoutes() {
+      var items = allRoutes.filter(function (r) {
+        var c = String(r.cat || "");
+        if (rCat === "Temple" && c.indexOf("Temple") === -1) return false;
+        if (rCat === "Nearby" && c.indexOf("Nearby") === -1 && c.indexOf("District") === -1) return false;
+        if (rCat === "Heritage" && c.indexOf("Heritage") === -1 && c.indexOf("Wildlife") === -1) return false;
+        if (rCat === "City" && c.indexOf("City") === -1 && c.indexOf("Outstation") === -1 && c.indexOf("Hotels") === -1) return false;
+        if (rQuery && (r.name + " " + r.cat + " " + (r.keywords || "")).toLowerCase().indexOf(rQuery) === -1) return false;
+        return true;
+      });
+      if (!items.length) {
+        routeGrid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:28px;color:#64748b;font-weight:600;">Koi matching route nahi mila.</div>';
+        return;
+      }
+      routeGrid.innerHTML = items.map(function (r) {
         var href = "../routes/bandikui-to-" + encodeURIComponent(r.slug) + "-taxi.html";
         var book = "book-cab.html?dest=" + encodeURIComponent(r.name) + "&km=" + encodeURIComponent(r.km);
         return (
-          '<div class="bc-card" style="padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;">' +
+          '<div class="bc-card" style="padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;background:#ffffff;border:1px solid #e2e8f0;border-radius:18px;">' +
             '<div>' +
-              '<span style="font-size:11px;font-weight:800;color:#92400e;background:#fefce8;border:1px solid #fde047;padding:3px 9px;border-radius:9999px;">' + r.cat + ' &bull; ' + r.km + ' km</span>' +
-              '<h3 style="font-size:17px;margin:8px 0 4px;">Bandikui to ' + r.name + '</h3>' +
+              '<span style="font-size:11px;font-weight:700;color:#475569;background:#f8fafc;border:1px solid #e2e8f0;padding:3px 9px;border-radius:9999px;">' + r.cat + ' &bull; ' + r.km + ' km</span>' +
+              '<h3 style="font-size:17px;color:#0f172a;margin:9px 0 4px;">Bandikui to ' + r.name + '</h3>' +
               '<p style="font-size:12.5px;color:#64748b;">Approx ' + r.time + ' &bull; 10-Min Station Pickup</p>' +
             '</div>' +
             '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-              '<a href="' + href + '" class="bc-btn bc-btn-outline" style="flex:1;padding:8px 10px;font-size:12.5px;justify-content:center;">Route &amp; Map</a>' +
-              '<a href="' + book + '" class="bc-btn bc-btn-volt" style="flex:1;padding:8px 10px;font-size:12.5px;justify-content:center;">Book Cab &rarr;</a>' +
+              '<a href="' + href + '" class="bc-btn bc-btn-outline" style="flex:1;padding:8px 10px;font-size:12.5px;justify-content:center;border-radius:9999px;">Route &amp; Map</a>' +
+              '<a href="' + book + '" class="bc-btn bc-btn-volt" style="flex:1;padding:8px 10px;font-size:12.5px;justify-content:center;border-radius:9999px;">Book Cab &rarr;</a>' +
             '</div>' +
           '</div>'
         );
       }).join("");
+    }
+
+    document.querySelectorAll("#route-chips .bc-chip-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        rCat = b.getAttribute("data-rcat");
+        document.querySelectorAll("#route-chips .bc-chip-btn").forEach(function (x) { x.classList.toggle("active", x === b); });
+        renderRoutes();
+      });
+    });
+    var rSearch = document.getElementById("route-search");
+    if (rSearch) {
+      rSearch.addEventListener("input", function () {
+        rQuery = rSearch.value.trim().toLowerCase();
+        renderRoutes();
+      });
+    }
+
+    fetch("../routes-list.json?v=11.5").then(function (r) { return r.json(); }).then(function (list) {
+      if (!Array.isArray(list) || !list.length) return;
+      allRoutes = list;
+      renderRoutes();
     }).catch(function () {});
   }
 })();
