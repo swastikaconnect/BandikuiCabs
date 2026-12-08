@@ -240,7 +240,7 @@
   if (window.BC_DATA && window.BC_UTIL) runPage();
   else document.addEventListener("DOMContentLoaded", runPage);
 
-  fetch("../routes-list.json?v=11.5").then(function (r) { return r.json(); }).then(function (extraRoutes) {
+  fetch("../routes-list.json?v=11.6").then(function (r) { return r.json(); }).then(function (extraRoutes) {
     if (!Array.isArray(extraRoutes) || !extraRoutes.length || !window.BC_DATA) return;
     var existingNames = {};
     (window.BC_DATA.destinations || []).forEach(function (d) {
@@ -260,9 +260,7 @@
       });
       existingNames[nm.toLowerCase()] = true;
     });
-    if (typeof window.BC_DATA !== "undefined" && document.getElementById("dest-grid")) {
-      runPage();
-    }
+    runPage();
   }).catch(function () {});
 })();
 </script>
