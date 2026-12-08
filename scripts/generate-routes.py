@@ -103,7 +103,7 @@ TEMPLATE = """<!DOCTYPE html>
 
     <div class="bc-card" style="padding:20px;">
       <h2 style="font-size:20px;margin-bottom:10px;">Google Maps Route</h2>
-      <iframe title="Bandikui to {name} Map" src="https://maps.google.com/maps?q=Bandikui+to+{map_q}&output=embed" style="width:100%;height:280px;border:1px solid #e2e8f0;border-radius:14px;" loading="lazy"></iframe>
+      <iframe title="Bandikui to {name} Map" src="https://maps.google.com/maps?saddr=Bandikui+Railway+Station,+Rajasthan&amp;daddr={map_q}&amp;output=embed" style="width:100%;height:280px;border:1px solid #e2e8f0;border-radius:14px;" loading="lazy"></iframe>
       <p style="font-size:13px;color:#475569;margin-top:12px;">Nearby pickup points: Bandikui Railway Station Exit Gate PF 1, Bus Stand, Agra Phatak, Baswa Road, Sikandra Road, local marriage gardens &amp; hotels.</p>
     </div>
   </div>
