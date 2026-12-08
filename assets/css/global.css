@@ -1667,13 +1667,15 @@ body.bc-app-book #bc-pwa-banner {
 }
 .bc-mini-driver {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
+  aspect-ratio: 1 / 1;
   background: var(--bg-canvas);
   border: 1.5px solid var(--line);
-  border-radius: 16px;
-  padding: 13px 15px;
+  border-radius: 18px;
+  padding: 15px;
   transition: all 0.18s ease;
 }
 .bc-mini-driver:hover {
@@ -2611,7 +2613,7 @@ body.bc-app-book #bc-pwa-banner {
   .bc-photo-card { flex: 0 0 82%; scroll-snap-align: start; min-height: 240px; }
   .bc-live-drivers-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 4px; scrollbar-width: none; -ms-overflow-style: none; }
   .bc-live-drivers-grid::-webkit-scrollbar { display: none; }
-  .bc-mini-driver { flex: 0 0 80%; scroll-snap-align: start; }
+  .bc-mini-driver { flex: 0 0 185px; aspect-ratio: 1 / 1; scroll-snap-align: start; }
   .bc-svg-route-wrap { padding: 14px; }
   #bc-wa-widget { bottom: 18px; right: 14px; }
   .bc-hud-1 { left: 8px; bottom: 8px; }
