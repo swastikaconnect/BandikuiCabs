@@ -1,9 +1,10 @@
 (function () {
   "use strict";
 
-  var DEFAULT_PIN = "2374";
-  var PIN_KEY = "bc_admin_pin_v1";
-  var AUTH_KEY = "bc_admin_auth_v1";
+  var AUTH_SALT = "bc_admin_2026_salt_v2";
+  var AUTH_HASH = "ddb42cd96b983a8841e1a857fc5329d8296c7e9ff3270fc1b1a06bc14e1cfd22";
+  var AUTH_KEY = "bc_admin_auth_v2";
+  var REVIEWS_KEY = "bandikuicabs_reviews_v1";
 
   var state = {
     tab: "bookings",
@@ -11,6 +12,7 @@
     vehicles: [],
     places: [],
     packages: [],
+    reviews: [],
     search: "",
     statusFilter: "all"
   };
@@ -41,8 +43,12 @@
     }, 3200);
   }
 
-  function getPin() {
-    return localStorage.getItem(PIN_KEY) || DEFAULT_PIN;
+  async function sha256Hex(str) {
+    var buf = new TextEncoder().encode(str);
+    var hashBuf = await crypto.subtle.digest("SHA-256", buf);
+    return Array.from(new Uint8Array(hashBuf))
+      .map(function (b) { return b.toString(16).padStart(2, "0"); })
+      .join("");
   }
 
   function checkAuth() {
@@ -54,7 +60,21 @@
     if (authed) loadAll();
   }
 
+  function loadReviews() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(REVIEWS_KEY) || "[]");
+      state.reviews = Array.isArray(raw) ? raw : [];
+    } catch (e) {
+      state.reviews = [];
+    }
+  }
+
+  function saveReviews() {
+    localStorage.setItem(REVIEWS_KEY, JSON.stringify(state.reviews));
+  }
+
   async function loadAll() {
+    loadReviews();
     var client = sb();
     if (!client) {
       toast("Supabase client load nahi hua. Internet check karein.", true);
@@ -107,7 +127,7 @@
   }
 
   function renderTab() {
-    ["bookings", "vehicles", "places", "packages"].forEach(function (t) {
+    ["bookings", "vehicles", "places", "packages", "reviews"].forEach(function (t) {
       var pane = document.getElementById("pane-" + t);
       var tabBtn = document.querySelector('[data-adm-tab="' + t + '"]');
       if (pane) pane.style.display = state.tab === t ? "block" : "none";
@@ -117,6 +137,7 @@
     else if (state.tab === "vehicles") renderVehicles();
     else if (state.tab === "places") renderPlaces();
     else if (state.tab === "packages") renderPackages();
+    else if (state.tab === "reviews") renderReviews();
   }
 
   function renderBookings() {
@@ -145,21 +166,11 @@
       return (
         '<div class="adm-card" data-bid="' + esc(b.id) + '">' +
           '<div class="adm-card-top">' +
-            '<div>' +
-              '<strong>' + esc(b.customer_name || "Guest") + '</strong> ' +
-              '<span class="adm-muted">#' + esc(b.id) + ' &bull; ' + esc(dt) + '</span>' +
-            '</div>' +
+            '<div><strong>' + esc(b.customer_name || "Guest") + '</strong> <span class="adm-muted">#' + esc(b.id) + ' &bull; ' + esc(dt) + '</span></div>' +
             '<span class="adm-badge ' + badgeCls + '">' + esc(st.toUpperCase()) + '</span>' +
           '</div>' +
-          '<div class="adm-route">' +
-            '<span><b>Pickup:</b> ' + esc(b.pickup || "-") + '</span>' +
-            '<span><b>Drop:</b> ' + esc(b.destination || "-") + '</span>' +
-          '</div>' +
-          '<div class="adm-meta">' +
-            '<span><b>Phone:</b> ' + esc(b.customer_phone || "-") + '</span>' +
-            '<span><b>Cab:</b> ' + esc(b.vehicle_name || b.vehicle_id || "-") + (b.driver_name ? " (" + esc(b.driver_name) + ")" : "") + '</span>' +
-            '<span><b>Trip:</b> ' + esc(b.trip_type || "-") + ' &bull; ' + esc(b.ac_pref || "AC") + '</span>' +
-          '</div>' +
+          '<div class="adm-route"><span><b>Pickup:</b> ' + esc(b.pickup || "-") + '</span><span><b>Drop:</b> ' + esc(b.destination || "-") + '</span></div>' +
+          '<div class="adm-meta"><span><b>Phone:</b> ' + esc(b.customer_phone || "-") + '</span><span><b>Cab:</b> ' + esc(b.vehicle_name || b.vehicle_id || "-") + (b.driver_name ? " (" + esc(b.driver_name) + ")" : "") + '</span><span><b>Trip:</b> ' + esc(b.trip_type || "-") + ' &bull; ' + esc(b.ac_pref || "AC") + '</span></div>' +
           '<div class="adm-actions">' +
             '<select class="adm-sel" data-b-status="' + esc(b.id) + '">' +
               '<option value="pending"' + (st === "pending" ? " selected" : "") + '>Pending</option>' +
@@ -169,7 +180,7 @@
             '</select>' +
             '<div class="adm-fare-edit">' +
               '<input type="number" class="adm-inp-sm" data-b-fare-inp="' + esc(b.id) + '" value="' + esc(fare) + '" placeholder="Fare ₹" />' +
-              '<button type="button" class="adm-btn-sm" data-b-fare-save="' + esc(b.id) + '">Save ₹</button>' +
+              '<button type="button" class="adm-btn-sm adm-btn-save" data-b-fare-save="' + esc(b.id) + '">Save ₹</button>' +
             '</div>' +
             (phone ? '<a class="adm-btn-sm adm-btn-call" href="tel:+91' + esc(phone.slice(-10)) + '">Call</a>' : '') +
             (phone ? '<a class="adm-btn-sm adm-btn-wa" href="https://wa.me/91' + esc(phone.slice(-10)) + '" target="_blank" rel="noopener">WhatsApp</a>' : '') +
@@ -189,21 +200,38 @@
     }
     list.innerHTML = state.vehicles.map(function (v) {
       var avail = v.available !== false;
+      var isVerified = /verified/i.test(String(v.badge || ""));
       return (
         '<div class="adm-card">' +
           '<div class="adm-card-top">' +
-            '<div><strong>' + esc(v.driver || "Driver") + '</strong> <span class="adm-muted">&bull; ' + esc(v.model || "") + ' (' + esc(v.type || "") + ')</span></div>' +
-            '<button type="button" class="adm-btn-sm ' + (avail ? "adm-btn-wa" : "adm-btn-del") + '" data-v-toggle="' + esc(v.id) + '" data-v-avail="' + (avail ? "1" : "0") + '">' +
-              (avail ? "Online (Active)" : "Offline") +
-            '</button>' +
+            '<div><strong>' + esc(v.driver || "Driver") + '</strong> ' + (isVerified ? '<span class="adm-badge adm-b-info">Verified ✓</span>' : '<span class="adm-badge adm-b-warn">Unverified</span>') + '</div>' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+              '<button type="button" class="adm-btn-sm ' + (isVerified ? "adm-btn-del" : "adm-btn-call") + '" data-v-verify="' + esc(v.id) + '" data-v-verified="' + (isVerified ? "1" : "0") + '">' +
+                (isVerified ? "Remove Verified" : "Give Verified ✓") +
+              '</button>' +
+              '<button type="button" class="adm-btn-sm ' + (avail ? "adm-btn-wa" : "adm-btn-del") + '" data-v-toggle="' + esc(v.id) + '" data-v-avail="' + (avail ? "1" : "0") + '">' +
+                (avail ? "Online" : "Offline") +
+              '</button>' +
+            '</div>' +
           '</div>' +
-          '<div class="adm-meta">' +
-            '<span><b>Seats:</b> ' + esc(v.seats || 4) + '</span>' +
-            '<span><b>AC:</b> ' + (v.has_ac !== false ? "Yes" : "No") + '</span>' +
-            '<span><b>Rating:</b> ' + esc(v.rating || "5.0") + ' ★ (' + esc(v.trips || 0) + ' trips)</span>' +
-            '<span><b>Badge:</b> ' + esc(v.badge || "-") + '</span>' +
+          '<div class="adm-edit-grid">' +
+            '<input type="text" data-ve-driver="' + esc(v.id) + '" value="' + esc(v.driver || "") + '" placeholder="Driver Name" />' +
+            '<input type="text" data-ve-model="' + esc(v.id) + '" value="' + esc(v.model || "") + '" placeholder="Car Model" />' +
+            '<select data-ve-type="' + esc(v.id) + '">' +
+              '<option value="other"' + (v.type === "other" ? " selected" : "") + '>Eeco / Van</option>' +
+              '<option value="hatchback"' + (v.type === "hatchback" ? " selected" : "") + '>Hatchback</option>' +
+              '<option value="sedan"' + (v.type === "sedan" ? " selected" : "") + '>Sedan</option>' +
+              '<option value="suv"' + (v.type === "suv" ? " selected" : "") + '>SUV / Ertiga</option>' +
+              '<option value="tempo"' + (v.type === "tempo" ? " selected" : "") + '>Tempo</option>' +
+            '</select>' +
+            '<input type="number" data-ve-seats="' + esc(v.id) + '" value="' + esc(v.seats || 4) + '" placeholder="Seats" />' +
+            '<input type="number" step="0.1" data-ve-rating="' + esc(v.id) + '" value="' + esc(v.rating || 5.0) + '" placeholder="Rating" />' +
+            '<input type="number" data-ve-trips="' + esc(v.id) + '" value="' + esc(v.trips || 0) + '" placeholder="Trips" />' +
+            '<input type="text" data-ve-badge="' + esc(v.id) + '" value="' + esc(v.badge || "") + '" placeholder="Badge" />' +
+            '<label style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;"><input type="checkbox" data-ve-ac="' + esc(v.id) + '"' + (v.has_ac !== false ? " checked" : "") + ' /> AC</label>' +
           '</div>' +
           '<div class="adm-actions">' +
+            '<button type="button" class="adm-btn-sm adm-btn-save" data-v-save="' + esc(v.id) + '">Save Profile</button>' +
             '<button type="button" class="adm-btn-sm adm-btn-del" data-v-del="' + esc(v.id) + '">Remove Driver</button>' +
           '</div>' +
         '</div>'
@@ -219,10 +247,17 @@
       return;
     }
     list.innerHTML = state.places.map(function (p) {
+      var pid = p.id || p.name;
       return (
-        '<div class="adm-card adm-card-row">' +
-          '<div><strong>' + esc(p.name) + '</strong> <span class="adm-muted">&bull; ' + esc(p.km || p.distance_km || 0) + ' km</span></div>' +
-          '<button type="button" class="adm-btn-sm adm-btn-del" data-p-del="' + esc(p.id || p.name) + '">Delete</button>' +
+        '<div class="adm-card">' +
+          '<div class="adm-edit-grid">' +
+            '<input type="text" data-pe-name="' + esc(pid) + '" value="' + esc(p.name || "") + '" placeholder="Place Name" />' +
+            '<input type="number" data-pe-km="' + esc(pid) + '" value="' + esc(p.km || p.distance_km || 0) + '" placeholder="Km" />' +
+          '</div>' +
+          '<div class="adm-actions">' +
+            '<button type="button" class="adm-btn-sm adm-btn-save" data-p-save="' + esc(pid) + '">Save Place</button>' +
+            '<button type="button" class="adm-btn-sm adm-btn-del" data-p-del="' + esc(pid) + '">Delete</button>' +
+          '</div>' +
         '</div>'
       );
     }).join("");
@@ -237,9 +272,41 @@
     }
     list.innerHTML = state.packages.map(function (k) {
       return (
-        '<div class="adm-card adm-card-row">' +
-          '<div><strong>' + esc(k.name || k.title || ("Package #" + k.id)) + '</strong> <span class="adm-muted">&bull; ' + esc(k.km || 0) + ' km &bull; ₹' + esc(k.price || k.fare || 0) + '</span></div>' +
-          '<button type="button" class="adm-btn-sm adm-btn-del" data-k-del="' + esc(k.id) + '">Delete</button>' +
+        '<div class="adm-card">' +
+          '<div class="adm-edit-grid">' +
+            '<input type="text" data-ke-name="' + esc(k.id) + '" value="' + esc(k.name || k.title || "") + '" placeholder="Package Name" />' +
+            '<input type="number" data-ke-km="' + esc(k.id) + '" value="' + esc(k.km || 0) + '" placeholder="Km" />' +
+            '<input type="number" data-ke-price="' + esc(k.id) + '" value="' + esc(k.price || k.fare || 0) + '" placeholder="Price ₹" />' +
+          '</div>' +
+          '<div class="adm-actions">' +
+            '<button type="button" class="adm-btn-sm adm-btn-save" data-k-save="' + esc(k.id) + '">Save Package</button>' +
+            '<button type="button" class="adm-btn-sm adm-btn-del" data-k-del="' + esc(k.id) + '">Delete</button>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join("");
+  }
+
+  function renderReviews() {
+    var list = document.getElementById("adm-reviews-list");
+    if (!list) return;
+    if (!state.reviews.length) {
+      list.innerHTML = '<div class="adm-empty">Abhi localStorage me koi custom review nahi hai. Upar se naya review add karein.</div>';
+      return;
+    }
+    list.innerHTML = state.reviews.map(function (r, idx) {
+      return (
+        '<div class="adm-card">' +
+          '<div class="adm-edit-grid">' +
+            '<input type="text" data-re-name="' + idx + '" value="' + esc(r.name || "") + '" placeholder="Name" />' +
+            '<input type="text" data-re-route="' + idx + '" value="' + esc(r.route || "") + '" placeholder="Route" />' +
+            '<input type="number" min="1" max="5" data-re-rating="' + idx + '" value="' + esc(r.rating || 5) + '" placeholder="Stars" />' +
+            '<input type="text" data-re-comment="' + idx + '" value="' + esc(r.comment || "") + '" placeholder="Comment" />' +
+          '</div>' +
+          '<div class="adm-actions">' +
+            '<button type="button" class="adm-btn-sm adm-btn-save" data-r-save="' + idx + '">Save Review</button>' +
+            '<button type="button" class="adm-btn-sm adm-btn-del" data-r-del="' + idx + '">Delete Review</button>' +
+          '</div>' +
         '</div>'
       );
     }).join("");
@@ -264,15 +331,17 @@
   document.addEventListener("DOMContentLoaded", function () {
     var gateForm = document.getElementById("adm-gate-form");
     if (gateForm) {
-      gateForm.addEventListener("submit", function (e) {
+      gateForm.addEventListener("submit", async function (e) {
         e.preventDefault();
-        var inp = document.getElementById("adm-pin-inp");
-        if (inp && inp.value.trim() === getPin()) {
+        var em = (document.getElementById("adm-email-inp").value || "").trim().toLowerCase();
+        var pw = document.getElementById("adm-pass-inp").value || "";
+        var digest = await sha256Hex(AUTH_SALT + ":" + em + "|" + pw);
+        if (digest === AUTH_HASH) {
           sessionStorage.setItem(AUTH_KEY, "1");
-          inp.value = "";
+          document.getElementById("adm-pass-inp").value = "";
           checkAuth();
         } else {
-          toast("Galat PIN! Default PIN: 2374", true);
+          toast("Galat Email ya Password!", true);
         }
       });
     }
@@ -290,17 +359,6 @@
 
     var csvBtn = document.getElementById("adm-csv");
     if (csvBtn) csvBtn.addEventListener("click", exportCsv);
-
-    var pinBtn = document.getElementById("adm-change-pin");
-    if (pinBtn) {
-      pinBtn.addEventListener("click", function () {
-        var np = prompt("Naya 4-digit Admin PIN enter karein:");
-        if (np && np.trim().length >= 4) {
-          localStorage.setItem(PIN_KEY, np.trim());
-          toast("Admin PIN update ho gaya!");
-        }
-      });
-    }
 
     document.querySelectorAll("[data-adm-tab]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -342,13 +400,35 @@
     document.addEventListener("click", async function (e) {
       var t = e.target;
       if (!t) return;
+
+      var rSave = t.getAttribute("data-r-save");
+      if (rSave !== null) {
+        var idx = Number(rSave);
+        if (state.reviews[idx]) {
+          state.reviews[idx].name = document.querySelector('[data-re-name="' + idx + '"]').value.trim();
+          state.reviews[idx].route = document.querySelector('[data-re-route="' + idx + '"]').value.trim();
+          state.reviews[idx].rating = Number(document.querySelector('[data-re-rating="' + idx + '"]').value || 5);
+          state.reviews[idx].comment = document.querySelector('[data-re-comment="' + idx + '"]').value.trim();
+          saveReviews();
+          toast("Review updated!");
+        }
+        return;
+      }
+
+      var rDel = t.getAttribute("data-r-del");
+      if (rDel !== null && confirm("Review delete karein?")) {
+        state.reviews.splice(Number(rDel), 1);
+        saveReviews();
+        renderReviews();
+        return toast("Review deleted");
+      }
+
       var client = sb();
       if (!client) return;
 
       var fareBid = t.getAttribute("data-b-fare-save");
       if (fareBid) {
-        var inp = document.querySelector('[data-b-fare-inp="' + fareBid + '"]');
-        var val = Number(inp ? inp.value : 0);
+        var val = Number(document.querySelector('[data-b-fare-inp="' + fareBid + '"]').value || 0);
         var res = await client.from("bookings").update({ final_fare: val }).eq("id", fareBid);
         if (res.error) return toast("Fare save failed: " + res.error.message, true);
         var item = state.bookings.find(function (x) { return String(x.id) === String(fareBid); });
@@ -366,6 +446,17 @@
         return renderBookings();
       }
 
+      var vVer = t.getAttribute("data-v-verify");
+      if (vVer) {
+        var nextBadge = t.getAttribute("data-v-verified") === "1" ? "" : "Verified";
+        var res = await client.from("vehicles").update({ badge: nextBadge }).eq("id", vVer);
+        if (res.error) return toast("Badge update failed: " + res.error.message, true);
+        var v = state.vehicles.find(function (x) { return String(x.id) === String(vVer); });
+        if (v) v.badge = nextBadge;
+        renderVehicles();
+        return toast(nextBadge ? "Verified badge diya gaya ✓" : "Verified badge hataya gaya");
+      }
+
       var vTog = t.getAttribute("data-v-toggle");
       if (vTog) {
         var nextAvail = t.getAttribute("data-v-avail") !== "1";
@@ -378,6 +469,26 @@
         return toast("Driver status updated");
       }
 
+      var vSave = t.getAttribute("data-v-save");
+      if (vSave) {
+        var payload = {
+          driver: document.querySelector('[data-ve-driver="' + vSave + '"]').value.trim(),
+          model: document.querySelector('[data-ve-model="' + vSave + '"]').value.trim(),
+          type: document.querySelector('[data-ve-type="' + vSave + '"]').value,
+          seats: Number(document.querySelector('[data-ve-seats="' + vSave + '"]').value || 4),
+          rating: Number(document.querySelector('[data-ve-rating="' + vSave + '"]').value || 5.0),
+          trips: Number(document.querySelector('[data-ve-trips="' + vSave + '"]').value || 0),
+          badge: document.querySelector('[data-ve-badge="' + vSave + '"]').value.trim(),
+          has_ac: document.querySelector('[data-ve-ac="' + vSave + '"]').checked
+        };
+        var res = await client.from("vehicles").update(payload).eq("id", vSave);
+        if (res.error) return toast("Profile save failed: " + res.error.message, true);
+        var v = state.vehicles.find(function (x) { return String(x.id) === String(vSave); });
+        if (v) Object.assign(v, payload);
+        renderVehicles();
+        return toast("Driver profile saved!");
+      }
+
       var vDel = t.getAttribute("data-v-del");
       if (vDel && confirm("Driver #" + vDel + " remove karein?")) {
         var res = await client.from("vehicles").delete().eq("id", vDel);
@@ -387,12 +498,39 @@
         return renderVehicles();
       }
 
+      var pSave = t.getAttribute("data-p-save");
+      if (pSave) {
+        var pPayload = {
+          name: document.querySelector('[data-pe-name="' + pSave + '"]').value.trim(),
+          km: Number(document.querySelector('[data-pe-km="' + pSave + '"]').value || 0)
+        };
+        var res = await client.from("places").update(pPayload).eq("id", pSave);
+        if (res.error) return toast("Place save failed: " + res.error.message, true);
+        var p = state.places.find(function (x) { return String(x.id || x.name) === String(pSave); });
+        if (p) Object.assign(p, pPayload);
+        return toast("Place updated!");
+      }
+
       var pDel = t.getAttribute("data-p-del");
       if (pDel && confirm("Place delete karein?")) {
         var res = await client.from("places").delete().eq("id", pDel);
         if (res.error) return toast("Delete failed: " + res.error.message, true);
         state.places = state.places.filter(function (x) { return String(x.id || x.name) !== String(pDel); });
         return renderPlaces();
+      }
+
+      var kSave = t.getAttribute("data-k-save");
+      if (kSave) {
+        var kPayload = {
+          name: document.querySelector('[data-ke-name="' + kSave + '"]').value.trim(),
+          km: Number(document.querySelector('[data-ke-km="' + kSave + '"]').value || 0),
+          price: Number(document.querySelector('[data-ke-price="' + kSave + '"]').value || 0)
+        };
+        var res = await client.from("packages").update(kPayload).eq("id", kSave);
+        if (res.error) return toast("Package save failed: " + res.error.message, true);
+        var k = state.packages.find(function (x) { return String(x.id) === String(kSave); });
+        if (k) Object.assign(k, kPayload);
+        return toast("Package updated!");
       }
 
       var kDel = t.getAttribute("data-k-del");
@@ -419,7 +557,7 @@
           available: true,
           rating: 5.0,
           trips: 0,
-          badge: document.getElementById("v-badge").value.trim() || "Verified"
+          badge: document.getElementById("v-badge").value.trim()
         };
         var res = await client.from("vehicles").insert([payload]).select();
         if (res.error) return toast("Add driver failed: " + res.error.message, true);
@@ -467,6 +605,23 @@
         addK.reset();
         renderPackages();
         toast("Package added!");
+      });
+    }
+
+    var addR = document.getElementById("adm-add-review");
+    if (addR) {
+      addR.addEventListener("submit", function (e) {
+        e.preventDefault();
+        state.reviews.unshift({
+          name: document.getElementById("r-name").value.trim(),
+          route: document.getElementById("r-route").value.trim(),
+          rating: Number(document.getElementById("r-rating").value || 5),
+          comment: document.getElementById("r-comment").value.trim()
+        });
+        saveReviews();
+        addR.reset();
+        renderReviews();
+        toast("Review added!");
       });
     }
 

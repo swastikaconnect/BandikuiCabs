@@ -24,18 +24,19 @@
     .adm-toolbar input, .adm-toolbar select { padding: 10px 14px; border-radius: 12px; border: 1px solid #cbd5e1; background: #ffffff; font-size: 14px; }
     .adm-toolbar input { flex: 1; min-width: 220px; }
     .adm-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 15px 16px; margin-bottom: 12px; }
-    .adm-card-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .adm-card-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
     .adm-muted { font-size: 12.5px; color: #64748b; font-weight: 600; }
     .adm-route, .adm-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13.5px; color: #334155; margin-bottom: 8px; }
     .adm-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; }
-    .adm-sel, .adm-inp-sm { padding: 7px 10px; border-radius: 10px; border: 1px solid #cbd5e1; background: #ffffff; font-size: 13px; font-weight: 600; }
+    .adm-edit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin: 10px 0; }
+    .adm-edit-grid input, .adm-edit-grid select, .adm-sel, .adm-inp-sm { padding: 7px 10px; border-radius: 10px; border: 1px solid #cbd5e1; background: #ffffff; font-size: 13px; font-weight: 600; }
     .adm-inp-sm { width: 92px; }
     .adm-fare-edit { display: inline-flex; align-items: center; gap: 6px; }
-    .adm-btn-sm { padding: 7px 12px; border-radius: 10px; border: 1px solid #e2e8f0; background: #f8fafc; color: #0f172a; font-size: 12.5px; font-weight: 700; text-decoration: none; }
+    .adm-btn-sm { padding: 7px 12px; border-radius: 10px; border: 1px solid #e2e8f0; background: #f8fafc; color: #0f172a; font-size: 12.5px; font-weight: 700; text-decoration: none; cursor: pointer; }
     .adm-btn-wa { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
     .adm-btn-call { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
     .adm-btn-del { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+    .adm-btn-save { background: #fefce8; color: #854d0e; border-color: #fde047; }
     .adm-badge { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 9999px; }
     .adm-b-ok { background: #dcfce7; color: #15803d; }
     .adm-b-info { background: #dbeafe; color: #1d4ed8; }
@@ -45,17 +46,22 @@
     .adm-form-box input, .adm-form-box select { padding: 9px 12px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 13.5px; }
     .adm-empty { text-align: center; padding: 32px; background: #ffffff; border: 1px dashed #cbd5e1; border-radius: 16px; color: #64748b; font-weight: 600; }
     #adm-gate { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
-    .adm-gate-card { width: 100%; max-width: 380px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 22px; padding: 28px 24px; box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08); text-align: center; }
+    .adm-gate-card { width: 100%; max-width: 400px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 22px; padding: 28px 24px; box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08); }
+    .adm-gate-card label { display: block; font-size: 12.5px; font-weight: 700; color: #334155; margin-bottom: 5px; }
+    .adm-gate-card input { width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid #cbd5e1; font-size: 14.5px; margin-bottom: 12px; }
     #adm-toast { position: fixed; bottom: 20px; right: 20px; z-index: 999; padding: 10px 16px; border-radius: 12px; border: 1px solid; font-size: 13.5px; font-weight: 700; display: none; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12); }
   </style>
 </head>
 <body class="adm-body">
   <div id="adm-gate">
     <form class="adm-gate-card" id="adm-gate-form">
-      <div style="font-size:22px;font-weight:800;margin-bottom:6px;">BandikuiCabs Admin</div>
-      <p style="font-size:13.5px;color:#64748b;margin-bottom:16px;">Bookings, Drivers, Places &amp; Packages manage karne ke liye PIN enter karein.</p>
-      <input id="adm-pin-inp" type="password" inputmode="numeric" placeholder="Enter Admin PIN (default: 2374)" style="width:100%;padding:12px 14px;border-radius:12px;border:1px solid #cbd5e1;font-size:15px;margin-bottom:12px;text-align:center;" required />
-      <button type="submit" class="bc-btn bc-btn-volt" style="width:100%;padding:12px;border-radius:9999px;font-weight:800;">Unlock Admin Panel</button>
+      <div style="font-size:22px;font-weight:800;margin-bottom:4px;text-align:center;">BandikuiCabs Admin</div>
+      <p style="font-size:13px;color:#64748b;margin-bottom:18px;text-align:center;">Bookings, Drivers, Places, Packages &amp; Reviews manage karne ke liye login karein.</p>
+      <label for="adm-email-inp">Admin Email</label>
+      <input id="adm-email-inp" type="email" placeholder="Enter admin email" autocomplete="username" required />
+      <label for="adm-pass-inp">Password</label>
+      <input id="adm-pass-inp" type="password" placeholder="Enter password" autocomplete="current-password" required />
+      <button type="submit" class="bc-btn bc-btn-volt" style="width:100%;padding:12px;border-radius:9999px;font-weight:800;">Login to Admin Panel</button>
     </form>
   </div>
 
@@ -68,8 +74,7 @@
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
         <button type="button" class="adm-btn-sm" id="adm-refresh">Refresh Data</button>
         <button type="button" class="adm-btn-sm adm-btn-wa" id="adm-csv">Export CSV</button>
-        <button type="button" class="adm-btn-sm" id="adm-change-pin">Change PIN</button>
-        <button type="button" class="adm-btn-sm adm-btn-del" id="adm-lock">Lock</button>
+        <button type="button" class="adm-btn-sm adm-btn-del" id="adm-lock">Logout</button>
       </div>
     </header>
 
@@ -88,6 +93,7 @@
         <button type="button" class="adm-tab" data-adm-tab="vehicles">Drivers &amp; Fleet</button>
         <button type="button" class="adm-tab" data-adm-tab="places">Places &amp; Routes</button>
         <button type="button" class="adm-tab" data-adm-tab="packages">Packages</button>
+        <button type="button" class="adm-tab" data-adm-tab="reviews">Reviews</button>
       </div>
 
       <section id="pane-bookings">
@@ -116,7 +122,7 @@
             <option value="tempo">Tempo Traveller</option>
           </select>
           <input id="v-seats" type="number" min="2" max="26" value="7" style="width:80px;" />
-          <input id="v-badge" type="text" placeholder="Badge (e.g. Verified)" />
+          <input id="v-badge" type="text" placeholder="Badge (e.g. Verified)" value="Verified" />
           <label style="font-size:13px;font-weight:700;"><input id="v-ac" type="checkbox" checked /> AC</label>
           <button type="submit" class="bc-btn bc-btn-volt" style="padding:9px 16px;border-radius:10px;font-weight:800;">+ Add Driver</button>
         </form>
@@ -140,6 +146,21 @@
           <button type="submit" class="bc-btn bc-btn-volt" style="padding:9px 16px;border-radius:10px;font-weight:800;">+ Add Package</button>
         </form>
         <div id="adm-packages-list"></div>
+      </section>
+
+      <section id="pane-reviews" style="display:none;">
+        <form class="adm-form-box" id="adm-add-review">
+          <input id="r-name" type="text" placeholder="Rider Name *" required />
+          <input id="r-route" type="text" placeholder="Route (e.g. Bandikui to Balaji) *" required />
+          <select id="r-rating">
+            <option value="5">5 Stars</option>
+            <option value="4">4 Stars</option>
+            <option value="3">3 Stars</option>
+          </select>
+          <input id="r-comment" type="text" placeholder="Review Comment *" required style="flex:1;min-width:220px;" />
+          <button type="submit" class="bc-btn bc-btn-volt" style="padding:9px 16px;border-radius:10px;font-weight:800;">+ Add Review</button>
+        </form>
+        <div id="adm-reviews-list"></div>
       </section>
     </main>
   </div>
