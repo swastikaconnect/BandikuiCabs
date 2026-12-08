@@ -2595,6 +2595,9 @@ body.bc-app-book #bc-pwa-banner {
   .bc-photo-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 6px; scrollbar-width: none; -ms-overflow-style: none; }
   .bc-photo-grid::-webkit-scrollbar { display: none; }
   .bc-photo-card { flex: 0 0 82%; scroll-snap-align: start; min-height: 240px; }
+  .bc-live-drivers-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 4px; scrollbar-width: none; -ms-overflow-style: none; }
+  .bc-live-drivers-grid::-webkit-scrollbar { display: none; }
+  .bc-mini-driver { flex: 0 0 80%; scroll-snap-align: start; }
   .bc-svg-route-wrap { padding: 14px; }
   #bc-wa-widget { bottom: 18px; right: 14px; }
   .bc-hud-1 { left: 8px; bottom: 8px; }

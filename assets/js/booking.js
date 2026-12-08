@@ -531,6 +531,13 @@
     else if (pax >= 5 && pax <= 8 && (state.cabFilter === "hatchback" || state.cabFilter === "sedan")) state.cabFilter = "other";
 
     saveDraft();
+    var preDriverId = new URLSearchParams(window.location.search).get("driverId");
+    if (preDriverId) {
+      state.selectedDriverId = preDriverId;
+      renderStep3();
+      goToStep(3);
+      return;
+    }
     goToStep(2);
   });
 
