@@ -238,32 +238,44 @@
     });
   }
   }
-  if (window.BC_DATA && window.BC_UTIL) runPage();
-  else document.addEventListener("DOMContentLoaded", runPage);
-
-  fetch("../routes-list.json?v=11.6").then(function (r) { return r.json(); }).then(function (extraRoutes) {
-    if (!Array.isArray(extraRoutes) || !extraRoutes.length || !window.BC_DATA) return;
-    var existingNames = {};
-    (window.BC_DATA.destinations || []).forEach(function (d) {
-      existingNames[String(d.name || "").toLowerCase()] = true;
+  var extraLoaded = false;
+  function bootDest() {
+    if (!window.BC_DATA || !window.BC_UTIL) return;
+    if (extraLoaded) {
+      runPage();
+      return;
+    }
+    fetch("../routes-list.json?v=11.7").then(function (r) { return r.json(); }).then(function (extraRoutes) {
+      extraLoaded = true;
+      if (Array.isArray(extraRoutes) && extraRoutes.length) {
+        var existingNames = {};
+        (window.BC_DATA.destinations || []).forEach(function (d) {
+          existingNames[String(d.name || "").toLowerCase()] = true;
+        });
+        extraRoutes.forEach(function (r) {
+          var nm = String(r.name || "");
+          if (!nm || existingNames[nm.toLowerCase()]) return;
+          var c = String(r.cat || "").toLowerCase();
+          var catKey = c.indexOf("hospital") !== -1 ? "hospital" : c.indexOf("temple") !== -1 ? "temple" : (c.indexOf("heritage") !== -1 || c.indexOf("wildlife") !== -1) ? (c.indexOf("wildlife") !== -1 ? "wildlife" : "heritage") : "city";
+          window.BC_DATA.destinations.push({
+            name: nm,
+            km: Number(r.km || 15),
+            category: catKey,
+            type: catKey,
+            desc: r.cat + " (" + r.time + ") — Dedicated route page & 10-min Bandikui pickup.",
+            routeUrl: "../routes/bandikui-to-" + r.slug + "-taxi.html"
+          });
+          existingNames[nm.toLowerCase()] = true;
+        });
+      }
+      runPage();
+    }).catch(function () {
+      extraLoaded = true;
+      runPage();
     });
-    extraRoutes.forEach(function (r) {
-      var nm = String(r.name || "");
-      if (!nm || existingNames[nm.toLowerCase()]) return;
-      var c = String(r.cat || "").toLowerCase();
-      var catKey = c.indexOf("hospital") !== -1 ? "hospital" : c.indexOf("temple") !== -1 ? "temple" : (c.indexOf("heritage") !== -1 || c.indexOf("wildlife") !== -1) ? (c.indexOf("wildlife") !== -1 ? "wildlife" : "heritage") : "city";
-      window.BC_DATA.destinations.push({
-        name: nm,
-        km: Number(r.km || 15),
-        category: catKey,
-        type: catKey,
-        desc: r.cat + " (" + r.time + ") — Dedicated route page & 10-min Bandikui pickup.",
-        routeUrl: "../routes/bandikui-to-" + r.slug + "-taxi.html"
-      });
-      existingNames[nm.toLowerCase()] = true;
-    });
-    runPage();
-  }).catch(function () {});
+  }
+  if (window.BC_DATA && window.BC_UTIL) bootDest();
+  else document.addEventListener("DOMContentLoaded", bootDest);
 })();
 </script>
 </body>
