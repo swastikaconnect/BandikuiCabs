@@ -346,7 +346,7 @@
       gateForm.addEventListener("submit", async function (e) {
         e.preventDefault();
         var em = (document.getElementById("adm-email-inp").value || "").trim().toLowerCase();
-        var pw = document.getElementById("adm-pass-inp").value || "";
+        var pw = (document.getElementById("adm-pass-inp").value || "").trim();
         var digest = await sha256Hex(AUTH_SALT + ":" + em + "|" + pw);
         if (digest === AUTH_HASH) {
           sessionStorage.setItem(AUTH_KEY, "1");
