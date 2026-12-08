@@ -79,16 +79,6 @@
         <input class="bc-input" id="dest-search" type="search" placeholder="Search Balaji, Khatu, Jaipur..." />
       </div>
     </div>
-    <div class="bc-map-card" id="dest-map-wrap">
-      <div class="bc-map-head">
-        <div>
-          <strong id="dest-map-title" style="font-size:15.5px;color:#111827;">Google Maps Route: Bandikui Station &rarr; Mehndipur Balaji Temple (35 km)</strong>
-          <div style="font-size:12.5px;color:#64748b;">Tap &ldquo;View Map&rdquo; on any destination card below to preview its live route from Bandikui Junction.</div>
-        </div>
-        <a id="dest-map-open" href="https://maps.google.com/?saddr=Bandikui+Railway+Station,+Rajasthan&daddr=Mehndipur+Balaji+Temple,+Rajasthan" target="_blank" rel="noopener noreferrer" style="font-size:13px;font-weight:700;color:#2563eb;text-decoration:underline;">Open in Google Maps &rarr;</a>
-      </div>
-      <iframe id="dest-map-frame" class="bc-map-embed" title="Bandikui Route Map" src="https://www.google.com/maps/embed?origin=mfe&pb=!1m5!4m4!4m1!2sBandikui+Railway+Station,+Rajasthan!4m1!2sMehndipur+Balaji+Temple,+Rajasthan" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-    </div>
     <div class="bc-cards-3" id="dest-grid"></div>
   </div>
 </section>
@@ -197,10 +187,9 @@
           '<div style="font-size:13px;font-weight:700;color:#16a34a;margin:6px 0 10px;">' + esc(d.km) + ' km' + (d.duration ? ' &bull; ' + esc(d.duration) : '') + ' &bull; Round Trip Rs.' + roundEst.toLocaleString("en-IN") + ' &bull; 1-Way Rs.' + oneWayEst.toLocaleString("en-IN") + '</div>' +
           '<p style="margin-bottom:16px;">' + esc(descText) + '</p>' +
         '</div>' +
-        '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+        '<div style="display:flex;gap:8px;">' +
           '<a class="bc-btn bc-btn-volt" href="' + href + '" style="flex:1;padding:10px 12px;font-size:13px;justify-content:center;">Book Cab &rarr;</a>' +
-          '<button type="button" class="bc-btn bc-btn-outline" data-map-q="' + esc(mapQ) + '" data-map-name="' + esc(d.name) + '" data-map-km="' + esc(d.km) + '" style="padding:10px 12px;font-size:13px;">View Map</button>' +
-          '<a class="bc-btn bc-btn-outline" href="' + esc(routeLink) + '" style="width:100%;padding:8px 12px;font-size:12.5px;justify-content:center;">View Route &amp; Info &rarr;</a>' +
+          '<a class="bc-btn bc-btn-outline" href="' + esc(routeLink) + '" style="flex:1;padding:10px 12px;font-size:13px;justify-content:center;">View Route &rarr;</a>' +
         '</div>' +
       '</div>';
     }).join("");

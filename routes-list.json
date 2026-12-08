@@ -302,7 +302,7 @@
     "km": 90,
     "time": "1 hr 30 mins",
     "cat": "Hospital Transfer",
-    "img": "dest-jaipur.jpg",
+    "img": "fleet-sedan.jpg",
     "keywords": "Bandikui to SMS Hospital Jaipur taxi, SMS Hospital cab, Bandikui medical cab"
   },
   {
@@ -311,7 +311,7 @@
     "km": 93,
     "time": "1 hr 35 mins",
     "cat": "Hospital Transfer",
-    "img": "dest-jaipur.jpg",
+    "img": "fleet-sedan.jpg",
     "keywords": "Bandikui to Fortis Hospital Jaipur taxi, Fortis JLN Marg cab"
   },
   {
@@ -320,7 +320,7 @@
     "km": 96,
     "time": "1 hr 40 mins",
     "cat": "Hospital Transfer",
-    "img": "dest-jaipur.jpg",
+    "img": "fleet-sedan.jpg",
     "keywords": "Bandikui to Narayana Hospital Jaipur taxi, Narayana Sitapura cab"
   },
   {
@@ -329,7 +329,7 @@
     "km": 95,
     "time": "1 hr 40 mins",
     "cat": "Hospital Transfer",
-    "img": "dest-jaipur.jpg",
+    "img": "fleet-sedan.jpg",
     "keywords": "Bandikui to Mahatma Gandhi Hospital Jaipur taxi, MGH Sitapura cab"
   },
   {
@@ -338,7 +338,7 @@
     "km": 91,
     "time": "1 hr 30 mins",
     "cat": "Hospital Transfer",
-    "img": "dest-jaipur.jpg",
+    "img": "fleet-sedan.jpg",
     "keywords": "Bandikui to Eternal Hospital Jaipur taxi, EHCC Jawahar Circle cab"
   },
   {
@@ -347,7 +347,7 @@
     "km": 92,
     "time": "1 hr 35 mins",
     "cat": "Hospital Transfer",
-    "img": "dest-jaipur.jpg",
+    "img": "fleet-sedan.jpg",
     "keywords": "Bandikui to CK Birla Hospital Jaipur taxi, RBH Jaipur cab"
   },
   {
@@ -356,7 +356,7 @@
     "km": 94,
     "time": "1 hr 35 mins",
     "cat": "Hospital Transfer",
-    "img": "dest-jaipur.jpg",
+    "img": "fleet-sedan.jpg",
     "keywords": "Bandikui to Manipal Hospital Jaipur taxi, Manipal Sikar Road cab"
   },
   {
@@ -365,7 +365,7 @@
     "km": 38,
     "time": "45 mins",
     "cat": "Hospital Transfer",
-    "img": "hero-cab.jpg",
+    "img": "fleet-sedan.jpg",
     "keywords": "Bandikui to Dausa Hospital taxi, Dausa medical cab"
   },
   {
@@ -374,7 +374,7 @@
     "km": 65,
     "time": "1 hr 25 mins",
     "cat": "Hospital Transfer",
-    "img": "hero-cab.jpg",
+    "img": "fleet-sedan.jpg",
     "keywords": "Bandikui to Alwar Hospital taxi, Rajiv Gandhi Hospital Alwar cab"
   }
 ]
