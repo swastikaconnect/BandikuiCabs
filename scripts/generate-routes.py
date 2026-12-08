@@ -19,8 +19,8 @@ TEMPLATE = """<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bandikui to {name} Taxi | {km} km &bull; 10-Min Pickup | BandikuiCabs</title>
-  <meta name="description" content="Book Bandikui to {name} taxi ({km} km, ~{time}) with verified drivers at Bandikui Railway Station Exit Gate PF 1. Estimated fare Rs.{ow_fare} one-way / Rs.{rt_fare} return. Pay after ride." />
+  <title>Bandikui to {name} Taxi Service | Cab Fare, Distance ({km} km) &amp; Online Booking | BandikuiCabs</title>
+  <meta name="description" content="Book Bandikui to {name} cab ({km} km, {time}) for {cat}. {keywords}. Verified AC/Non-AC cabs, transparent estimated fare Rs.{ow_fare} one-way / Rs.{rt_fare} return." />
   <meta name="keywords" content="{keywords}, BandikuiCabs, Bandikui Junction cab, 7597692374" />
   <link rel="canonical" href="https://bandikuicabs.in/routes/bandikui-to-{slug}-taxi.html" />
   <meta property="og:title" content="Bandikui to {name} Taxi ({km} km) | BandikuiCabs" />
@@ -61,14 +61,27 @@ TEMPLATE = """<!DOCTYPE html>
       <a class="bc-btn bc-btn-wa bc-nav-wa" href="https://wa.me/917597692374?text={wa_text}" target="_blank" rel="noopener noreferrer">
         <span class="bc-btn-text">WhatsApp +91 75976 92374</span>
       </a>
+      <button class="bc-menu-btn" type="button" aria-label="Open menu">
+        <i data-lucide="menu"></i>
+      </button>
     </div>
   </div>
 </header>
+<div class="bc-mobile-drawer" id="bc-mobile-drawer">
+  <a href="../index.html">Home</a>
+  <a href="../p/book-cab.html">Book Cab</a>
+  <a href="../p/track.html">Track Ride</a>
+  <a href="../p/drivers.html">Drivers</a>
+  <a class="active" href="../p/destinations.html">Destinations</a>
+  <a href="../p/blog.html">Travel Guides</a>
+  <a href="../p/contact.html">Contact</a>
+  <a class="bc-mobile-cta" href="https://wa.me/917597692374?text={wa_text}" target="_blank" rel="noopener noreferrer">WhatsApp +91 75976 92374</a>
+</div>
 
 <section class="bc-page-hero">
   <span class="bc-tag" style="background:#fefce8;color:#92400e;border-color:#fde047;">{cat} &bull; {km} km &bull; ~{time}</span>
   <h1>Bandikui to {name} Taxi</h1>
-  <p>10-minute pickup from Bandikui Railway Station (Exit Gate, Platform 1), Bus Stand &amp; nearby hotels/marriage homes.</p>
+  <p>Dedicated {cat} cab service from Bandikui to {name} ({km} km, ~{time}). {keywords}.</p>
 </section>
 
 <main class="bc-container bc-section" style="max-width:960px;">
@@ -79,7 +92,8 @@ TEMPLATE = """<!DOCTYPE html>
       <p style="font-size:14px;color:#334155;margin-bottom:10px;"><b>Distance (Google Maps):</b> ~{km} km ({time})</p>
       <div style="background:#fefce8;border:1px solid #fde047;border-radius:12px;padding:12px;margin-bottom:12px;">
         <div style="font-size:14px;font-weight:800;color:#0f172a;">Estimated One-Way: ₹{ow_fare} &bull; Return: ₹{rt_fare}</div>
-        <p style="font-size:12px;color:#78350f;margin-top:4px;">Note: Yeh ek estimated kiraya hai. Final kiraya route, waiting time aur gaadi ke hisaab se driver dwara bataya gaya kiraya hi manya rahega.</p>
+        <p style="font-size:12px;color:#78350f;margin-top:6px;line-height:1.5;"><b>Note:</b> This is an estimated fare. The final fare confirmed by the driver based on route, waiting time, and vehicle type will be final and binding.</p>
+        <p style="font-size:12px;color:#78350f;margin-top:4px;line-height:1.5;"><b>नोट:</b> यह एक अनुमानित किराया है। मार्ग, प्रतीक्षा समय और वाहन के अनुसार ड्राइवर द्वारा बताया गया अंतिम किराया ही मान्य होगा।</p>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;">
         <a class="bc-btn bc-btn-volt bc-btn-shine" href="../p/book-cab.html?dest={dest_q}&km={km}" style="flex:1;justify-content:center;">Book Cab to {name} &rarr;</a>
@@ -94,6 +108,9 @@ TEMPLATE = """<!DOCTYPE html>
     </div>
   </div>
 </main>
+<script defer src="https://unpkg.com/lucide@latest"></script>
+<script defer src="../assets/js/data.js?v=11.8"></script>
+<script defer src="../assets/js/global.js?v=11.8"></script>
 </body>
 </html>
 """
