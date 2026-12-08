@@ -60,12 +60,24 @@
     if (authed) loadAll();
   }
 
+  var DEFAULT_REVIEWS = [
+    { name: "Amit Khandelwal", route: "Devotee from Agra", rating: 5, comment: "Our train reached Bandikui Junction at 4:40 AM. The driver was waiting outside Exit Gate PF 1 with a spotless cab for Mehndipur Balaji darshan." },
+    { name: "Sneha Gupta", route: "Jaipur Family Trip", rating: 5, comment: "Booked the Heritage Circuit package for Abhaneri Chand Baori and Bhangarh Fort. Clear upfront fare, courteous driver, and zero hidden charges." },
+    { name: "Rajesh Verma", route: "Bandikui Resident", rating: 5, comment: "Just messaged 7597692374 on WhatsApp at the station and got a cab at Exit Gate Platform 1 in 8 minutes. Super convenient!" },
+    { name: "Mahendra Sharma", route: "Dausa Group Yatra", rating: 5, comment: "Booked an 8-seater Maruti Eeco for our entire family Balaji yatra. Driver Kalluram was punctual, super polite, and gave us a clean fixed return fare." },
+    { name: "Priya Joshi", route: "Frequent Flyer", rating: 5, comment: "Direct Jaipur Airport JAI drop at 2:30 AM from Bandikui—live booking tracking gave complete peace of mind and zero surge pricing." }
+  ];
+
   function loadReviews() {
     try {
-      var raw = JSON.parse(localStorage.getItem(REVIEWS_KEY) || "[]");
-      state.reviews = Array.isArray(raw) ? raw : [];
+      var raw = JSON.parse(localStorage.getItem(REVIEWS_KEY) || "null");
+      if (Array.isArray(raw) && raw.length) {
+        state.reviews = raw;
+      } else {
+        state.reviews = DEFAULT_REVIEWS.slice();
+      }
     } catch (e) {
-      state.reviews = [];
+      state.reviews = DEFAULT_REVIEWS.slice();
     }
   }
 
