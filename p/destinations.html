@@ -72,6 +72,7 @@
         <button class="bc-chip-btn" data-cat="temple" type="button">Pilgrimage</button>
         <button class="bc-chip-btn" data-cat="heritage" type="button">Heritage</button>
         <button class="bc-chip-btn" data-cat="wildlife" type="button">Wildlife</button>
+        <button class="bc-chip-btn" data-cat="hospital" type="button">Hospitals</button>
         <button class="bc-chip-btn" data-cat="city" type="button">City &amp; Airport</button>
       </div>
       <div class="bc-search-box">
@@ -250,7 +251,7 @@
       var nm = String(r.name || "");
       if (!nm || existingNames[nm.toLowerCase()]) return;
       var c = String(r.cat || "").toLowerCase();
-      var catKey = c.indexOf("temple") !== -1 ? "temple" : (c.indexOf("heritage") !== -1 || c.indexOf("wildlife") !== -1) ? (c.indexOf("wildlife") !== -1 ? "wildlife" : "heritage") : "city";
+      var catKey = c.indexOf("hospital") !== -1 ? "hospital" : c.indexOf("temple") !== -1 ? "temple" : (c.indexOf("heritage") !== -1 || c.indexOf("wildlife") !== -1) ? (c.indexOf("wildlife") !== -1 ? "wildlife" : "heritage") : "city";
       window.BC_DATA.destinations.push({
         name: nm,
         km: Number(r.km || 15),
