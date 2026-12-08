@@ -212,7 +212,7 @@
     }
     list.innerHTML = state.vehicles.map(function (v) {
       var avail = v.available !== false;
-      var isVerified = /verified/i.test(String(v.badge || ""));
+      var isVerified = v.badge === true || /verified|true/i.test(String(v.badge || ""));
       return (
         '<div class="adm-card">' +
           '<div class="adm-card-top">' +
@@ -239,7 +239,7 @@
             '<input type="number" data-ve-seats="' + esc(v.id) + '" value="' + esc(v.seats || 4) + '" placeholder="Seats" />' +
             '<input type="number" step="0.1" data-ve-rating="' + esc(v.id) + '" value="' + esc(v.rating || 5.0) + '" placeholder="Rating" />' +
             '<input type="number" data-ve-trips="' + esc(v.id) + '" value="' + esc(v.trips || 0) + '" placeholder="Trips" />' +
-            '<input type="text" data-ve-badge="' + esc(v.id) + '" value="' + esc(v.badge || "") + '" placeholder="Badge" />' +
+            '<label style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;"><input type="checkbox" data-ve-badge="' + esc(v.id) + '"' + (isVerified ? " checked" : "") + ' /> Verified ✓</label>' +
             '<label style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;"><input type="checkbox" data-ve-ac="' + esc(v.id) + '"' + (v.has_ac !== false ? " checked" : "") + ' /> AC</label>' +
           '</div>' +
           '<div class="adm-actions">' +
@@ -506,7 +506,7 @@
 
       var vVer = t.getAttribute("data-v-verify");
       if (vVer) {
-        var nextBadge = t.getAttribute("data-v-verified") === "1" ? "" : "Verified";
+        var nextBadge = t.getAttribute("data-v-verified") !== "1";
         var res = await client.from("vehicles").update({ badge: nextBadge }).eq("id", vVer).select();
         if (res.error) return toast("Badge update failed: " + res.error.message, true);
         if (!res.data || !res.data.length) return toast("Supabase RLS blocked UPDATE on vehicles! Enable UPDATE policy in Supabase.", true);
@@ -538,7 +538,7 @@
           seats: Number(document.querySelector('[data-ve-seats="' + vSave + '"]').value || 4),
           rating: Number(document.querySelector('[data-ve-rating="' + vSave + '"]').value || 5.0),
           trips: Number(document.querySelector('[data-ve-trips="' + vSave + '"]').value || 0),
-          badge: document.querySelector('[data-ve-badge="' + vSave + '"]').value.trim(),
+          badge: document.querySelector('[data-ve-badge="' + vSave + '"]').checked,
           has_ac: document.querySelector('[data-ve-ac="' + vSave + '"]').checked
         };
         var res = await client.from("vehicles").update(payload).eq("id", vSave).select();
@@ -623,7 +623,7 @@
           available: true,
           rating: 5.0,
           trips: 0,
-          badge: document.getElementById("v-badge").value.trim()
+          badge: true
         };
         var res = await client.from("vehicles").insert([payload]).select();
         if (res.error) return toast("Add driver failed: " + res.error.message, true);
