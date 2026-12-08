@@ -616,9 +616,14 @@
         if (!client) return;
         var payload = {
           driver: document.getElementById("v-driver").value.trim(),
+          phone: (document.getElementById("v-phone") ? document.getElementById("v-phone").value.trim() : "") || "7597692374",
           model: document.getElementById("v-model").value.trim(),
+          year: new Date().getFullYear(),
           type: document.getElementById("v-type").value,
           seats: Number(document.getElementById("v-seats").value || 4),
+          base_km: 12,
+          ac_km: 14,
+          langs: "Hindi",
           has_ac: document.getElementById("v-ac").checked,
           available: true,
           rating: 5.0,

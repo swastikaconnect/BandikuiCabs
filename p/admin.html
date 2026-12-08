@@ -173,6 +173,7 @@
             <div class="adm-sec-head"><h2>Drivers &amp; Fleet Profiles</h2></div>
             <form class="adm-form-box" id="adm-add-vehicle">
               <input id="v-driver" type="text" placeholder="Driver Name *" required />
+              <input id="v-phone" type="tel" maxlength="13" placeholder="Driver Mobile *" required />
               <input id="v-model" type="text" placeholder="Car Model (e.g. Maruti Eeco) *" required />
               <select id="v-type">
                 <option value="other">Maruti Eeco / Van</option>
@@ -234,8 +235,8 @@
 
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="../assets/js/supabase-client.js?v=10.5"></script>
-  <script src="../assets/js/admin.js?v=10.5"></script>
+  <script src="../assets/js/supabase-client.js?v=11.4"></script>
+  <script src="../assets/js/admin.js?v=11.4"></script>
   <script>if (window.lucide) lucide.createIcons();</script>
 </body>
 </html>
