@@ -64,8 +64,12 @@
   <h1>Destinations &amp; Packages from Bandikui</h1>
   <p>Religious circuits, Rajasthan heritage forts, wildlife sanctuaries, and airport links synced live with our dispatch database.</p>
 </section>
-<section class="bc-section" style="padding-top:36px;">
+<section class="bc-section" style="padding-top:28px;">
   <div class="bc-container">
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;" id="dest-view-tabs">
+      <button type="button" class="bc-chip-btn active" data-dview="dest">Destinations</button>
+      <button type="button" class="bc-chip-btn" data-dview="routes">Route &amp; Village Pages (33+)</button>
+    </div>
     <div class="bc-filter-bar">
       <div class="bc-chips" id="dest-chips">
         <button class="bc-chip-btn active" data-cat="all" type="button">All Routes</button>
@@ -87,10 +91,6 @@
         <a id="dest-map-open" href="https://maps.google.com/?saddr=Bandikui+Railway+Station,+Rajasthan&daddr=Mehndipur+Balaji+Temple,+Rajasthan" target="_blank" rel="noopener noreferrer" style="font-size:13px;font-weight:700;color:#2563eb;text-decoration:underline;">Open in Google Maps &rarr;</a>
       </div>
       <iframe id="dest-map-frame" class="bc-map-embed" title="Bandikui Route Map" src="https://www.google.com/maps/embed?origin=mfe&pb=!1m5!4m4!4m1!2sBandikui+Railway+Station,+Rajasthan!4m1!2sMehndipur+Balaji+Temple,+Rajasthan" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-    </div>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;" id="dest-view-tabs">
-      <button type="button" class="bc-chip-btn active" data-dview="dest">Destinations</button>
-      <button type="button" class="bc-chip-btn" data-dview="routes">Route &amp; Village Pages (33+)</button>
     </div>
     <div class="bc-cards-3" id="dest-grid"></div>
     <div class="bc-cards-3" id="all-route-pages" style="display:none;"></div>
