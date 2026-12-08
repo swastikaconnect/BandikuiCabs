@@ -162,14 +162,16 @@
     grid.innerHTML = list.map(function(d){
       var c = (d.category || "").toLowerCase();
       var nLow = (d.name || "").toLowerCase();
-      var imgFile = d.img || "hero-cab.jpg";
+      var imgFile = d.img || "dest-village.jpg";
       if (!d.img) {
-        if (nLow.indexOf("balaji") !== -1 || nLow.indexOf("khatu") !== -1 || nLow.indexOf("mata") !== -1 || nLow.indexOf("ajmer") !== -1 || nLow.indexOf("pandupol") !== -1 || nLow.indexOf("mahavir") !== -1 || nLow.indexOf("kaila") !== -1 || c === "temple") imgFile = "dest-balaji.jpg";
+        if (nLow.indexOf("khatu") !== -1) imgFile = "dest-khatu.jpg";
+        else if (nLow.indexOf("salasar") !== -1) imgFile = "dest-salasar.jpg";
+        else if (nLow.indexOf("balaji") !== -1 || nLow.indexOf("mata") !== -1 || nLow.indexOf("ajmer") !== -1 || nLow.indexOf("pandupol") !== -1 || nLow.indexOf("mahavir") !== -1 || nLow.indexOf("kaila") !== -1 || c === "temple") imgFile = "dest-balaji.jpg";
         else if (nLow.indexOf("abhaneri") !== -1) imgFile = "dest-abhaneri.jpg";
         else if (nLow.indexOf("jaipur") !== -1 || nLow.indexOf("agra") !== -1) imgFile = "dest-jaipur.jpg";
         else if (nLow.indexOf("bhangarh") !== -1 || nLow.indexOf("sariska") !== -1 || nLow.indexOf("ranthambore") !== -1 || c === "wildlife" || c === "heritage") imgFile = "dest-safari.jpg";
-        else if (c === "hospital") imgFile = "fleet-sedan.jpg";
-        else if (nLow.indexOf("delhi") !== -1 || nLow.indexOf("airport") !== -1) imgFile = "fleet-suv.jpg";
+        else if (c === "hospital") imgFile = "dest-hospital.jpg";
+        else if (nLow.indexOf("delhi") !== -1 || nLow.indexOf("airport") !== -1) imgFile = "dest-airport.jpg";
       }
 
       var tripParam = c === "city" ? "oneway" : "sameday";
