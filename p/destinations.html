@@ -187,6 +187,8 @@
       var descText = d.desc || d.desc_text || "";
       var mapQ = d.mapQuery || (d.name + ", Rajasthan");
       var href = "book-cab.html?dest=" + encodeURIComponent(d.name) + "&km=" + encodeURIComponent(d.km || 0) + "&trip=" + tripParam;
+      var fallbackSlug = (d.name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      var routeLink = d.routeUrl || ("../routes/bandikui-to-" + fallbackSlug + "-taxi.html");
       return '<div class="bc-card" style="display:flex;flex-direction:column;justify-content:space-between;padding:18px;">' +
         '<div>' +
           '<div class="bc-fleet-photo" style="margin-bottom:14px;"><img src="../assets/img/' + imgFile + '" alt="' + esc(d.name) + '" loading="lazy" /></div>' +
@@ -198,7 +200,7 @@
         '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
           '<a class="bc-btn bc-btn-volt" href="' + href + '" style="flex:1;padding:10px 12px;font-size:13px;justify-content:center;">Book Cab &rarr;</a>' +
           '<button type="button" class="bc-btn bc-btn-outline" data-map-q="' + esc(mapQ) + '" data-map-name="' + esc(d.name) + '" data-map-km="' + esc(d.km) + '" style="padding:10px 12px;font-size:13px;">View Map</button>' +
-          (d.routeUrl ? '<a class="bc-btn bc-btn-outline" href="' + esc(d.routeUrl) + '" style="width:100%;padding:8px 12px;font-size:12.5px;justify-content:center;">View Route &amp; Info &rarr;</a>' : '') +
+          '<a class="bc-btn bc-btn-outline" href="' + esc(routeLink) + '" style="width:100%;padding:8px 12px;font-size:12.5px;justify-content:center;">View Route &amp; Info &rarr;</a>' +
         '</div>' +
       '</div>';
     }).join("");
