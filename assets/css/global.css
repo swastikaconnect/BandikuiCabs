@@ -2592,6 +2592,9 @@ body.bc-app-book #bc-pwa-banner {
   .bc-radar-hub { font-size: 10.5px; padding: 6px 10px; }
   .bc-radar-node { font-size: 10px; padding: 4px 8px; }
   .bc-slide { flex: 0 0 100%; }
+  .bc-photo-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 6px; scrollbar-width: none; -ms-overflow-style: none; }
+  .bc-photo-grid::-webkit-scrollbar { display: none; }
+  .bc-photo-card { flex: 0 0 82%; scroll-snap-align: start; min-height: 240px; }
   .bc-svg-route-wrap { padding: 14px; }
   #bc-wa-widget { bottom: 18px; right: 14px; }
   .bc-hud-1 { left: 8px; bottom: 8px; }
