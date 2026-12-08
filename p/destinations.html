@@ -88,27 +88,12 @@
       </div>
       <iframe id="dest-map-frame" class="bc-map-embed" title="Bandikui Route Map" src="https://www.google.com/maps/embed?origin=mfe&pb=!1m5!4m4!4m1!2sBandikui+Railway+Station,+Rajasthan!4m1!2sMehndipur+Balaji+Temple,+Rajasthan" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
     </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;" id="dest-view-tabs">
+      <button type="button" class="bc-chip-btn active" data-dview="dest">Destinations</button>
+      <button type="button" class="bc-chip-btn" data-dview="routes">Route &amp; Village Pages (33+)</button>
+    </div>
     <div class="bc-cards-3" id="dest-grid"></div>
-  </div>
-</section>
-<section class="bc-section" style="padding-top:12px;">
-  <div class="bc-container">
-    <div style="margin-bottom:16px;">
-      <span class="bc-eyebrow" style="background:#fefce8;color:#92400e;border-color:#fde047;">Local &amp; Outstation Route Pages</span>
-      <h2 style="font-size:clamp(22px,3vw,30px);margin-top:6px;">Bandikui to Nearby Villages, Temples &amp; Hotels</h2>
-      <p style="font-size:14px;color:#64748b;margin-top:4px;">Har route ka dedicated fare, Google Map aur direct booking page:</p>
-    </div>
-    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px;">
-      <div class="bc-chips" id="route-chips" style="display:flex;flex-wrap:wrap;gap:8px;flex:1;">
-        <button type="button" class="bc-chip-btn active" data-rcat="all">All (33+)</button>
-        <button type="button" class="bc-chip-btn" data-rcat="Temple">Temples</button>
-        <button type="button" class="bc-chip-btn" data-rcat="Nearby">Villages &amp; Towns</button>
-        <button type="button" class="bc-chip-btn" data-rcat="Heritage">Heritage &amp; Safari</button>
-        <button type="button" class="bc-chip-btn" data-rcat="City">City &amp; Hotels</button>
-      </div>
-      <input id="route-search" type="search" class="bc-soft-input" placeholder="Search village, mandir..." style="max-width:250px;" />
-    </div>
-    <div class="bc-cards-3" id="all-route-pages"></div>
+    <div class="bc-cards-3" id="all-route-pages" style="display:none;"></div>
   </div>
 </section>
 </main>
@@ -261,18 +246,14 @@
   else document.addEventListener("DOMContentLoaded", runPage);
 
   var routeGrid = document.getElementById("all-route-pages");
+  var destGridEl = document.getElementById("dest-grid");
+  var mainSearchEl = document.getElementById("dest-search");
   if (routeGrid) {
     var allRoutes = [];
-    var rCat = "all";
     var rQuery = "";
 
     function renderRoutes() {
       var items = allRoutes.filter(function (r) {
-        var c = String(r.cat || "");
-        if (rCat === "Temple" && c.indexOf("Temple") === -1) return false;
-        if (rCat === "Nearby" && c.indexOf("Nearby") === -1 && c.indexOf("District") === -1) return false;
-        if (rCat === "Heritage" && c.indexOf("Heritage") === -1 && c.indexOf("Wildlife") === -1) return false;
-        if (rCat === "City" && c.indexOf("City") === -1 && c.indexOf("Outstation") === -1 && c.indexOf("Hotels") === -1) return false;
         if (rQuery && (r.name + " " + r.cat + " " + (r.keywords || "")).toLowerCase().indexOf(rQuery) === -1) return false;
         return true;
       });
@@ -299,17 +280,18 @@
       }).join("");
     }
 
-    document.querySelectorAll("#route-chips .bc-chip-btn").forEach(function (b) {
+    document.querySelectorAll("#dest-view-tabs .bc-chip-btn").forEach(function (b) {
       b.addEventListener("click", function () {
-        rCat = b.getAttribute("data-rcat");
-        document.querySelectorAll("#route-chips .bc-chip-btn").forEach(function (x) { x.classList.toggle("active", x === b); });
-        renderRoutes();
+        var view = b.getAttribute("data-dview");
+        document.querySelectorAll("#dest-view-tabs .bc-chip-btn").forEach(function (x) { x.classList.toggle("active", x === b); });
+        if (destGridEl) destGridEl.style.display = view === "dest" ? "" : "none";
+        routeGrid.style.display = view === "routes" ? "" : "none";
       });
     });
-    var rSearch = document.getElementById("route-search");
-    if (rSearch) {
-      rSearch.addEventListener("input", function () {
-        rQuery = rSearch.value.trim().toLowerCase();
+
+    if (mainSearchEl) {
+      mainSearchEl.addEventListener("input", function () {
+        rQuery = mainSearchEl.value.trim().toLowerCase();
         renderRoutes();
       });
     }
