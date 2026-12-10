@@ -1,7 +1,7 @@
 (function () {
   var DATA = window.BC_DATA || {};
   var sb = window.BC_SB || null;
-  var WA_NUMBER = DATA.whatsapp || "917597692374";
+  var WA_NUMBER = DATA.whatsapp || "918094006019";
 
   function escapeHtml(str) {
     return String(str == null ? "" : str)
@@ -759,13 +759,13 @@
       '<div id="bc-teaser">' +
         '<button id="bc-teaser-close" aria-label="Close hint">&#10005;</button>' +
         '<div id="bc-teaser-avatar">WA</div>' +
-        '<div><p id="bc-teaser-text">Ask about fare, AC or timing &mdash; WhatsApp Text / WA Call</p><div class="bc-teaser-sub" id="bc-teaser-sub">24/7 Dispatch: +91 75976 92374</div></div>' +
+        '<div><p id="bc-teaser-text">Ask about fare, AC or timing &mdash; WhatsApp Text / WA Call</p><div class="bc-teaser-sub" id="bc-teaser-sub">24/7 Dispatch: +91 80940 06019</div></div>' +
       '</div>' +
       '<div id="bc-wa-card" role="dialog" aria-label="BandikuiCabs WhatsApp Assistant">' +
         '<div id="bc-wa-card-head">' +
           '<button id="bc-wa-close" aria-label="Close">&#10005;</button>' +
           '<div id="bc-head-avatar">BC</div>' +
-          '<div><div style="font-weight:800;font-size:15px;">BandikuiCabs WhatsApp</div><div style="font-size:11px;opacity:.92;" id="bc-wa-subhead">Text or WA Call &bull; +91 75976 92374</div></div>' +
+          '<div><div style="font-weight:800;font-size:15px;">BandikuiCabs WhatsApp</div><div style="font-size:11px;opacity:.92;" id="bc-wa-subhead">Text or WA Call &bull; +91 80940 06019</div></div>' +
         '</div>' +
         '<div id="bc-lang-select">' +
           '<p style="text-align:center;font-size:13px;font-weight:700;color:#0d1321;">Choose language / \u092d\u093e\u0937\u093e \u091a\u0941\u0928\u0947\u0902</p>' +
@@ -1114,7 +1114,7 @@
   function initRotateTextHeader() {
     var navWa = document.querySelector(".bc-nav-wa");
     if (navWa && !navWa.hasAttribute("data-rotate-text")) {
-      navWa.setAttribute("data-rotate-text", "WhatsApp +91 75976 92374|10-Min Station Pickup|0% Surge \u2022 Instant Book");
+      navWa.setAttribute("data-rotate-text", "WhatsApp +91 80940 06019|10-Min Station Pickup|0% Surge \u2022 Instant Book");
     }
     var targets = document.querySelectorAll("[data-rotate-text]");
     if (!targets.length || prefersReducedMotion()) return;
