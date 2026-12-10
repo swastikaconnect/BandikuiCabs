@@ -1921,4 +1921,11 @@
   } else {
     bootAnimmaster();
   }
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      var swPath = location.pathname.indexOf("/p/") !== -1 || location.pathname.indexOf("/posts/") !== -1 || location.pathname.indexOf("/routes/") !== -1 ? "../sw.js" : "./sw.js";
+      navigator.serviceWorker.register(swPath).catch(function () {});
+    });
+  }
 })();
