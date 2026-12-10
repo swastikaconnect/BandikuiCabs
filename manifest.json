@@ -1,6 +1,6 @@
 {
   "id": "/BandikuiCabs/",
-  "name": "BandikuiCabs — Smart Cab & Taxi Booking",
+  "name": "BandikuiCabs \u2014 Smart Cab & Taxi Booking",
   "short_name": "BandikuiCabs",
   "description": "Book verified Bandikui Railway Station cabs for Mehndipur Balaji, Abhaneri, Jaipur Airport, hospitals & local rides with zero surge.",
   "start_url": "./index.html",
@@ -9,7 +9,10 @@
   "orientation": "portrait-primary",
   "background_color": "#ffffff",
   "theme_color": "#ffffff",
-  "categories": ["travel", "navigation"],
+  "categories": [
+    "travel",
+    "navigation"
+  ],
   "prefer_related_applications": false,
   "icons": [
     {
@@ -34,14 +37,14 @@
   "screenshots": [
     {
       "src": "assets/img/hero-cab.jpg",
-      "sizes": "1280x720",
+      "sizes": "1280x714",
       "type": "image/jpeg",
       "form_factor": "wide",
       "label": "BandikuiCabs Instant Station Cab Booking"
     },
     {
       "src": "assets/img/dest-balaji.jpg",
-      "sizes": "1280x720",
+      "sizes": "960x536",
       "type": "image/jpeg",
       "label": "Mehndipur Balaji & Rajasthan Darshan Cabs"
     }
