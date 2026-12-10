@@ -27,7 +27,10 @@
   <header class="trk-topbar">
     <a href="../index.html" class="bc-btn bc-btn-outline" style="padding:8px 14px;border-radius:9999px;font-size:13px;">&larr; Home</a>
     <strong style="font-size:16px;">Track Your Ride</strong>
-    <a href="book-cab.html" class="bc-btn bc-btn-volt" style="padding:8px 14px;border-radius:9999px;font-size:13px;">Book Cab</a>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button type="button" id="trk-refresh-btn" class="bc-btn bc-btn-outline" title="Refresh Status" aria-label="Refresh Status" style="padding:8px 11px;border-radius:9999px;font-size:14px;line-height:1;">&#8635;</button>
+      <a href="book-cab.html" class="bc-btn bc-btn-volt" style="padding:8px 14px;border-radius:9999px;font-size:13px;">Book Cab</a>
+    </div>
   </header>
 
   <main class="trk-wrap">
@@ -102,6 +105,14 @@
         e.preventDefault();
         lookup((inp.value || "").replace(/\D/g, "").slice(-10));
       });
+
+      var refBtn = document.getElementById("trk-refresh-btn");
+      if (refBtn) {
+        refBtn.addEventListener("click", function () {
+          var d = (inp.value || "").replace(/\D/g, "").slice(-10);
+          if (d.length === 10) lookup(d);
+        });
+      }
 
       try {
         var saved = (localStorage.getItem("bc_last_phone") || "").replace(/\D/g, "").slice(-10);
