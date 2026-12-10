@@ -57,11 +57,11 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
                 if (request.isForMainFrame()) {
-                    view.loadUrl("file:///android_asset/offline.html");
+                    view.loadUrl("file:///android_asset/www/index.html");
                 }
             }
         });
-        webView.loadUrl(HOME_URL);
+        webView.loadUrl(isOnline() ? HOME_URL : "file:///android_asset/www/index.html");
     }
 
     @Override
