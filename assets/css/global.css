@@ -2630,3 +2630,63 @@ body.bc-app-book #bc-pwa-banner {
   .bc-hero-trust-pills { gap: 5px; }
   .bc-glass-pill { padding: 5px 8px; font-size: 10.5px; gap: 4px; }
 }
+
+
+/* Mobile Bottom Navigation Menu */
+.bc-mobile-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-bottom: 72px;
+  }
+
+  .bc-mobile-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    height: 64px;
+    padding: 4px 8px calc(4px + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.06);
+  }
+
+  .bc-bottom-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    flex: 1;
+    height: 100%;
+    text-decoration: none;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 10px;
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .bc-bottom-item svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .bc-bottom-item.active {
+    color: #0f172a;
+    font-weight: 700;
+  }
+
+  .bc-bottom-item.bc-bottom-wa {
+    color: #16a34a;
+  }
+}
