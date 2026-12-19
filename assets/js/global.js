@@ -2161,10 +2161,12 @@
         var fallbackSlug = SLUG_MAP[nLow] || (d.name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
         var routeRaw = d.routeUrl ? d.routeUrl.replace(/^\.\.\//, "") : ("routes/bandikui-to-" + fallbackSlug + "-taxi.html");
         var routeLink = /^https?:/i.test(routeRaw) ? routeRaw : (ROOT + routeRaw);
-        var eager = idx < 4 ? ' fetchpriority="high"' : ' loading="lazy"';
+        var eager = idx < 6 ? ' fetchpriority="high"' : '';
+        var imgSrc = (ROOT + 'assets/img/' + imgFile).replace(/\/p\/assets\//g, '/assets/');
+        routeLink = routeLink.replace(/\/p\/routes\//g, '/routes/').replace(/\/p\/p\//g, '/p/');
         return '<div class="bc-card" style="display:flex;flex-direction:column;justify-content:space-between;padding:18px;">' +
           '<div>' +
-            '<div class="bc-fleet-photo" style="margin-bottom:14px;"><img src="' + ROOT + 'assets/img/' + imgFile + '" alt="' + escapeHtml(d.name) + '"' + eager + ' onerror="if(!this.dataset.retried){this.dataset.retried=1;this.src=this.src.split(\'?\')[0]+\'?r=1\';}" /></div>' +
+            '<div class="bc-fleet-photo" style="margin-bottom:14px;"><img src="' + imgSrc + '" alt="' + escapeHtml(d.name) + '"' + eager + ' onerror="if(!this.dataset.retried){this.dataset.retried=1;this.src=this.src.split(\'?\')[0]+\'?r=1\';}" /></div>' +
             '<span class="bc-tag bc-tag-link">' + escapeHtml(tagText) + '</span>' +
             '<h3>' + escapeHtml(d.name) + '</h3>' +
             '<div style="font-size:13px;font-weight:700;color:#16a34a;margin:6px 0 10px;">' + escapeHtml(d.km) + ' km' + (d.duration ? ' &bull; ' + escapeHtml(d.duration) : '') + ' &bull; Round Trip Rs.' + roundEst.toLocaleString("en-IN") + ' &bull; 1-Way Rs.' + oneWayEst.toLocaleString("en-IN") + '</div>' +
@@ -2481,8 +2483,9 @@
     }
 
     // Normalize all relative URLs on the shell (header, drawer, main, footer, bottom nav)
-    // before any history.pushState changes window.location.pathname.
-    resolveRelativeUrls(document.body, window.location.href);
+    // using document.baseURI so <base> (e.g. on 404.html) is respected before pushState.
+    var shellBase = document.baseURI || window.location.href;
+    resolveRelativeUrls(document.body, shellBase);
 
     function isNoFooterPath(pathname) {
       return /\/(track|destinations)|\/routes\/|\/p\/bandikui-to-/i.test(pathname || "");
@@ -2491,7 +2494,7 @@
     // Store initial view in DOM cache
     var initialMain = document.querySelector("main");
     var initialHero = document.querySelector("body > .bc-page-hero");
-    if (initialHero) resolveRelativeUrls(initialHero, window.location.href);
+    if (initialHero) resolveRelativeUrls(initialHero, shellBase);
     if (initialMain) {
       viewCache[cacheKey(window.location.href)] = {
         main: initialMain,
