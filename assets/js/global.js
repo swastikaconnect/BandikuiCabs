@@ -2304,9 +2304,8 @@
     document.body.classList.add("bc-has-bottom-nav");
     var nav = document.querySelector(".bc-mobile-bottom-nav");
     if (!nav) {
+      var ROOT = getSiteRoot();
       var p = (location.pathname || "").toLowerCase();
-      var inSubdir = p.indexOf("/p/") !== -1 || p.indexOf("/posts/") !== -1 || p.indexOf("/routes/") !== -1;
-      var prefix = inSubdir ? "../" : "";
       var isDest = p.indexOf("destinations") !== -1 || p.indexOf("/routes/") !== -1;
       var isTrack = p.indexOf("track") !== -1;
       var isSupport = p.indexOf("support") !== -1 || p.indexOf("contact") !== -1;
@@ -2316,11 +2315,11 @@
       nav.className = "bc-mobile-bottom-nav";
       nav.setAttribute("aria-label", "Mobile bottom navigation");
       nav.innerHTML =
-        '<a class="bc-bottom-item' + (isHome ? " active" : "") + '" href="' + prefix + 'index.html"><i data-lucide="home"></i><span>Home</span></a>' +
-        '<a class="bc-bottom-item" href="' + prefix + 'p/book-cab.html"><i data-lucide="car"></i><span>Book</span></a>' +
-        '<a class="bc-bottom-item' + (isTrack ? " active" : "") + '" href="' + prefix + 'p/track.html"><i data-lucide="map-pin"></i><span>Track</span></a>' +
-        '<a class="bc-bottom-item' + (isDest ? " active" : "") + '" href="' + prefix + 'p/destinations.html"><i data-lucide="compass"></i><span>Routes</span></a>' +
-        '<a class="bc-bottom-item bc-bottom-support' + (isSupport ? " active" : "") + '" href="' + prefix + 'p/support.html"><i data-lucide="life-buoy"></i><span>Support</span></a>';
+        '<a class="bc-bottom-item' + (isHome ? " active" : "") + '" href="' + ROOT + 'index.html"><i data-lucide="home"></i><span>Home</span></a>' +
+        '<a class="bc-bottom-item" href="' + ROOT + 'p/book-cab.html"><i data-lucide="car"></i><span>Book</span></a>' +
+        '<a class="bc-bottom-item' + (isTrack ? " active" : "") + '" href="' + ROOT + 'p/track.html"><i data-lucide="map-pin"></i><span>Track</span></a>' +
+        '<a class="bc-bottom-item' + (isDest ? " active" : "") + '" href="' + ROOT + 'p/destinations.html"><i data-lucide="compass"></i><span>Routes</span></a>' +
+        '<a class="bc-bottom-item bc-bottom-support' + (isSupport ? " active" : "") + '" href="' + ROOT + 'p/support.html"><i data-lucide="life-buoy"></i><span>Support</span></a>';
       document.body.appendChild(nav);
       if (typeof lucide !== "undefined") lucide.createIcons();
     }
@@ -2405,10 +2404,13 @@
       if (window.BC_ANIM_REFRESH) window.BC_ANIM_REFRESH();
     }
 
+    // Normalize all relative URLs on the shell (header, drawer, main, footer, bottom nav)
+    // before any history.pushState changes window.location.pathname.
+    resolveRelativeUrls(document.body, window.location.href);
+
     // Store initial view in DOM cache
     var initialMain = document.querySelector("main");
     if (initialMain) {
-      resolveRelativeUrls(initialMain, window.location.href);
       viewCache[cacheKey(window.location.href)] = {
         main: initialMain,
         title: document.title,
