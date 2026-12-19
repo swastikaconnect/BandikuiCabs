@@ -2646,6 +2646,15 @@ body.bc-app-book #bc-pwa-banner {
     bottom: 78px;
   }
 
+  body.bc-has-bottom-nav #bc-wa-fab {
+    display: none;
+  }
+
+  body.bc-has-bottom-nav #bc-wa-card,
+  body.bc-has-bottom-nav #bc-teaser {
+    bottom: 0;
+  }
+
   body.bc-has-bottom-nav #bc-pwa-banner {
     bottom: 78px !important;
   }
@@ -2697,5 +2706,10 @@ body.bc-app-book #bc-pwa-banner {
 
   .bc-bottom-item.bc-bottom-wa {
     color: #16a34a;
+  }
+
+  .bc-bottom-item.bc-bottom-wa.active {
+    color: #15803d;
+    background: rgba(22, 163, 74, 0.14);
   }
 }
