@@ -2484,6 +2484,10 @@
     // before any history.pushState changes window.location.pathname.
     resolveRelativeUrls(document.body, window.location.href);
 
+    function isNoFooterPath(pathname) {
+      return /\/(track|destinations)|\/routes\/|\/p\/bandikui-to-/i.test(pathname || "");
+    }
+
     // Store initial view in DOM cache
     var initialMain = document.querySelector("main");
     var initialHero = document.querySelector("body > .bc-page-hero");
@@ -2494,7 +2498,8 @@
         hero: initialHero || null,
         title: document.title,
         isSupport: document.body.classList.contains("bc-support-page"),
-        isTrack: document.body.classList.contains("trk-body")
+        isTrack: document.body.classList.contains("trk-body"),
+        noFooter: isNoFooterPath(window.location.pathname)
       };
     }
 
@@ -2517,6 +2522,7 @@
       document.title = entry.title || document.title;
       document.body.classList.toggle("bc-support-page", Boolean(entry.isSupport));
       document.body.classList.toggle("trk-body", Boolean(entry.isTrack));
+      document.body.classList.toggle("bc-no-footer", Boolean(entry.noFooter));
       if (push) history.pushState({ bcPjax: true }, "", url.href);
       syncActiveNav(url);
       var targetY = scrollCache[cacheKey(url.href)] || 0;
@@ -2566,7 +2572,8 @@
           hero: heroNode,
           title: doc.title || document.title,
           isSupport: doc.body && doc.body.classList.contains("bc-support-page"),
-          isTrack: doc.body && doc.body.classList.contains("trk-body")
+          isTrack: doc.body && doc.body.classList.contains("trk-body"),
+          noFooter: isNoFooterPath(url.pathname)
         };
         viewCache[key] = entry;
         applyView(entry, url, push);
@@ -2617,6 +2624,9 @@
   }
 
   function initAllPages() {
+    if (/\/(track|destinations)|\/routes\/|\/p\/bandikui-to-/i.test(window.location.pathname || "")) {
+      document.body.classList.add("bc-no-footer");
+    }
     initTrackPage();
     initDestinationsPage();
     initSupportPage();
