@@ -1,4 +1,4 @@
-const CACHE_NAME = "bandikuicabs-v28";
+const CACHE_NAME = "bandikuicabs-v29";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -47,7 +47,7 @@ self.addEventListener("fetch", (event) => {
   const reqUrl = new URL(event.request.url);
   if (reqUrl.origin !== self.location.origin) return;
 
-  // Stale-while-revalidate for local images
+  // Cache-first with background refresh for local images (no artificial error response)
   if (reqUrl.pathname.indexOf("/assets/img/") !== -1) {
     event.respondWith(
       caches.open(CACHE_NAME).then((cache) =>
@@ -55,7 +55,7 @@ self.addEventListener("fetch", (event) => {
           const net = fetch(event.request).then((res) => {
             if (res && res.status === 200) cache.put(event.request, res.clone());
             return res;
-          }).catch(() => cached || Response.error());
+          });
           return cached || net;
         })
       )
