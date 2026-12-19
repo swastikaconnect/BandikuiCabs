@@ -750,8 +750,12 @@
     return Boolean((document.body && document.body.classList.contains("bc-app-book")) || /\/book-cab(?:\.html)?$/i.test(window.location.pathname || ""));
   }
 
-  // Floating Bilingual WhatsApp Concierge Widget v2 (hidden during focused booking flow)
-  if (!isBookingAppPage() && !document.getElementById("bc-wa-widget")) {
+  function isSupportPage() {
+    return Boolean((document.body && document.body.classList.contains("bc-support-page")) || /\/support(?:\.html)?$/i.test(window.location.pathname || ""));
+  }
+
+  // Floating Bilingual WhatsApp Concierge Widget v2 (hidden during focused booking flow and dedicated support page)
+  if (!isBookingAppPage() && !isSupportPage() && !document.getElementById("bc-wa-widget")) {
     var waSvg = '<svg viewBox="0 0 32 32"><path fill="#fff" d="M16.001 3C9.373 3 4 8.373 4 15c0 2.386.702 4.61 1.912 6.474L4 29l7.727-1.876A11.94 11.94 0 0 0 16.001 27C22.628 27 28 21.627 28 15S22.628 3 16.001 3Zm6.995 16.478c-.29.816-1.44 1.5-2.354 1.696-.626.132-1.443.238-4.195-.9-3.523-1.457-5.79-5.036-5.966-5.269-.171-.234-1.44-1.914-1.44-3.653 0-1.738.913-2.593 1.238-2.95.29-.318.63-.397.842-.397.211 0 .422.002.607.011.195.01.457-.074.715.545.29.699.983 2.412 1.069 2.587.086.176.144.381.029.615-.115.234-.172.38-.343.585-.171.205-.36.457-.514.615-.171.176-.35.367-.15.72.2.352.887 1.464 1.905 2.372 1.309 1.167 2.412 1.529 2.766 1.7.354.176.56.147.769-.088.211-.234.9-1.05 1.14-1.41.24-.36.48-.3.81-.18.33.117 2.096.988 2.457 1.167.36.176.6.264.688.41.086.147.086.85-.204 1.667Z"/></svg>';
     var widget = document.createElement("div");
     widget.id = "bc-wa-widget";
@@ -1916,6 +1920,113 @@
     }
   }
 
+  function initSupportPage() {
+    var desk = document.getElementById("bc-support-desk");
+    if (!desk) return;
+
+    var sLang = "en";
+    var sBookType = "Instant (10 Min)";
+
+    function applySupportLang(selected) {
+      sLang = selected;
+      var hi = sLang === "hi";
+      document.getElementById("bc-st-fare").textContent = hi ? "\u0915\u093f\u0930\u093e\u092f\u093e" : "Check Fare";
+      document.getElementById("bc-st-chat").textContent = hi ? "\u091a\u0948\u091f" : "Chat";
+      document.getElementById("bc-st-book").textContent = hi ? "\u0915\u0948\u092c \u092c\u0941\u0915" : "Quick Book";
+      document.getElementById("bc-sb-fare").textContent = hi ? "WhatsApp \u092a\u0930 \u0915\u093f\u0930\u093e\u092f\u093e \u092a\u0942\u091b\u0947\u0902" : "Get Fare on WhatsApp";
+      document.getElementById("bc-sb-chat").textContent = hi ? "WhatsApp \u092a\u0930 \u092d\u0947\u091c\u0947\u0902" : "Send on WhatsApp";
+      document.getElementById("bc-sb-book").textContent = hi ? "WhatsApp \u092a\u0930 \u092c\u0941\u0915\u093f\u0902\u0917 \u092d\u0947\u091c\u0947\u0902" : "Send Request on WhatsApp";
+      desk.querySelectorAll("[data-s-lang]").forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-s-lang") === sLang);
+      });
+    }
+
+    desk.querySelectorAll("[data-s-lang]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        applySupportLang(b.getAttribute("data-s-lang"));
+      });
+    });
+
+    var sTabs = desk.querySelectorAll("[data-s-pane]");
+    sTabs.forEach(function (t) {
+      t.addEventListener("click", function () {
+        sTabs.forEach(function (x) { x.classList.remove("active"); });
+        t.classList.add("active");
+        var pane = t.getAttribute("data-s-pane");
+        document.getElementById("bc-sp-fare").style.display = pane === "fare" ? "block" : "none";
+        document.getElementById("bc-sp-chat").style.display = pane === "chat" ? "block" : "none";
+        document.getElementById("bc-sp-book").style.display = pane === "book" ? "block" : "none";
+      });
+    });
+
+    var swFrom = document.getElementById("bc-sw-from");
+    var swTo = document.getElementById("bc-sw-to");
+    var swPick = document.getElementById("bc-sw-pick");
+    var swDrop = document.getElementById("bc-sw-drop");
+    if (swPick && !swPick.value) swPick.value = DEFAULT_PICKUP;
+    if (swFrom && swPick) swFrom.addEventListener("input", function () { swPick.value = swFrom.value; });
+    if (swTo && swDrop) swTo.addEventListener("input", function () { swDrop.value = swTo.value; });
+
+    desk.querySelectorAll("[data-s-route]").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        var parts = chip.getAttribute("data-s-route").split("|");
+        if (parts.length === 2) {
+          swFrom.value = parts[0];
+          swTo.value = parts[1];
+          swPick.value = parts[0];
+          swDrop.value = parts[1];
+        }
+      });
+    });
+
+    desk.querySelectorAll("#bc-sw-chat-chips [data-sq-en]").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        var q = chip.getAttribute(sLang === "hi" ? "data-sq-hi" : "data-sq-en");
+        var box = document.getElementById("bc-sw-chat-msg");
+        box.value = q;
+        box.focus();
+      });
+    });
+
+    desk.querySelectorAll("[data-sw-btype]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        sBookType = btn.getAttribute("data-sw-btype");
+        desk.querySelectorAll("[data-sw-btype]").forEach(function (b) { b.classList.toggle("active", b === btn); });
+        document.getElementById("bc-sw-sched-row").style.display = sBookType === "Scheduled" ? "grid" : "none";
+      });
+    });
+
+    document.getElementById("bc-sw-fare-go").addEventListener("click", function () {
+      var from = (swFrom.value || "Bandikui").trim();
+      var to = swTo.value.trim();
+      if (!to) { alert(sLang === "hi" ? "\u0915\u0943\u092a\u092f\u093e \u0917\u0902\u0924\u0935\u094d\u092f \u0938\u094d\u0925\u093e\u0928 \u0932\u093f\u0916\u0947\u0902\u0964" : "Please enter a destination."); return; }
+      var msg = sLang === "hi"
+        ? "\u0928\u092e\u0938\u094d\u0924\u0947 BandikuiCabs! " + from + " \u0938\u0947 " + to + " \u0915\u093e \u0915\u093f\u0930\u093e\u092f\u093e \u0915\u093f\u0924\u0928\u093e \u0939\u094b\u0917\u093e?"
+        : "Namaste BandikuiCabs! What is the cab fare from " + from + " to " + to + "?";
+      window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
+    });
+
+    document.getElementById("bc-sw-chat-go").addEventListener("click", function () {
+      var typed = document.getElementById("bc-sw-chat-msg").value.trim();
+      var msg = typed
+        ? ("Namaste BandikuiCabs! " + typed)
+        : (sLang === "hi" ? "\u0928\u092e\u0938\u094d\u0924\u0947 BandikuiCabs! \u092e\u0941\u091d\u0947 \u0915\u0948\u092c \u0915\u093f\u0930\u093e\u092f\u0947 \u0914\u0930 \u0938\u092e\u092f \u0915\u0940 \u091c\u093e\u0928\u0915\u093e\u0930\u0940 \u091a\u093e\u0939\u093f\u090f\u0964" : "Namaste BandikuiCabs! I'd like details about fare, AC and pickup timing.");
+      window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
+    });
+
+    document.getElementById("bc-sw-book-go").addEventListener("click", function () {
+      var name = document.getElementById("bc-sw-name").value.trim();
+      var pick = swPick.value.trim();
+      var drop = swDrop.value.trim();
+      var cab = document.getElementById("bc-sw-cab").value;
+      var dVal = document.getElementById("bc-sw-date").value;
+      var tVal = document.getElementById("bc-sw-time").value;
+      if (!name || !pick || !drop) { alert(sLang === "hi" ? "\u0915\u0943\u092a\u092f\u093e \u0938\u092d\u0940 \u091c\u093e\u0928\u0915\u093e\u0930\u0940 \u092d\u0930\u0947\u0902\u0964" : "Please enter name, pickup and drop."); return; }
+      var msg = "Namaste BandikuiCabs! Quick Cab Booking:\nName: " + name + "\nType: " + sBookType + (sBookType === "Scheduled" ? ("\nDate/Time: " + (dVal || "-") + " " + (tVal || "-")) : "") + "\nPickup: " + pick + "\nDrop: " + drop + "\nCab: " + cab;
+      window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
+    });
+  }
+
   function initMobileBottomNav() {
     if (isBookingAppPage() || !document.body) return;
     document.body.classList.add("bc-has-bottom-nav");
@@ -1926,7 +2037,8 @@
       var prefix = inSubdir ? "../" : "";
       var isDest = p.indexOf("destinations") !== -1 || p.indexOf("/routes/") !== -1;
       var isTrack = p.indexOf("track") !== -1;
-      var isHome = !isDest && !isTrack && (p.endsWith("/") || p.endsWith("/index.html") || p.indexOf("/p/") === -1);
+      var isSupport = p.indexOf("support") !== -1 || p.indexOf("contact") !== -1;
+      var isHome = !isDest && !isTrack && !isSupport && (p.endsWith("/") || p.endsWith("/index.html") || p.indexOf("/p/") === -1);
 
       nav = document.createElement("nav");
       nav.className = "bc-mobile-bottom-nav";
@@ -1936,34 +2048,20 @@
         '<a class="bc-bottom-item" href="' + prefix + 'p/book-cab.html"><i data-lucide="car"></i><span>Book</span></a>' +
         '<a class="bc-bottom-item' + (isTrack ? " active" : "") + '" href="' + prefix + 'p/book-cab.html#track"><i data-lucide="map-pin"></i><span>Track</span></a>' +
         '<a class="bc-bottom-item' + (isDest ? " active" : "") + '" href="' + prefix + 'p/destinations.html"><i data-lucide="compass"></i><span>Routes</span></a>' +
-        '<a class="bc-bottom-item bc-bottom-wa" href="https://wa.me/918094006019?text=Namaste%20BandikuiCabs%21%20Mujhe%20cab%20book%20karni%20hai." target="_blank" rel="noopener noreferrer"><i data-lucide="message-circle"></i><span>WhatsApp</span></a>';
+        '<a class="bc-bottom-item bc-bottom-support' + (isSupport ? " active" : "") + '" href="' + prefix + 'p/support.html"><i data-lucide="life-buoy"></i><span>Support</span></a>';
       document.body.appendChild(nav);
       if (typeof lucide !== "undefined") lucide.createIcons();
-    }
-
-    var bottomWa = nav.querySelector(".bc-bottom-wa");
-    var waWidget = document.getElementById("bc-wa-widget");
-    if (bottomWa && waWidget) {
-      bottomWa.addEventListener("click", function (e) {
-        e.preventDefault();
-        var isOpen = waWidget.classList.toggle("bc-open");
-        bottomWa.classList.toggle("active", isOpen);
-      });
-      var waClose = document.getElementById("bc-wa-close");
-      if (waClose) {
-        waClose.addEventListener("click", function () {
-          bottomWa.classList.remove("active");
-        });
-      }
     }
   }
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () {
+      initSupportPage();
       initMobileBottomNav();
       bootAnimmaster();
     });
   } else {
+    initSupportPage();
     initMobileBottomNav();
     bootAnimmaster();
   }

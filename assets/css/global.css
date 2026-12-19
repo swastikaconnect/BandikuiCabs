@@ -2644,18 +2644,7 @@ body.bc-app-book #bc-pwa-banner {
   }
 
   body.bc-has-bottom-nav #bc-wa-widget {
-    bottom: 78px;
-  }
-
-  body.bc-has-bottom-nav #bc-wa-fab,
-  body.bc-has-bottom-nav #bc-teaser {
     display: none !important;
-  }
-
-  body.bc-has-bottom-nav #bc-wa-card {
-    bottom: 0;
-    width: min(320px, calc(100vw - 24px));
-    max-height: calc(100vh - 150px);
   }
 
   body.bc-has-bottom-nav #bc-pwa-banner {
@@ -2707,12 +2696,124 @@ body.bc-app-book #bc-pwa-banner {
     font-weight: 700;
   }
 
-  .bc-bottom-item.bc-bottom-wa {
+  .bc-bottom-item.bc-bottom-support {
     color: #16a34a;
   }
 
-  .bc-bottom-item.bc-bottom-wa.active {
+  .bc-bottom-item.bc-bottom-support.active {
     color: #15803d;
     background: rgba(22, 163, 74, 0.14);
   }
+}
+
+/* Dedicated Support & WhatsApp Desk Page */
+body.bc-support-page #bc-wa-widget {
+  display: none !important;
+}
+
+.bc-support-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--sh-md);
+}
+
+.bc-support-head {
+  background: var(--emerald);
+  color: #ffffff;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.bc-support-head-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bc-support-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--emerald);
+  font-weight: 800;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bc-support-head h2 {
+  font-size: 16px;
+  font-weight: 800;
+  margin: 0;
+  color: #ffffff;
+}
+
+.bc-support-head p {
+  font-size: 12px;
+  margin: 2px 0 0;
+  opacity: 0.92;
+  color: #ffffff;
+}
+
+.bc-support-lang {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 3px;
+  border-radius: 9999px;
+  gap: 4px;
+}
+
+.bc-support-lang button {
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  cursor: pointer;
+}
+
+.bc-support-lang button.active {
+  background: #ffffff;
+  color: var(--emerald);
+}
+
+.bc-support-tabs {
+  display: flex;
+  background: var(--bg-canvas);
+  padding: 4px;
+  margin: 14px 16px 0;
+  border-radius: 12px;
+  gap: 4px;
+}
+
+.bc-support-tabs button {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 10px 8px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--txt-3);
+  cursor: pointer;
+}
+
+.bc-support-tabs button.active {
+  background: var(--emerald);
+  color: #ffffff;
+}
+
+.bc-support-body {
+  padding: 16px;
 }

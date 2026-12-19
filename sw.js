@@ -1,4 +1,4 @@
-const CACHE_NAME = "bandikuicabs-v16";
+const CACHE_NAME = "bandikuicabs-v17";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -9,7 +9,8 @@ const CORE_ASSETS = [
   "./p/book-cab.html",
   "./p/track.html",
   "./p/drivers.html",
-  "./p/destinations.html"
+  "./p/destinations.html",
+  "./p/support.html"
 ];
 
 self.addEventListener("install", (event) => {
