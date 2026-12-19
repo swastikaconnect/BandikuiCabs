@@ -13,6 +13,26 @@
     "travel",
     "navigation"
   ],
+  "shortcuts": [
+    {
+      "name": "Book Cab",
+      "short_name": "Book",
+      "url": "./p/book-cab.html",
+      "icons": [{ "src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Track Ride",
+      "short_name": "Track",
+      "url": "./p/track.html",
+      "icons": [{ "src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "24/7 Support",
+      "short_name": "Support",
+      "url": "./p/support.html",
+      "icons": [{ "src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ],
   "prefer_related_applications": false,
   "icons": [
     {
