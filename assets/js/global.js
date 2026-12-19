@@ -1757,10 +1757,55 @@
   function isPjaxShellUrl(url) {
     if (!url || url.origin !== window.location.origin) return false;
     var p = (url.pathname || "").toLowerCase();
-    if (/\/book-cab(?:\.html)?$/i.test(p)) return false;
+    if (/\/p\/(book-cab|book|admin|drivers|blog|delete-account)(?:\.html)?$/i.test(p)) return false;
     return p === "/" || p.endsWith("/index.html") || p.endsWith("/bandikuicabs/") ||
-      /\/p\/(track|destinations|support)(?:\.html)?$/i.test(p);
+      /\/(p|routes|posts)\/[^/]+\.html$/i.test(p);
   }
+
+  var topLoaderTimer = null;
+  function showTopLoader() {
+    var bar = document.getElementById("bc-top-loader");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "bc-top-loader";
+      document.body.appendChild(bar);
+    }
+    clearTimeout(topLoaderTimer);
+    bar.style.width = "25%";
+    bar.classList.add("is-active");
+    topLoaderTimer = setTimeout(function () { bar.style.width = "75%"; }, 90);
+  }
+
+  function hideTopLoader() {
+    var bar = document.getElementById("bc-top-loader");
+    if (!bar) return;
+    clearTimeout(topLoaderTimer);
+    bar.style.width = "100%";
+    setTimeout(function () {
+      bar.classList.remove("is-active");
+      setTimeout(function () { bar.style.width = "0%"; }, 180);
+    }, 120);
+  }
+
+  var toastTimer = null;
+  function showToast(msg, type) {
+    var el = document.getElementById("bc-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "bc-toast";
+      el.setAttribute("role", "status");
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.className = "";
+    if (type === "error") el.classList.add("is-error");
+    else if (type === "success") el.classList.add("is-success");
+    void el.offsetWidth;
+    el.classList.add("is-show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("is-show"); }, 2600);
+  }
+  window.BC_TOAST = showToast;
 
   // Smooth Page Transitions + bfcache safety
   function initPageTransitions() {
@@ -1789,9 +1834,11 @@
         if (isPjaxShellUrl(url) && !isBookingAppPage()) return;
         e.preventDefault();
         if (a.closest(".bc-mobile-bottom-nav")) {
+          showTopLoader();
           window.location.href = url.href;
           return;
         }
+        showTopLoader();
         veil.classList.add("is-leaving");
         setTimeout(function () { window.location.href = url.href; }, 165);
         setTimeout(function () { veil.classList.remove("is-leaving"); }, 1200);
@@ -1981,7 +2028,9 @@
         out.innerHTML = '<div class="trk-item" style="background:#fef2f2;border-color:#fecaca;color:#b91c1c;font-weight:700;">Kripya 10-digit valid mobile number enter karein.</div>';
         return;
       }
-      out.innerHTML = '<div class="trk-item" style="text-align:center;color:#64748b;font-weight:600;">Live booking status check ho raha hai...</div>';
+      out.innerHTML =
+        '<div class="bc-skel-card"><div class="bc-skel-line w-60"></div><div class="bc-skel-line w-85"></div><div class="bc-skel-line w-40"></div></div>' +
+        '<div class="bc-skel-card"><div class="bc-skel-line w-60"></div><div class="bc-skel-line w-85"></div><div class="bc-skel-line w-40"></div></div>';
       try { localStorage.setItem("bc_last_phone", digits); } catch (e) {}
       var sbLive = window.BC_SB;
       if (!sbLive) {
@@ -2034,7 +2083,11 @@
     if (refBtn) {
       refBtn.addEventListener("click", function () {
         var d = (inp.value || "").replace(/\D/g, "").slice(-10);
-        if (d.length === 10) lookup(d);
+        if (d.length === 10) {
+          lookup(d).then(function () { showToast("Booking status refreshed", "success"); });
+        } else {
+          showToast("10-digit mobile number enter karein", "error");
+        }
       });
     }
 
@@ -2177,6 +2230,10 @@
       finalizeDest();
       return;
     }
+    grid.innerHTML =
+      '<div class="bc-skel-card"><div class="bc-skel-img"></div><div class="bc-skel-line w-60"></div><div class="bc-skel-line w-85"></div></div>' +
+      '<div class="bc-skel-card"><div class="bc-skel-img"></div><div class="bc-skel-line w-60"></div><div class="bc-skel-line w-85"></div></div>' +
+      '<div class="bc-skel-card"><div class="bc-skel-img"></div><div class="bc-skel-line w-60"></div><div class="bc-skel-line w-85"></div></div>';
     fetch(ROOT + "routes-list.json?v=11.7").then(function (r) { return r.json(); }).then(function (extraRoutes) {
       destExtraLoaded = true;
       if (Array.isArray(extraRoutes) && extraRoutes.length) {
@@ -2347,6 +2404,7 @@
     var ROOT = getSiteRoot();
     var viewCache = {};
     var htmlCache = {};
+    var scrollCache = {};
 
     function cacheKey(urlStr) {
       try {
@@ -2427,9 +2485,12 @@
 
     // Store initial view in DOM cache
     var initialMain = document.querySelector("main");
+    var initialHero = document.querySelector("body > .bc-page-hero");
+    if (initialHero) resolveRelativeUrls(initialHero, window.location.href);
     if (initialMain) {
       viewCache[cacheKey(window.location.href)] = {
         main: initialMain,
+        hero: initialHero || null,
         title: document.title,
         isSupport: document.body.classList.contains("bc-support-page"),
         isTrack: document.body.classList.contains("trk-body")
@@ -2439,8 +2500,14 @@
     function applyView(entry, url, push) {
       var curMain = document.querySelector("main");
       if (!curMain || !entry || !entry.main) return;
+      if (push) {
+        scrollCache[cacheKey(window.location.href)] = window.scrollY || 0;
+      }
       if (curMain !== entry.main) {
         document.querySelectorAll("body > .bc-page-hero").forEach(function (el) { el.remove(); });
+        if (entry.hero) {
+          curMain.parentNode.insertBefore(entry.hero, curMain);
+        }
         entry.main.classList.remove("bc-pjax-in");
         curMain.replaceWith(entry.main);
         void entry.main.offsetWidth;
@@ -2451,7 +2518,8 @@
       document.body.classList.toggle("trk-body", Boolean(entry.isTrack));
       if (push) history.pushState({ bcPjax: true }, "", url.href);
       syncActiveNav(url);
-      window.scrollTo(0, 0);
+      var targetY = scrollCache[cacheKey(url.href)] || 0;
+      window.scrollTo({ top: targetY, behavior: "instant" });
       runViewInitializers();
     }
 
@@ -2475,17 +2543,26 @@
         applyView(viewCache[key], url, push);
         return;
       }
+      showTopLoader();
       fetchHtml(url.href).then(function (html) {
+        hideTopLoader();
         var doc = new DOMParser().parseFromString(html, "text/html");
         var newMain = doc.querySelector("main");
         if (!newMain) { window.location.href = url.href; return; }
         resolveRelativeUrls(newMain, url.href);
+        var newHero = doc.querySelector("body > .bc-page-hero");
+        var heroNode = null;
+        if (newHero) {
+          heroNode = document.importNode(newHero, true);
+          resolveRelativeUrls(heroNode, url.href);
+        }
         var qcModal = doc.getElementById("bc-qc-wa-modal");
         if (qcModal && !document.getElementById("bc-qc-wa-modal")) {
           document.body.appendChild(document.importNode(qcModal, true));
         }
         var entry = {
           main: document.importNode(newMain, true),
+          hero: heroNode,
           title: doc.title || document.title,
           isSupport: doc.body && doc.body.classList.contains("bc-support-page"),
           isTrack: doc.body && doc.body.classList.contains("trk-body")
@@ -2493,6 +2570,8 @@
         viewCache[key] = entry;
         applyView(entry, url, push);
       }).catch(function () {
+        hideTopLoader();
+        showToast("Network slow — opening page...", "error");
         window.location.href = url.href;
       });
     }
@@ -2539,6 +2618,10 @@
     initMobileBottomNav();
     bootAnimmaster();
     initPjaxNavigation();
+
+    document.addEventListener("gesturestart", function (e) { e.preventDefault(); });
+    window.addEventListener("offline", function () { showToast("You are offline — cached pages active", "error"); });
+    window.addEventListener("online", function () { showToast("Back online", "success"); });
   }
 
   if (document.readyState === "loading") {

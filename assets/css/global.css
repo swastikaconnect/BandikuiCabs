@@ -40,8 +40,8 @@
 ::-webkit-scrollbar-track { background: #f1f5f9; }
 ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 10px; }
 
-*, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; overflow-x: hidden; overscroll-behavior-y: contain; color-scheme: light only; background: #ffffff; }
+*, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { overflow-x: hidden; overscroll-behavior-y: contain; touch-action: manipulation; color-scheme: light only; background: #ffffff; }
 
 body {
   margin: 0;
@@ -2639,6 +2639,34 @@ body.bc-app-book #bc-pwa-banner {
 }
 
 @media (max-width: 1024px) {
+  .bc-input, .bc-select, .bc-soft-input, .trk-input, #dest-search, input[type="text"], input[type="tel"], input[type="number"], textarea, select {
+    font-size: 16px;
+  }
+
+  .bc-mobile-bottom-nav,
+  .bc-bottom-item,
+  .bc-btn,
+  .bc-chip-btn,
+  .bc-loc-tag,
+  .bc-menu-btn,
+  .bc-nav-link,
+  .bc-support-tabs button,
+  .bc-support-lang button {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: manipulation;
+  }
+
+  .bc-bottom-item:active,
+  .bc-btn:active,
+  .bc-chip-btn:active,
+  .bc-loc-tag:active,
+  .bc-menu-btn:active {
+    transform: scale(0.94);
+    transition: transform 0.08s ease;
+  }
+
   header.bc-nav .bc-nav-wa {
     display: none !important;
   }
@@ -2842,3 +2870,78 @@ body.trk-body .bc-footer { display: none !important; }
 main.bc-pjax-in {
   animation: bcMainSwapIn 0.14s ease-out;
 }
+
+/* Native App Slim Top Loader, Skeleton Shimmer & Toast */
+#bc-top-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  z-index: 9999;
+  background: linear-gradient(90deg, #16a34a, #facc15);
+  opacity: 0;
+  pointer-events: none;
+  transition: width 0.25s ease, opacity 0.2s ease;
+}
+#bc-top-loader.is-active {
+  opacity: 1;
+}
+
+@keyframes bcSkelShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.bc-skel-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+.bc-skel-line {
+  height: 12px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: bcSkelShimmer 1.2s infinite linear;
+  margin-bottom: 10px;
+}
+.bc-skel-line.w-60 { width: 60%; height: 15px; }
+.bc-skel-line.w-85 { width: 85%; }
+.bc-skel-line.w-40 { width: 40%; margin-bottom: 0; }
+.bc-skel-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 13px;
+  margin-bottom: 14px;
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: bcSkelShimmer 1.2s infinite linear;
+}
+
+#bc-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 80px;
+  transform: translate(-50%, 14px);
+  z-index: 9998;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.24);
+  opacity: 0;
+  pointer-events: none;
+  max-width: calc(100vw - 32px);
+  text-align: center;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+#bc-toast.is-show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+#bc-toast.is-error { background: #b91c1c; }
+#bc-toast.is-success { background: #15803d; }
