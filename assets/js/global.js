@@ -14,7 +14,15 @@
 
   var DEFAULT_PICKUP = "Bandikui Railway Station (Exit Gate, Platform 1)";
   function getSiteRoot() {
+    var sc = document.querySelector('script[src*="assets/js/global.js"]');
+    if (sc && sc.src) {
+      var cut = sc.src.indexOf("assets/js/global.js");
+      if (cut !== -1) return sc.src.slice(0, cut);
+    }
     var p = window.location.pathname || "/";
+    if (p.indexOf("/BandikuiCabs/") === 0 || p === "/BandikuiCabs") {
+      return window.location.origin + "/BandikuiCabs/";
+    }
     var idx = p.search(/\/(p|posts|routes)\//i);
     if (idx !== -1) return window.location.origin + p.slice(0, idx + 1);
     return window.location.origin + p.replace(/[^/]*$/, "");
@@ -1776,6 +1784,7 @@
       try {
         var url = new URL(href, window.location.href);
         if (url.origin !== window.location.origin) return;
+        if (url.pathname.indexOf("/p/p/") !== -1) url.pathname = url.pathname.replace(/\/p\/p\//g, "/p/");
         if (url.pathname === window.location.pathname && url.hash) return;
         if (isPjaxShellUrl(url) && !isBookingAppPage()) return;
         e.preventDefault();
@@ -2487,6 +2496,7 @@
       if (!raw || raw.charAt(0) === "#" || /^(mailto:|tel:|javascript:)/i.test(raw)) return;
       try {
         var url = new URL(raw, window.location.href);
+        if (url.pathname.indexOf("/p/p/") !== -1) url.pathname = url.pathname.replace(/\/p\/p\//g, "/p/");
         if (!isPjaxShellUrl(url)) return;
         e.preventDefault();
         if (cacheKey(url.href) === cacheKey(window.location.href)) {
