@@ -2123,7 +2123,7 @@
         grid.innerHTML = '<div class="bc-card" style="grid-column:1/-1;text-align:center;">No matching destinations found. <a href="' + ROOT + 'p/book-cab.html" style="text-decoration:underline;font-weight:700;">Book custom destination &rarr;</a></div>';
         return;
       }
-      grid.innerHTML = list.map(function (d) {
+      grid.innerHTML = list.map(function (d, idx) {
         var c = (d.category || "").toLowerCase();
         var nLow = (d.name || "").toLowerCase();
         var imgFile = String(d.img || "dest-village.jpg").replace(/^(\.\.\/)?(assets\/img\/)?/, "");
@@ -2161,9 +2161,10 @@
         var fallbackSlug = SLUG_MAP[nLow] || (d.name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
         var routeRaw = d.routeUrl ? d.routeUrl.replace(/^\.\.\//, "") : ("routes/bandikui-to-" + fallbackSlug + "-taxi.html");
         var routeLink = /^https?:/i.test(routeRaw) ? routeRaw : (ROOT + routeRaw);
+        var eager = idx < 4 ? ' fetchpriority="high"' : ' loading="lazy"';
         return '<div class="bc-card" style="display:flex;flex-direction:column;justify-content:space-between;padding:18px;">' +
           '<div>' +
-            '<div class="bc-fleet-photo" style="margin-bottom:14px;"><img src="' + ROOT + 'assets/img/' + imgFile + '" alt="' + escapeHtml(d.name) + '" loading="lazy" /></div>' +
+            '<div class="bc-fleet-photo" style="margin-bottom:14px;"><img src="' + ROOT + 'assets/img/' + imgFile + '" alt="' + escapeHtml(d.name) + '"' + eager + ' onerror="if(!this.dataset.retried){this.dataset.retried=1;this.src=this.src.split(\'?\')[0]+\'?r=1\';}" /></div>' +
             '<span class="bc-tag bc-tag-link">' + escapeHtml(tagText) + '</span>' +
             '<h3>' + escapeHtml(d.name) + '</h3>' +
             '<div style="font-size:13px;font-weight:700;color:#16a34a;margin:6px 0 10px;">' + escapeHtml(d.km) + ' km' + (d.duration ? ' &bull; ' + escapeHtml(d.duration) : '') + ' &bull; Round Trip Rs.' + roundEst.toLocaleString("en-IN") + ' &bull; 1-Way Rs.' + oneWayEst.toLocaleString("en-IN") + '</div>' +
@@ -2600,13 +2601,17 @@
       if (isPjaxShellUrl(u)) navigatePjax(u, false);
     });
 
-    // Background prefetch all bottom-nav shell tabs so switching is 0ms instant
+    // Background prefetch all bottom-nav shell tabs + key route thumbnails so switching is 0ms instant
     setTimeout(function () {
       ["index.html", "p/track.html", "p/destinations.html", "p/support.html"].forEach(function (rel) {
         var target = ROOT + rel;
         if (cacheKey(target) !== cacheKey(window.location.href)) {
           fetchHtml(target).catch(function () {});
         }
+      });
+      ["dest-balaji.jpg", "dest-abhaneri.jpg", "dest-safari.jpg", "dest-jaipur.jpg", "dest-khatu.jpg", "dest-salasar.jpg", "dest-airport.jpg", "dest-hospital.jpg", "dest-village.jpg"].forEach(function (img) {
+        var im = new Image();
+        im.src = ROOT + "assets/img/" + img;
       });
     }, 250);
   }

@@ -1,4 +1,4 @@
-const CACHE_NAME = "bandikuicabs-v26";
+const CACHE_NAME = "bandikuicabs-v27";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -10,6 +10,15 @@ const CORE_ASSETS = [
   "./assets/js/supabase-client.js",
   "./assets/img/logo.svg",
   "./assets/img/hero-cab.jpg",
+  "./assets/img/dest-balaji.jpg",
+  "./assets/img/dest-abhaneri.jpg",
+  "./assets/img/dest-safari.jpg",
+  "./assets/img/dest-jaipur.jpg",
+  "./assets/img/dest-khatu.jpg",
+  "./assets/img/dest-salasar.jpg",
+  "./assets/img/dest-airport.jpg",
+  "./assets/img/dest-hospital.jpg",
+  "./assets/img/dest-village.jpg",
   "./p/book-cab.html",
   "./p/track.html",
   "./p/drivers.html",
@@ -38,15 +47,15 @@ self.addEventListener("fetch", (event) => {
   const reqUrl = new URL(event.request.url);
   if (reqUrl.origin !== self.location.origin) return;
 
-  // Stale-while-revalidate for local images & static assets
+  // Stale-while-revalidate for local images
   if (reqUrl.pathname.indexOf("/assets/img/") !== -1) {
     event.respondWith(
       caches.open(CACHE_NAME).then((cache) =>
-        cache.match(event.request).then((cached) => {
+        cache.match(event.request, { ignoreSearch: true }).then((cached) => {
           const net = fetch(event.request).then((res) => {
             if (res && res.status === 200) cache.put(event.request, res.clone());
             return res;
-          }).catch(() => cached);
+          }).catch(() => cached || Response.error());
           return cached || net;
         })
       )
