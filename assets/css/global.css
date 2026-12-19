@@ -2646,12 +2646,12 @@ body.bc-app-book #bc-pwa-banner {
     bottom: 78px;
   }
 
-  body.bc-has-bottom-nav #bc-wa-fab {
-    display: none;
+  body.bc-has-bottom-nav #bc-wa-fab,
+  body.bc-has-bottom-nav #bc-teaser {
+    display: none !important;
   }
 
-  body.bc-has-bottom-nav #bc-wa-card,
-  body.bc-has-bottom-nav #bc-teaser {
+  body.bc-has-bottom-nav #bc-wa-card {
     bottom: 0;
   }
 
