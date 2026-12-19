@@ -1916,9 +1916,38 @@
     }
   }
 
+  function initMobileBottomNav() {
+    if (isBookingAppPage() || !document.body) return;
+    document.body.classList.add("bc-has-bottom-nav");
+    if (document.querySelector(".bc-mobile-bottom-nav")) return;
+
+    var p = (location.pathname || "").toLowerCase();
+    var inSubdir = p.indexOf("/p/") !== -1 || p.indexOf("/posts/") !== -1 || p.indexOf("/routes/") !== -1;
+    var prefix = inSubdir ? "../" : "";
+    var isDest = p.indexOf("destinations") !== -1 || p.indexOf("/routes/") !== -1;
+    var isTrack = p.indexOf("track") !== -1;
+    var isHome = !isDest && !isTrack && (p.endsWith("/") || p.endsWith("/index.html") || p.indexOf("/p/") === -1);
+
+    var nav = document.createElement("nav");
+    nav.className = "bc-mobile-bottom-nav";
+    nav.setAttribute("aria-label", "Mobile bottom navigation");
+    nav.innerHTML =
+      '<a class="bc-bottom-item' + (isHome ? " active" : "") + '" href="' + prefix + 'index.html"><i data-lucide="home"></i><span>Home</span></a>' +
+      '<a class="bc-bottom-item" href="' + prefix + 'p/book-cab.html"><i data-lucide="car"></i><span>Book</span></a>' +
+      '<a class="bc-bottom-item' + (isTrack ? " active" : "") + '" href="' + prefix + 'p/book-cab.html#track"><i data-lucide="map-pin"></i><span>Track</span></a>' +
+      '<a class="bc-bottom-item' + (isDest ? " active" : "") + '" href="' + prefix + 'p/destinations.html"><i data-lucide="compass"></i><span>Routes</span></a>' +
+      '<a class="bc-bottom-item bc-bottom-wa" href="https://wa.me/918094006019?text=Namaste%20BandikuiCabs%21%20Mujhe%20cab%20book%20karni%20hai." target="_blank" rel="noopener noreferrer"><i data-lucide="message-circle"></i><span>WhatsApp</span></a>';
+    document.body.appendChild(nav);
+    if (typeof lucide !== "undefined") lucide.createIcons();
+  }
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", bootAnimmaster);
+    document.addEventListener("DOMContentLoaded", function () {
+      initMobileBottomNav();
+      bootAnimmaster();
+    });
   } else {
+    initMobileBottomNav();
     bootAnimmaster();
   }
 

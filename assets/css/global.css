@@ -2638,8 +2638,16 @@ body.bc-app-book #bc-pwa-banner {
 }
 
 @media (max-width: 768px) {
-  body {
-    padding-bottom: 72px;
+  body.bc-has-bottom-nav {
+    padding-bottom: 74px;
+  }
+
+  body.bc-has-bottom-nav #bc-wa-widget {
+    bottom: 78px;
+  }
+
+  body.bc-has-bottom-nav #bc-pwa-banner {
+    bottom: 78px !important;
   }
 
   .bc-mobile-bottom-nav {
@@ -2653,11 +2661,11 @@ body.bc-app-book #bc-pwa-banner {
     justify-content: space-around;
     height: 64px;
     padding: 4px 8px calc(4px + env(safe-area-inset-bottom));
-    background: rgba(255, 255, 255, 0.96);
+    background: rgba(255, 255, 255, 0.97);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-top: 1px solid rgba(15, 23, 42, 0.08);
-    box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.06);
+    box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.08);
   }
 
   .bc-bottom-item {
@@ -2682,7 +2690,8 @@ body.bc-app-book #bc-pwa-banner {
   }
 
   .bc-bottom-item.active {
-    color: #0f172a;
+    color: #b45309;
+    background: rgba(250, 204, 21, 0.18);
     font-weight: 700;
   }
 
