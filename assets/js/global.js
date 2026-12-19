@@ -13,6 +13,12 @@
   }
 
   var DEFAULT_PICKUP = "Bandikui Railway Station (Exit Gate, Platform 1)";
+  function getSiteRoot() {
+    var p = window.location.pathname || "/";
+    var idx = p.search(/\/(p|posts|routes)\//i);
+    if (idx !== -1) return window.location.origin + p.slice(0, idx + 1);
+    return window.location.origin + p.replace(/[^/]*$/, "");
+  }
   var VERIFIED_TICK_SVG = '<svg style="width:16px;height:16px;flex-shrink:0;vertical-align:-2px;" viewBox="0 0 16 16" fill="none" aria-label="Verified"><path fill="#2563eb" d="M8 0l2 1.3 2.4-.1 1 2.2 2 1.3-.4 2.4 1 2.2-1.6 1.8-.3 2.4-2.3.7-1.5 1.8-2.3-.7-2.3.7-1.5-1.8-2.3-.7-.3-2.4L0 9.3l1-2.2-.4-2.4 2-1.3 1-2.2 2.4.1L8 0z"/><path fill="#fff" d="M10.4 5.2L7.2 8.6 6.1 7.5a.7.7 0 0 0-.9 1l1.5 1.6a.7.7 0 0 0 1 0l3.7-3.9a.7.7 0 0 0-1-1z"/></svg>';
 
   function normText(str) {
@@ -240,24 +246,32 @@
     });
   }
 
-  document.querySelectorAll(".bc-faq-q").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var item = btn.closest(".bc-faq-item");
-      if (item) item.classList.toggle("active");
+  function initHomeMain() {
+    var mainEl = document.querySelector("main");
+    if (mainEl && mainEl.dataset.bcHomeInit === "1") return;
+    if (mainEl && document.getElementById("bc-hero-quick-form")) mainEl.dataset.bcHomeInit = "1";
+
+    document.querySelectorAll(".bc-faq-q").forEach(function (btn) {
+      if (btn.dataset.bcFaqBound === "1") return;
+      btn.dataset.bcFaqBound = "1";
+      btn.addEventListener("click", function () {
+        var item = btn.closest(".bc-faq-item");
+        if (item) item.classList.toggle("active");
+      });
     });
-  });
 
-  // Homepage Ola/Uber/Rapido-style Ride Box + Live Supabase Places & Packages Sync
-  var qcForm = document.getElementById("bc-hero-quick-form");
-  var pkgGrid = document.getElementById("bc-packages-grid");
+    // Homepage Ola/Uber/Rapido-style Ride Box + Live Supabase Places & Packages Sync
+    var qcForm = document.getElementById("bc-hero-quick-form");
+    var pkgGrid = document.getElementById("bc-packages-grid");
+    var ROOT = getSiteRoot();
 
-  function renderPackages(list) {
-    if (!pkgGrid) return;
-    pkgGrid.innerHTML = list.map(function (p) {
-      var routeText = String(p.route || "").replace(/7$/, "");
-      var est = calcFare(0, "sameday", p.km || 70);
-      return (
-        '<a class="bc-route-card" href="p/book-cab.html?dest=' + encodeURIComponent(p.name) + '&pkgKm=' + encodeURIComponent(p.km || 0) + '">' +
+    function renderPackages(list) {
+      if (!pkgGrid) return;
+      pkgGrid.innerHTML = list.map(function (p) {
+        var routeText = String(p.route || "").replace(/7$/, "");
+        var est = calcFare(0, "sameday", p.km || 70);
+        return (
+          '<a class="bc-route-card" href="' + ROOT + 'p/book-cab.html?dest=' + encodeURIComponent(p.name) + '&pkgKm=' + encodeURIComponent(p.km || 0) + '">' +
           '<div class="bc-route-left">' +
             '<div class="bc-route-pin"><i data-lucide="compass"></i></div>' +
             '<div>' +
@@ -545,7 +559,8 @@
 
     qcForm.addEventListener("submit", function (e) {
       e.preventDefault();
-      var base = qcForm.getAttribute("data-book-url") || "p/book-cab.html";
+      var base = qcForm.getAttribute("data-book-url") || (ROOT + "p/book-cab.html");
+      if (!/^https?:/i.test(base)) base = ROOT + base.replace(/^\/+/, "");
       var typedDest = (destInput.value || "").trim().slice(0, 120);
       var dObj = matchPlace(livePlaces, typedDest);
       var params = new URLSearchParams({
@@ -622,7 +637,7 @@
       var jaipurEst = calcFare(90, "oneway");
 
       function applyGarageValues() {
-        garageImg.src = cab.img;
+        garageImg.src = /^https?:/i.test(cab.img) ? cab.img : (ROOT + cab.img.replace(/^\.?\//, ""));
         garageImg.alt = cab.name;
         document.getElementById("bc-garage-badge").textContent = cab.seats + " • " + cab.luggage;
         document.getElementById("bc-garage-title").textContent = cab.name;
@@ -632,7 +647,7 @@
         document.getElementById("bc-garage-jaipur").textContent = "Rs." + jaipurEst.toLocaleString("en-IN");
         var ctaEl = document.getElementById("bc-garage-cta");
         if (ctaEl) {
-          ctaEl.href = "p/book-cab.html?cab=" + encodeURIComponent(cab.id) + "&ac=" + (gAc ? "ac" : "nonac");
+          ctaEl.href = ROOT + "p/book-cab.html?cab=" + encodeURIComponent(cab.id) + "&ac=" + (gAc ? "ac" : "nonac");
           var defSpan = ctaEl.querySelector(".bc-btn-swap-default");
           if (defSpan) {
             defSpan.innerHTML = "Select " + escapeHtml(cab.shortName) + " &amp; See Drivers &rarr;";
@@ -692,7 +707,7 @@
       document.getElementById("bc-r-meta").textContent = km + " km each way • " + time + " • " + (trip === "oneway" ? "One-Way Drop" : "Same-Day Return");
       document.getElementById("bc-r-hatch").textContent = "Rs." + estRound.toLocaleString("en-IN");
       document.getElementById("bc-r-sedan").textContent = "Rs." + estOneWay.toLocaleString("en-IN");
-      document.getElementById("bc-r-book").href = "p/book-cab.html?dest=" + encodeURIComponent(name) + "&km=" + km + "&trip=" + trip;
+      document.getElementById("bc-r-book").href = ROOT + "p/book-cab.html?dest=" + encodeURIComponent(name) + "&km=" + km + "&trip=" + trip;
     }
 
     radarNodes.forEach(function (n) {
@@ -729,7 +744,7 @@
           else if (txt.indexOf("hatch") !== -1 || txt.indexOf("swift") !== -1 || txt.indexOf("wagon") !== -1) cls = "hatchback";
 
           return (
-            '<a class="bc-mini-driver" href="p/book-cab.html?cab=' + encodeURIComponent(cls) + '">' +
+            '<a class="bc-mini-driver" href="' + ROOT + 'p/book-cab.html?cab=' + encodeURIComponent(cls) + '">' +
               '<div class="bc-mini-left">' +
                 '<div class="bc-mini-avatar" style="background:' + bg + ';">' + escapeHtml(init) + '</div>' +
                 '<div style="min-width:0;">' +
@@ -745,6 +760,8 @@
       })
       .catch(function () {});
   }
+  }
+  initHomeMain();
 
   function isBookingAppPage() {
     return Boolean((document.body && document.body.classList.contains("bc-app-book")) || /\/book-cab(?:\.html)?$/i.test(window.location.pathname || ""));
@@ -1729,6 +1746,14 @@
     document.addEventListener("mouseleave", function () { halo.style.opacity = "0"; });
   }
 
+  function isPjaxShellUrl(url) {
+    if (!url || url.origin !== window.location.origin) return false;
+    var p = (url.pathname || "").toLowerCase();
+    if (/\/book-cab(?:\.html)?$/i.test(p)) return false;
+    return p === "/" || p.endsWith("/index.html") || p.endsWith("/bandikuicabs/") ||
+      /\/p\/(track|destinations|support)(?:\.html)?$/i.test(p);
+  }
+
   // Smooth Page Transitions + bfcache safety
   function initPageTransitions() {
     if (prefersReducedMotion()) return;
@@ -1752,7 +1777,12 @@
         var url = new URL(href, window.location.href);
         if (url.origin !== window.location.origin) return;
         if (url.pathname === window.location.pathname && url.hash) return;
+        if (isPjaxShellUrl(url) && !isBookingAppPage()) return;
         e.preventDefault();
+        if (a.closest(".bc-mobile-bottom-nav")) {
+          window.location.href = url.href;
+          return;
+        }
         veil.classList.add("is-leaving");
         setTimeout(function () { window.location.href = url.href; }, 165);
         setTimeout(function () { veil.classList.remove("is-leaving"); }, 1200);
@@ -1788,29 +1818,11 @@
     nodes.forEach(function (n) { cObs.observe(n); });
   }
 
-  function bootAnimmaster() {
-    initHeroChoreography();
-    initRotateTextHeader();
-    initShinyTextSweep();
-    initScrollWatcher();
-    initReviewSlider();
-    initCountUps();
-    initPageTransitions();
-
-    if (typeof requestIdleCallback === "function") {
-      requestIdleCallback(function () {
-        attachSpotlightHover();
-        initSpringPhysics();
-      }, { timeout: 500 });
-    } else {
-      setTimeout(function () {
-        attachSpotlightHover();
-        initSpringPhysics();
-      }, 120);
-    }
-
+  function initHomeEffects() {
+    var ROOT = getSiteRoot();
     var heroBookBtn = document.querySelector(".bc-hero-book-btn");
-    if (heroBookBtn) {
+    if (heroBookBtn && heroBookBtn.dataset.bcBound !== "1") {
+      heroBookBtn.dataset.bcBound = "1";
       heroBookBtn.addEventListener("click", function (e) {
         var qp = document.getElementById("qc-pickup");
         var qd = document.getElementById("qc-dest");
@@ -1825,7 +1837,7 @@
         if (qc && qc.value) params.set("cab", qc.value);
         if (qt && qt.value) params.set("trip", qt.value);
         if (qa && qa.value) params.set("ac", qa.value);
-        window.location.href = "p/book-cab.html?" + params.toString();
+        window.location.href = ROOT + "p/book-cab.html?" + params.toString();
       });
     }
 
@@ -1836,7 +1848,8 @@
     var trackPhone = document.getElementById("bc-track-phone");
     var trackResults = document.getElementById("bc-track-results");
 
-    if (trackBtn && trackOverlay) {
+    if (trackBtn && trackOverlay && trackBtn.dataset.bcBound !== "1") {
+      trackBtn.dataset.bcBound = "1";
       var closeTrack = function () {
         trackOverlay.classList.remove("open");
         trackOverlay.setAttribute("aria-hidden", "true");
@@ -1864,13 +1877,13 @@
             return;
           }
           trackResults.innerHTML = '<div style="padding:14px;text-align:center;color:#64748b;font-size:13px;font-weight:600;">Checking live bookings...</div>';
-          var sb = window.BC_SB;
-          if (!sb) {
+          var sbLive = window.BC_SB;
+          if (!sbLive) {
             trackResults.innerHTML = '<div style="padding:12px;color:#b91c1c;font-size:13px;">Live server se connect nahi ho paya.</div>';
             return;
           }
           try {
-            var res = await sb.from("bookings").select("*").eq("customer_phone", digits).order("created_at", { ascending: false }).limit(10);
+            var res = await sbLive.from("bookings").select("*").eq("customer_phone", digits).order("created_at", { ascending: false }).limit(10);
             var rows = (res && res.data) || [];
             if (!rows.length) {
               trackResults.innerHTML = '<div style="padding:16px;text-align:center;background:#f8fafc;border-radius:12px;color:#64748b;font-size:13px;font-weight:600;">Is number (' + escapeHtml(digits) + ') par koi booking nahi mili.</div>';
@@ -1899,7 +1912,8 @@
     }
 
     var liveGrid = document.getElementById("bc-live-drivers-grid");
-    if (liveGrid) {
+    if (liveGrid && liveGrid.dataset.bcBound !== "1") {
+      liveGrid.dataset.bcBound = "1";
       var livePaused = false;
       liveGrid.addEventListener("mouseenter", function () { livePaused = true; });
       liveGrid.addEventListener("mouseleave", function () { livePaused = false; });
@@ -1912,6 +1926,30 @@
         liveGrid.scrollTo({ left: nextLeft, behavior: "smooth" });
       }, 3500);
     }
+  }
+
+  function bootAnimmaster() {
+    initHeroChoreography();
+    initRotateTextHeader();
+    initShinyTextSweep();
+    initScrollWatcher();
+    initReviewSlider();
+    initCountUps();
+    initPageTransitions();
+
+    if (typeof requestIdleCallback === "function") {
+      requestIdleCallback(function () {
+        attachSpotlightHover();
+        initSpringPhysics();
+      }, { timeout: 500 });
+    } else {
+      setTimeout(function () {
+        attachSpotlightHover();
+        initSpringPhysics();
+      }, 120);
+    }
+
+    initHomeEffects();
 
     var shallowGrids = document.querySelectorAll("#dest-grid, #blog-grid");
     if (shallowGrids.length && typeof MutationObserver !== "undefined") {
@@ -1920,9 +1958,243 @@
     }
   }
 
+  function initTrackPage() {
+    var form = document.getElementById("trk-form");
+    var inp = document.getElementById("trk-phone");
+    var out = document.getElementById("trk-results");
+    if (!form || !inp || !out || form.dataset.bcBound === "1") return;
+    form.dataset.bcBound = "1";
+
+    async function lookup(digits) {
+      if (digits.length !== 10) {
+        out.innerHTML = '<div class="trk-item" style="background:#fef2f2;border-color:#fecaca;color:#b91c1c;font-weight:700;">Kripya 10-digit valid mobile number enter karein.</div>';
+        return;
+      }
+      out.innerHTML = '<div class="trk-item" style="text-align:center;color:#64748b;font-weight:600;">Live booking status check ho raha hai...</div>';
+      var sbLive = window.BC_SB;
+      if (!sbLive) {
+        out.innerHTML = '<div class="trk-item" style="color:#b91c1c;font-weight:700;">Live server se connect nahi ho paya.</div>';
+        return;
+      }
+      try {
+        var res = await sbLive.from("bookings").select("*").eq("customer_phone", digits).order("created_at", { ascending: false }).limit(15);
+        var rows = (res && res.data) || [];
+        if (!rows.length) {
+          out.innerHTML = '<div class="trk-item" style="text-align:center;color:#64748b;font-weight:600;">Is number (' + escapeHtml(digits) + ') par koi booking nahi mili.</div>';
+          return;
+        }
+        out.innerHTML = rows.map(function (b) {
+          var st = String(b.status || "pending").toLowerCase();
+          var bg = st === "completed" ? "#dcfce7;color:#15803d" : st === "confirmed" ? "#dbeafe;color:#1d4ed8" : st === "cancelled" ? "#fee2e2;color:#b91c1c" : "#fef9c3;color:#a16207";
+          var fare = b.final_fare || b.fare || b.estimated_fare || "";
+          var dt = b.created_at ? new Date(b.created_at).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+          return (
+            '<div class="trk-item">' +
+              '<div class="trk-item-top">' +
+                '<div><strong style="font-size:15px;">#' + escapeHtml(b.id) + ' &bull; ' + escapeHtml(b.customer_name || "Rider") + '</strong> <span style="font-size:12px;color:#64748b;">' + escapeHtml(dt) + '</span></div>' +
+                '<span class="trk-badge" style="background:' + bg + ';">' + escapeHtml(st.toUpperCase()) + '</span>' +
+              '</div>' +
+              '<div class="trk-row"><b>Route:</b> ' + escapeHtml(b.pickup || "-") + ' &rarr; ' + escapeHtml(b.destination || "-") + '</div>' +
+              '<div class="trk-row"><b>Cab &amp; Driver:</b> ' + escapeHtml(b.vehicle_name || b.vehicle_model || "-") + (b.driver_name ? " (" + escapeHtml(b.driver_name) + ")" : "") + '</div>' +
+              '<div class="trk-row"><b>Trip:</b> ' + escapeHtml(b.trip_type || "-") + ' &bull; ' + escapeHtml(b.ac_pref || "AC") + (fare ? ' &bull; <b>Fare:</b> ₹' + escapeHtml(fare) : "") + '</div>' +
+              '<div style="margin-top:10px;padding-top:10px;border-top:1px solid #f1f5f9;">' +
+                '<a href="https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent("Namaste BandikuiCabs, Booking #" + b.id + " (" + digits + ") ka update chahiye.") + '" target="_blank" rel="noopener noreferrer" class="bc-btn bc-btn-wa" style="padding:8px 14px;border-radius:9999px;font-size:12.5px;">WhatsApp Help</a>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+      } catch (err) {
+        out.innerHTML = '<div class="trk-item" style="color:#b91c1c;">Error: ' + escapeHtml(err.message || "failed") + '</div>';
+      }
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      lookup((inp.value || "").replace(/\D/g, "").slice(-10));
+    });
+
+    var refBtn = document.getElementById("trk-refresh-btn");
+    if (refBtn) {
+      refBtn.addEventListener("click", function () {
+        var d = (inp.value || "").replace(/\D/g, "").slice(-10);
+        if (d.length === 10) lookup(d);
+      });
+    }
+
+    try {
+      var saved = (localStorage.getItem("bc_last_phone") || "").replace(/\D/g, "").slice(-10);
+      if (saved.length === 10) {
+        inp.value = saved;
+        lookup(saved);
+      }
+    } catch (e) {}
+  }
+
+  var destExtraLoaded = false;
+  function initDestinationsPage() {
+    var grid = document.getElementById("dest-grid");
+    if (!grid || !window.BC_DATA || grid.dataset.bcBound === "1") return;
+    grid.dataset.bcBound = "1";
+    var ROOT = getSiteRoot();
+    var sbLive = window.BC_SB;
+    var cat = "all", q = "";
+    var placesList = (window.BC_DATA.destinations || []).slice();
+
+    function render() {
+      var list = placesList.filter(function (d) {
+        var c = (d.category || d.type || "").toLowerCase();
+        var tags = Array.isArray(d.tags) ? d.tags.join(" ").toLowerCase() : "";
+        if (cat !== "all" && c !== cat && !tags.includes(cat) && !(cat === "temple" && tags.includes("religious")) && !(cat === "wildlife" && tags.includes("nature"))) return false;
+        var text = (d.name + " " + (d.desc || d.desc_text || "") + " " + (d.tag || d.type || "")).toLowerCase();
+        if (q && !text.includes(q)) return false;
+        return true;
+      });
+      if (!list.length) {
+        grid.innerHTML = '<div class="bc-card" style="grid-column:1/-1;text-align:center;">No matching destinations found. <a href="' + ROOT + 'p/book-cab.html" style="text-decoration:underline;font-weight:700;">Book custom destination &rarr;</a></div>';
+        return;
+      }
+      grid.innerHTML = list.map(function (d) {
+        var c = (d.category || "").toLowerCase();
+        var nLow = (d.name || "").toLowerCase();
+        var imgFile = d.img || "dest-village.jpg";
+        if (!d.img) {
+          if (nLow.indexOf("khatu") !== -1) imgFile = "dest-khatu.jpg";
+          else if (nLow.indexOf("salasar") !== -1) imgFile = "dest-salasar.jpg";
+          else if (nLow.indexOf("balaji") !== -1 || nLow.indexOf("mata") !== -1 || nLow.indexOf("ajmer") !== -1 || nLow.indexOf("pandupol") !== -1 || nLow.indexOf("mahavir") !== -1 || nLow.indexOf("kaila") !== -1 || c === "temple") imgFile = "dest-balaji.jpg";
+          else if (nLow.indexOf("abhaneri") !== -1) imgFile = "dest-abhaneri.jpg";
+          else if (nLow.indexOf("jaipur") !== -1 || nLow.indexOf("agra") !== -1) imgFile = "dest-jaipur.jpg";
+          else if (nLow.indexOf("bhangarh") !== -1 || nLow.indexOf("sariska") !== -1 || nLow.indexOf("ranthambore") !== -1 || c === "wildlife" || c === "heritage") imgFile = "dest-safari.jpg";
+          else if (c === "hospital") imgFile = "dest-hospital.jpg";
+          else if (nLow.indexOf("delhi") !== -1 || nLow.indexOf("airport") !== -1) imgFile = "dest-airport.jpg";
+        }
+
+        var tripParam = c === "city" ? "oneway" : "sameday";
+        var roundEst = calcFare(d.km || 20, "sameday");
+        var oneWayEst = calcFare(d.km || 20, "oneway");
+        var tagText = d.tag ? (d.tag + " • " + (d.highlight || "Popular")) : (d.type || "Destination");
+        var descText = d.desc || d.desc_text || "";
+        var href = ROOT + "p/book-cab.html?dest=" + encodeURIComponent(d.name) + "&km=" + encodeURIComponent(d.km || 0) + "&trip=" + tripParam;
+        var SLUG_MAP = {
+          "mehndipur balaji temple": "mehndipur-balaji",
+          "abhaneri chand baori & harshat mata": "abhaneri-chand-baori",
+          "dausa city & district hq": "dausa",
+          "narayani mata temple (alwar)": "narayani-mata",
+          "sariska tiger reserve & pandupol": "sariska-tiger-reserve",
+          "jaipur city & airport (jai)": "jaipur",
+          "ranthambore national park": "ranthambore",
+          "agra taj mahal & fatehpur sikri": "agra",
+          "khatu shyam ji temple": "khatu-shyam-ji",
+          "delhi ncr & igi airport (del)": "delhi-igi-airport",
+          "ajmer sharif & pushkar": "ajmer-pushkar",
+          "salasar balaji temple": "salasar-balaji"
+        };
+        var fallbackSlug = SLUG_MAP[nLow] || (d.name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+        var routeRaw = d.routeUrl ? d.routeUrl.replace(/^\.\.\//, "") : ("routes/bandikui-to-" + fallbackSlug + "-taxi.html");
+        var routeLink = /^https?:/i.test(routeRaw) ? routeRaw : (ROOT + routeRaw);
+        return '<div class="bc-card" style="display:flex;flex-direction:column;justify-content:space-between;padding:18px;">' +
+          '<div>' +
+            '<div class="bc-fleet-photo" style="margin-bottom:14px;"><img src="' + ROOT + 'assets/img/' + imgFile + '" alt="' + escapeHtml(d.name) + '" loading="lazy" /></div>' +
+            '<span class="bc-tag bc-tag-link">' + escapeHtml(tagText) + '</span>' +
+            '<h3>' + escapeHtml(d.name) + '</h3>' +
+            '<div style="font-size:13px;font-weight:700;color:#16a34a;margin:6px 0 10px;">' + escapeHtml(d.km) + ' km' + (d.duration ? ' &bull; ' + escapeHtml(d.duration) : '') + ' &bull; Round Trip Rs.' + roundEst.toLocaleString("en-IN") + ' &bull; 1-Way Rs.' + oneWayEst.toLocaleString("en-IN") + '</div>' +
+            '<p style="margin-bottom:16px;">' + escapeHtml(descText) + '</p>' +
+          '</div>' +
+          '<div style="display:flex;gap:8px;">' +
+            '<a class="bc-btn bc-btn-volt" href="' + href + '" style="flex:1;padding:10px 12px;font-size:13px;justify-content:center;">Book Cab &rarr;</a>' +
+            '<a class="bc-btn bc-btn-outline" href="' + escapeHtml(routeLink) + '" style="flex:1;padding:10px 12px;font-size:13px;justify-content:center;">View Route &rarr;</a>' +
+          '</div>' +
+        '</div>';
+      }).join("");
+    }
+
+    document.querySelectorAll("#dest-chips .bc-chip-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        cat = b.getAttribute("data-cat");
+        document.querySelectorAll("#dest-chips .bc-chip-btn").forEach(function (x) { x.classList.toggle("active", x === b); });
+        render();
+      });
+    });
+
+    var searchInp = document.getElementById("dest-search");
+    var suggBox = document.getElementById("dest-sugg-box");
+    if (searchInp) {
+      searchInp.addEventListener("input", function (e) {
+        q = e.target.value.trim().toLowerCase();
+        render();
+        if (!suggBox) return;
+        if (!q) { suggBox.classList.remove("open"); suggBox.innerHTML = ""; return; }
+        var matches = placesList.filter(function (d) { return (d.name || "").toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+        if (!matches.length) { suggBox.classList.remove("open"); suggBox.innerHTML = ""; return; }
+        suggBox.innerHTML = matches.map(function (m) {
+          return '<div class="bc-sugg-item" data-sugg-name="' + escapeHtml(m.name) + '"><span>' + escapeHtml(m.name) + '</span><small style="color:#64748b;">' + escapeHtml(m.km || 0) + ' km</small></div>';
+        }).join("");
+        suggBox.classList.add("open");
+      });
+    }
+    if (suggBox && searchInp) {
+      suggBox.addEventListener("click", function (e) {
+        var item = e.target.closest("[data-sugg-name]");
+        if (!item) return;
+        var val = item.getAttribute("data-sugg-name");
+        searchInp.value = val;
+        q = val.toLowerCase();
+        suggBox.classList.remove("open");
+        render();
+      });
+    }
+
+    function finalizeDest() {
+      placesList = (window.BC_DATA.destinations || []).slice();
+      render();
+      if (sbLive) {
+        sbLive.from("places").select("*").order("name").then(function (res) {
+          if (res && !res.error && res.data && res.data.length) {
+            placesList = mergePlaces(window.BC_DATA.destinations, res.data);
+            render();
+          }
+        }).catch(function () {});
+      }
+    }
+
+    if (destExtraLoaded) {
+      finalizeDest();
+      return;
+    }
+    fetch(ROOT + "routes-list.json?v=11.7").then(function (r) { return r.json(); }).then(function (extraRoutes) {
+      destExtraLoaded = true;
+      if (Array.isArray(extraRoutes) && extraRoutes.length) {
+        var existingNames = {};
+        (window.BC_DATA.destinations || []).forEach(function (d) {
+          existingNames[String(d.name || "").toLowerCase()] = true;
+        });
+        extraRoutes.forEach(function (r) {
+          var nm = String(r.name || "");
+          if (!nm || existingNames[nm.toLowerCase()]) return;
+          var c = String(r.cat || "").toLowerCase();
+          var catKey = c.indexOf("hospital") !== -1 ? "hospital" : c.indexOf("temple") !== -1 ? "temple" : (c.indexOf("nearby") !== -1 || c.indexOf("district") !== -1) ? "town" : (c.indexOf("heritage") !== -1 || c.indexOf("wildlife") !== -1) ? (c.indexOf("wildlife") !== -1 ? "wildlife" : "heritage") : "city";
+          window.BC_DATA.destinations.push({
+            name: nm,
+            km: Number(r.km || 15),
+            category: catKey,
+            type: catKey,
+            desc: r.cat + " (" + r.time + ") — Dedicated route page & 10-min Bandikui pickup.",
+            img: r.img || "",
+            routeUrl: "routes/bandikui-to-" + r.slug + "-taxi.html"
+          });
+          existingNames[nm.toLowerCase()] = true;
+        });
+      }
+      finalizeDest();
+    }).catch(function () {
+      destExtraLoaded = true;
+      finalizeDest();
+    });
+  }
+
   function initSupportPage() {
     var desk = document.getElementById("bc-support-desk");
-    if (!desk) return;
+    if (!desk || desk.dataset.bcBound === "1") return;
+    desk.dataset.bcBound = "1";
 
     var sLang = "en";
     var sBookType = "Instant (10 Min)";
@@ -2046,7 +2318,7 @@
       nav.innerHTML =
         '<a class="bc-bottom-item' + (isHome ? " active" : "") + '" href="' + prefix + 'index.html"><i data-lucide="home"></i><span>Home</span></a>' +
         '<a class="bc-bottom-item" href="' + prefix + 'p/book-cab.html"><i data-lucide="car"></i><span>Book</span></a>' +
-        '<a class="bc-bottom-item' + (isTrack ? " active" : "") + '" href="' + prefix + 'p/book-cab.html#track"><i data-lucide="map-pin"></i><span>Track</span></a>' +
+        '<a class="bc-bottom-item' + (isTrack ? " active" : "") + '" href="' + prefix + 'p/track.html"><i data-lucide="map-pin"></i><span>Track</span></a>' +
         '<a class="bc-bottom-item' + (isDest ? " active" : "") + '" href="' + prefix + 'p/destinations.html"><i data-lucide="compass"></i><span>Routes</span></a>' +
         '<a class="bc-bottom-item bc-bottom-support' + (isSupport ? " active" : "") + '" href="' + prefix + 'p/support.html"><i data-lucide="life-buoy"></i><span>Support</span></a>';
       document.body.appendChild(nav);
@@ -2054,16 +2326,204 @@
     }
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function () {
+  function initPjaxNavigation() {
+    if (isBookingAppPage()) return;
+    var ROOT = getSiteRoot();
+    var viewCache = {};
+    var htmlCache = {};
+
+    function cacheKey(urlStr) {
+      try {
+        var u = new URL(urlStr, window.location.href);
+        var p = u.pathname;
+        if (p.endsWith("/index.html")) p = p.slice(0, -10);
+        return u.origin + p;
+      } catch (e) {
+        return urlStr;
+      }
+    }
+
+    function resolveRelativeUrls(rootEl, baseUrl) {
+      if (!rootEl) return;
+      rootEl.querySelectorAll("img[src], source[src]").forEach(function (el) {
+        var val = el.getAttribute("src");
+        if (val && !/^(data:|https?:|blob:)/i.test(val)) {
+          try { el.setAttribute("src", new URL(val, baseUrl).href); } catch (e) {}
+        }
+      });
+      rootEl.querySelectorAll("a[href]").forEach(function (el) {
+        var val = el.getAttribute("href");
+        if (val && val.charAt(0) !== "#" && !/^(mailto:|tel:|javascript:|https?:)/i.test(val)) {
+          try { el.setAttribute("href", new URL(val, baseUrl).href); } catch (e) {}
+        }
+      });
+      rootEl.querySelectorAll("form[data-book-url]").forEach(function (el) {
+        var val = el.getAttribute("data-book-url");
+        if (val && !/^https?:/i.test(val)) {
+          try { el.setAttribute("data-book-url", new URL(val, baseUrl).href); } catch (e) {}
+        }
+      });
+    }
+
+    function syncActiveNav(url) {
+      var p = (url.pathname || "").toLowerCase();
+      var isDest = p.indexOf("destinations") !== -1 || p.indexOf("/routes/") !== -1;
+      var isTrack = p.indexOf("track") !== -1;
+      var isSupport = p.indexOf("support") !== -1 || p.indexOf("contact") !== -1;
+      var isHome = !isDest && !isTrack && !isSupport && (p.endsWith("/") || p.endsWith("/index.html") || p.indexOf("/p/") === -1);
+
+      document.querySelectorAll(".bc-mobile-bottom-nav .bc-bottom-item").forEach(function (a) {
+        var h = (a.getAttribute("href") || "").toLowerCase();
+        var active = (isHome && h.indexOf("index.html") !== -1) ||
+          (isTrack && h.indexOf("track") !== -1) ||
+          (isDest && h.indexOf("destinations") !== -1) ||
+          (isSupport && h.indexOf("support") !== -1);
+        a.classList.toggle("active", active);
+      });
+
+      document.querySelectorAll(".bc-nav-links .bc-nav-link, #bc-mobile-drawer a").forEach(function (a) {
+        var h = (a.getAttribute("href") || "").toLowerCase();
+        if (a.classList.contains("bc-mobile-cta")) return;
+        var active = (isHome && h.indexOf("index.html") !== -1) ||
+          (isTrack && h.indexOf("track") !== -1) ||
+          (isDest && h.indexOf("destinations") !== -1) ||
+          (isSupport && h.indexOf("support") !== -1);
+        a.classList.toggle("active", active);
+      });
+
+      var drawerEl = document.getElementById("bc-mobile-drawer");
+      if (drawerEl) drawerEl.classList.remove("open");
+    }
+
+    function runViewInitializers() {
+      initHomeMain();
+      initHomeEffects();
+      initTrackPage();
+      initDestinationsPage();
       initSupportPage();
-      initMobileBottomNav();
-      bootAnimmaster();
+      if (typeof lucide !== "undefined") lucide.createIcons();
+      if (window.BC_ANIM_REFRESH) window.BC_ANIM_REFRESH();
+    }
+
+    // Store initial view in DOM cache
+    var initialMain = document.querySelector("main");
+    if (initialMain) {
+      resolveRelativeUrls(initialMain, window.location.href);
+      viewCache[cacheKey(window.location.href)] = {
+        main: initialMain,
+        title: document.title,
+        isSupport: document.body.classList.contains("bc-support-page"),
+        isTrack: document.body.classList.contains("trk-body")
+      };
+    }
+
+    function applyView(entry, url, push) {
+      var curMain = document.querySelector("main");
+      if (!curMain || !entry || !entry.main) return;
+      if (curMain !== entry.main) {
+        entry.main.classList.remove("bc-pjax-in");
+        curMain.replaceWith(entry.main);
+        void entry.main.offsetWidth;
+        entry.main.classList.add("bc-pjax-in");
+      }
+      document.title = entry.title || document.title;
+      document.body.classList.toggle("bc-support-page", Boolean(entry.isSupport));
+      document.body.classList.toggle("trk-body", Boolean(entry.isTrack));
+      if (push) history.pushState({ bcPjax: true }, "", url.href);
+      syncActiveNav(url);
+      window.scrollTo(0, 0);
+      runViewInitializers();
+    }
+
+    function fetchHtml(urlHref) {
+      var key = cacheKey(urlHref);
+      if (htmlCache[key]) return Promise.resolve(htmlCache[key]);
+      return fetch(urlHref, { credentials: "same-origin" })
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.text();
+        })
+        .then(function (txt) {
+          htmlCache[key] = txt;
+          return txt;
+        });
+    }
+
+    function navigatePjax(url, push) {
+      var key = cacheKey(url.href);
+      if (viewCache[key]) {
+        applyView(viewCache[key], url, push);
+        return;
+      }
+      fetchHtml(url.href).then(function (html) {
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        var newMain = doc.querySelector("main");
+        if (!newMain) { window.location.href = url.href; return; }
+        resolveRelativeUrls(newMain, url.href);
+        var qcModal = doc.getElementById("bc-qc-wa-modal");
+        if (qcModal && !document.getElementById("bc-qc-wa-modal")) {
+          document.body.appendChild(document.importNode(qcModal, true));
+        }
+        var entry = {
+          main: document.importNode(newMain, true),
+          title: doc.title || document.title,
+          isSupport: doc.body && doc.body.classList.contains("bc-support-page"),
+          isTrack: doc.body && doc.body.classList.contains("trk-body")
+        };
+        viewCache[key] = entry;
+        applyView(entry, url, push);
+      }).catch(function () {
+        window.location.href = url.href;
+      });
+    }
+
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest("a[href]");
+      if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+      var raw = a.getAttribute("href");
+      if (!raw || raw.charAt(0) === "#" || /^(mailto:|tel:|javascript:)/i.test(raw)) return;
+      try {
+        var url = new URL(raw, window.location.href);
+        if (!isPjaxShellUrl(url)) return;
+        e.preventDefault();
+        if (cacheKey(url.href) === cacheKey(window.location.href)) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+        navigatePjax(url, true);
+      } catch (err) {}
     });
-  } else {
+
+    window.addEventListener("popstate", function () {
+      var u = new URL(window.location.href);
+      if (isPjaxShellUrl(u)) navigatePjax(u, false);
+    });
+
+    // Background prefetch all bottom-nav shell tabs so switching is 0ms instant
+    setTimeout(function () {
+      ["index.html", "p/track.html", "p/destinations.html", "p/support.html"].forEach(function (rel) {
+        var target = ROOT + rel;
+        if (cacheKey(target) !== cacheKey(window.location.href)) {
+          fetchHtml(target).catch(function () {});
+        }
+      });
+    }, 250);
+  }
+
+  function initAllPages() {
+    initTrackPage();
+    initDestinationsPage();
     initSupportPage();
     initMobileBottomNav();
     bootAnimmaster();
+    initPjaxNavigation();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initAllPages);
+  } else {
+    initAllPages();
   }
 
   if ("serviceWorker" in navigator) {

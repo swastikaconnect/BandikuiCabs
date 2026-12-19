@@ -3,125 +3,149 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://nzoylzpbmrskhmrkgwxp.supabase.co; base-uri 'self';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Track Your Ride | BandikuiCabs</title>
   <meta name="description" content="Track your BandikuiCabs booking status live using your 10-digit mobile number." />
   <meta name="theme-color" content="#ffffff" />
   <meta name="color-scheme" content="light" />
-  <link rel="icon" href="../favicon.ico" />
-  <link rel="stylesheet" href="../assets/css/global.css?v=10.7" />
-  <style>
-    body.trk-body { padding-top: 0; background: #f8fafc; color: #0f172a; min-height: 100vh; }
-    .trk-topbar { background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 13px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; position: sticky; top: 0; z-index: 30; }
-    .trk-wrap { max-width: 680px; margin: 0 auto; padding: 26px 16px 60px; }
-    .trk-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 22px; padding: 22px 20px; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05); margin-bottom: 18px; }
-    .trk-form { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-    .trk-input { flex: 1; min-width: 200px; padding: 13px 16px; border-radius: 14px; border: 1.5px solid #cbd5e1; font-size: 15px; font-weight: 600; outline: none; background: #f8fafc; }
-    .trk-input:focus { border-color: #eab308; background: #ffffff; box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.22); }
-    .trk-item { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 16px 18px; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04); }
-    .trk-item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
-    .trk-badge { font-size: 11px; font-weight: 800; padding: 4px 11px; border-radius: 9999px; }
-    .trk-row { font-size: 13.5px; color: #334155; margin-bottom: 5px; line-height: 1.5; }
-  </style>
+  <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/global.css?v=12.0" />
+  <script defer src="https://unpkg.com/lucide@latest"></script>
 </head>
-<body class="trk-body">
-  <header class="trk-topbar">
-    <a href="../index.html" class="bc-btn bc-btn-outline" style="padding:8px 14px;border-radius:9999px;font-size:13px;">&larr; Home</a>
-    <strong style="font-size:16px;">Track Your Ride</strong>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <button type="button" id="trk-refresh-btn" class="bc-btn bc-btn-outline" title="Refresh Status" aria-label="Refresh Status" style="padding:8px 11px;border-radius:9999px;font-size:14px;line-height:1;">&#8635;</button>
-      <a href="book-cab.html" class="bc-btn bc-btn-volt" style="padding:8px 14px;border-radius:9999px;font-size:13px;">Book Cab</a>
+<body class="bc-has-bottom-nav trk-body">
+<header class="bc-nav">
+  <div class="bc-nav-inner">
+    <a class="bc-brand" href="../index.html">
+      <img src="../assets/img/logo.svg" alt="BandikuiCabs Logo" />
+      <div class="bc-brand-name">Bandikui<span>Cabs</span></div>
+    </a>
+    <nav class="bc-nav-links" aria-label="Main navigation">
+      <a class="bc-nav-link" href="../index.html">Home</a>
+      <a class="bc-nav-link" href="../p/book-cab.html">Book Cab</a>
+      <a class="bc-nav-link active" href="../p/track.html">Track Ride</a>
+      <a class="bc-nav-link" href="../p/destinations.html">Destinations</a>
+      <a class="bc-nav-link" href="../p/blog.html">Travel Guides</a>
+    </nav>
+    <div class="bc-nav-actions">
+      <a class="bc-nav-wa" href="https://wa.me/918094006019?text=Namaste%20BandikuiCabs%21%20Mujhe%20cab%20book%20karni%20hai%20/%20fare%20jaanna%20hai." target="_blank" rel="noopener noreferrer">
+        <i data-lucide="message-circle" style="width:16px;height:16px;"></i>
+        <span>WhatsApp +91 80940 06019</span>
+      </a>
+      <button class="bc-menu-btn" type="button" aria-label="Open menu">
+        <i data-lucide="menu"></i>
+      </button>
     </div>
-  </header>
+  </div>
+</header>
+<div class="bc-mobile-drawer" id="bc-mobile-drawer">
+  <a href="../index.html">Home</a>
+  <a href="../p/book-cab.html">Book Cab</a>
+  <a class="active" href="../p/track.html">Track Ride</a>
+  <a href="../p/destinations.html">Destinations</a>
+  <a href="../p/better-alternative-to-ola-uber-in.html">Why Us</a>
+  <a href="../p/blog.html">Travel Guides</a>
+  <a href="../p/about.html">About &amp; Vision</a>
+  <a href="../p/support.html">Support &amp; Help</a>
+  <a class="bc-mobile-cta" href="https://wa.me/918094006019?text=Namaste%20BandikuiCabs%21%20Mujhe%20cab%20book%20karni%20hai%20/%20fare%20jaanna%20hai." target="_blank" rel="noopener noreferrer">WhatsApp Message / WA Call</a>
+</div>
 
-  <main class="trk-wrap">
-    <section class="trk-card">
-      <h1 style="font-size:24px;margin-bottom:6px;">Live Booking Status</h1>
-      <p style="font-size:13.5px;color:#64748b;">Apna 10-digit WhatsApp / mobile number daalkar cab, driver aur live status dekhein.</p>
-      <form class="trk-form" id="trk-form">
-        <input class="trk-input" id="trk-phone" type="tel" inputmode="numeric" maxlength="13" placeholder="10-digit mobile number" required />
-        <button type="submit" class="bc-btn bc-btn-volt bc-btn-shine" style="padding:13px 22px;border-radius:9999px;font-size:14.5px;font-weight:800;">Check Status</button>
-      </form>
-    </section>
+<main class="trk-wrap">
+  <section class="trk-card">
+    <div class="trk-card-head">
+      <div>
+        <h1 style="font-size:24px;margin-bottom:6px;">Live Booking Status</h1>
+        <p style="font-size:13.5px;color:#64748b;">Apna 10-digit WhatsApp / mobile number daalkar cab, driver aur live status dekhein.</p>
+      </div>
+      <button type="button" id="trk-refresh-btn" class="bc-btn bc-btn-outline" title="Refresh Status" aria-label="Refresh Status" style="padding:8px 12px;border-radius:9999px;font-size:15px;line-height:1;flex-shrink:0;">&#8635;</button>
+    </div>
+    <form class="trk-form" id="trk-form">
+      <input class="trk-input" id="trk-phone" type="tel" inputmode="numeric" maxlength="13" placeholder="10-digit mobile number" required />
+      <button type="submit" class="bc-btn bc-btn-volt bc-btn-shine" style="padding:13px 22px;border-radius:9999px;font-size:14.5px;font-weight:800;">Check Status</button>
+    </form>
+  </section>
 
-    <section id="trk-results"></section>
-  </main>
+  <section id="trk-results"></section>
+</main>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="../assets/js/supabase-client.js?v=10.7"></script>
-  <script>
-    (function () {
-      var form = document.getElementById("trk-form");
-      var inp = document.getElementById("trk-phone");
-      var out = document.getElementById("trk-results");
+<footer class="bc-footer">
+  <div class="bc-container">
+    <div class="bc-footer-grid">
+      <div>
+        <div class="bc-brand" style="margin-bottom:12px;">
+          <img src="../assets/img/logo.svg" alt="BandikuiCabs Logo" />
+          <div class="bc-brand-name">Bandikui<span>Cabs</span></div>
+        </div>
+        <p style="font-size:14px;line-height:1.65;max-width:300px;">
+          Bandikui's modern local &amp; outstation mobility platform. Fast 10-minute station pickups, verified drivers, and instant WhatsApp support.
+        </p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="../p/book-cab.html">Book a Cab</a></li>
+          <li><a href="../p/track.html">Track My Booking</a></li>
+          <li><a href="../p/destinations.html">Destinations &amp; Packages</a></li>
+          <li><a href="../p/bandikui-to-mehandipur-balaji-taxi.html">Mehndipur Balaji Cab</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="../p/about.html">About &amp; Vision</a></li>
+          <li><a href="../p/better-alternative-to-ola-uber-in.html">Why BandikuiCabs</a></li>
+          <li><a href="../p/blog.html">14 Travel Guides</a></li>
+          <li><a href="../p/privacy.html">Privacy Policy</a></li>
+          <li><a href="../p/terms.html">Terms of Service</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>24/7 WhatsApp Dispatch</h4>
+        <ul>
+          <li><a href="https://wa.me/918094006019?text=Namaste%20BandikuiCabs%21%20Mujhe%20cab%20book%20karni%20hai%20/%20fare%20jaanna%20hai." target="_blank" rel="noopener noreferrer"><strong>WhatsApp Text / Call: +91 80940 06019</strong></a></li>
+          <li><a href="tel:+918094006019">Phone: +91 80940 06019</a></li>
+          <li><a href="mailto:nkspandit063@gmail.com">Email: nkspandit063@gmail.com</a></li>
+          <li><a href="https://maps.app.goo.gl/t37sC3Nw535McnMA7" target="_blank" rel="noopener noreferrer">Railway Station &amp; Taxi Stand, Bandikui 303313</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bc-footer-bottom">
+      <div>&copy; <span id="bc-year"></span> BandikuiCabs (BandikuiCabs.in). All rights reserved.</div>
+      <div>Direct Mobility Platform &bull; Zero Surge Pricing</div>
+    </div>
+  </div>
+</footer>
 
-      function esc(s) {
-        return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-      }
+<nav class="bc-mobile-bottom-nav" aria-label="Mobile bottom navigation">
+  <a class="bc-bottom-item" href="../index.html">
+    <i data-lucide="home"></i>
+    <span>Home</span>
+  </a>
+  <a class="bc-bottom-item" href="../p/book-cab.html">
+    <i data-lucide="car"></i>
+    <span>Book</span>
+  </a>
+  <a class="bc-bottom-item active" href="../p/track.html">
+    <i data-lucide="map-pin"></i>
+    <span>Track</span>
+  </a>
+  <a class="bc-bottom-item" href="../p/destinations.html">
+    <i data-lucide="compass"></i>
+    <span>Routes</span>
+  </a>
+  <a class="bc-bottom-item bc-bottom-support" href="../p/support.html">
+    <i data-lucide="life-buoy"></i>
+    <span>Support</span>
+  </a>
+</nav>
 
-      async function lookup(digits) {
-        if (digits.length !== 10) {
-          out.innerHTML = '<div class="trk-item" style="background:#fef2f2;border-color:#fecaca;color:#b91c1c;font-weight:700;">Kripya 10-digit valid mobile number enter karein.</div>';
-          return;
-        }
-        out.innerHTML = '<div class="trk-item" style="text-align:center;color:#64748b;font-weight:600;">Live booking status check ho raha hai...</div>';
-        var sb = window.BC_SB;
-        if (!sb) {
-          out.innerHTML = '<div class="trk-item" style="color:#b91c1c;font-weight:700;">Live server se connect nahi ho paya.</div>';
-          return;
-        }
-        try {
-          var res = await sb.from("bookings").select("*").eq("customer_phone", digits).order("created_at", { ascending: false }).limit(15);
-          var rows = (res && res.data) || [];
-          if (!rows.length) {
-            out.innerHTML = '<div class="trk-item" style="text-align:center;color:#64748b;font-weight:600;">Is number (' + esc(digits) + ') par koi booking nahi mili.</div>';
-            return;
-          }
-          out.innerHTML = rows.map(function (b) {
-            var st = String(b.status || "pending").toLowerCase();
-            var bg = st === "completed" ? "#dcfce7;color:#15803d" : st === "confirmed" ? "#dbeafe;color:#1d4ed8" : st === "cancelled" ? "#fee2e2;color:#b91c1c" : "#fef9c3;color:#a16207";
-            var fare = b.final_fare || b.fare || b.estimated_fare || "";
-            var dt = b.created_at ? new Date(b.created_at).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
-            return (
-              '<div class="trk-item">' +
-                '<div class="trk-item-top">' +
-                  '<div><strong style="font-size:15px;">#' + esc(b.id) + ' &bull; ' + esc(b.customer_name || "Rider") + '</strong> <span style="font-size:12px;color:#64748b;">' + esc(dt) + '</span></div>' +
-                  '<span class="trk-badge" style="background:' + bg + ';">' + esc(st.toUpperCase()) + '</span>' +
-                '</div>' +
-                '<div class="trk-row"><b>Route:</b> ' + esc(b.pickup || "-") + ' &rarr; ' + esc(b.destination || "-") + '</div>' +
-                '<div class="trk-row"><b>Cab &amp; Driver:</b> ' + esc(b.vehicle_name || b.vehicle_model || "-") + (b.driver_name ? " (" + esc(b.driver_name) + ")" : "") + '</div>' +
-                '<div class="trk-row"><b>Trip:</b> ' + esc(b.trip_type || "-") + ' &bull; ' + esc(b.ac_pref || "AC") + (fare ? ' &bull; <b>Fare:</b> ₹' + esc(fare) : '') + '</div>' +
-                '<div style="margin-top:10px;padding-top:10px;border-top:1px solid #f1f5f9;">' +
-                  '<a href="https://wa.me/918094006019?text=' + encodeURIComponent("Namaste BandikuiCabs, Booking #" + b.id + " (" + digits + ") ka update chahiye.") + '" target="_blank" rel="noopener" class="bc-btn bc-btn-wa" style="padding:8px 14px;border-radius:9999px;font-size:12.5px;">WhatsApp Help</a>' +
-                '</div>' +
-              '</div>'
-            );
-          }).join("");
-        } catch (err) {
-          out.innerHTML = '<div class="trk-item" style="color:#b91c1c;">Error: ' + esc(err.message || "failed") + '</div>';
-        }
-      }
-
-      form.addEventListener("submit", function (e) {
-        e.preventDefault();
-        lookup((inp.value || "").replace(/\D/g, "").slice(-10));
-      });
-
-      var refBtn = document.getElementById("trk-refresh-btn");
-      if (refBtn) {
-        refBtn.addEventListener("click", function () {
-          var d = (inp.value || "").replace(/\D/g, "").slice(-10);
-          if (d.length === 10) lookup(d);
-        });
-      }
-
-      try {
-        var saved = (localStorage.getItem("bc_last_phone") || "").replace(/\D/g, "").slice(-10);
-        if (saved.length === 10) {
-          inp.value = saved;
-          lookup(saved);
-        }
-      } catch (e) {}
-    })();
-  </script>
+<script defer src="../assets/js/data.js?v=10.0"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script defer src="../assets/js/supabase-client.js?v=10.0"></script>
+<script defer src="../assets/js/global.js?v=12.0"></script>
 </body>
 </html>

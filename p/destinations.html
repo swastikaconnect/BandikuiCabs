@@ -19,11 +19,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/css/global.css?v=10.0" />
+  <link rel="stylesheet" href="../assets/css/global.css?v=12.0" />
   <script defer src="https://unpkg.com/lucide@latest"></script>
   
 </head>
-<body>
+<body class="bc-has-bottom-nav">
 <header class="bc-nav">
   <div class="bc-nav-inner">
     <a class="bc-brand" href="../index.html">
@@ -33,7 +33,7 @@
     <nav class="bc-nav-links" aria-label="Main navigation">
       <a class="bc-nav-link" href="../index.html">Home</a>
       <a class="bc-nav-link" href="../p/book-cab.html">Book Cab</a>
-      <a class="bc-nav-link" href="../p/book-cab.html#track">Track Ride</a>
+      <a class="bc-nav-link" href="../p/track.html">Track Ride</a>
       <a class="bc-nav-link active" href="../p/destinations.html">Destinations</a>
       <a class="bc-nav-link" href="../p/blog.html">Travel Guides</a>
     </nav>
@@ -136,186 +136,31 @@
 <script defer src="../assets/js/data.js?v=10.0"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script defer src="../assets/js/supabase-client.js?v=10.0"></script>
-<script defer src="../assets/js/global.js?v=10.0"></script>
+<script defer src="../assets/js/global.js?v=12.0"></script>
 <script>
-(function(){
-  function runPage(){
-  var DATA = window.BC_DATA;
-  var sb = window.BC_SB;
-  var esc = window.BC_UTIL.escapeHtml;
-  var cat = "all", q = "";
-  var placesList = DATA.destinations.slice();
-  var grid = document.getElementById("dest-grid");
-  function render(){
-    var list = placesList.filter(function(d){
-      var c = (d.category || d.type || "").toLowerCase();
-      var tags = Array.isArray(d.tags) ? d.tags.join(" ").toLowerCase() : "";
-      if (cat !== "all" && c !== cat && !tags.includes(cat) && !(cat === "temple" && tags.includes("religious")) && !(cat === "wildlife" && tags.includes("nature"))) return false;
-      var text = (d.name + " " + (d.desc || d.desc_text || "") + " " + (d.tag || d.type || "")).toLowerCase();
-      if (q && !text.includes(q)) return false;
-      return true;
-    });
-    if (!list.length){
-      grid.innerHTML = '<div class="bc-card" style="grid-column:1/-1;text-align:center;">No matching destinations found. <a href="book-cab.html" style="text-decoration:underline;font-weight:700;">Book custom destination &rarr;</a></div>';
-      return;
-    }
-    grid.innerHTML = list.map(function(d){
-      var c = (d.category || "").toLowerCase();
-      var nLow = (d.name || "").toLowerCase();
-      var imgFile = d.img || "dest-village.jpg";
-      if (!d.img) {
-        if (nLow.indexOf("khatu") !== -1) imgFile = "dest-khatu.jpg";
-        else if (nLow.indexOf("salasar") !== -1) imgFile = "dest-salasar.jpg";
-        else if (nLow.indexOf("balaji") !== -1 || nLow.indexOf("mata") !== -1 || nLow.indexOf("ajmer") !== -1 || nLow.indexOf("pandupol") !== -1 || nLow.indexOf("mahavir") !== -1 || nLow.indexOf("kaila") !== -1 || c === "temple") imgFile = "dest-balaji.jpg";
-        else if (nLow.indexOf("abhaneri") !== -1) imgFile = "dest-abhaneri.jpg";
-        else if (nLow.indexOf("jaipur") !== -1 || nLow.indexOf("agra") !== -1) imgFile = "dest-jaipur.jpg";
-        else if (nLow.indexOf("bhangarh") !== -1 || nLow.indexOf("sariska") !== -1 || nLow.indexOf("ranthambore") !== -1 || c === "wildlife" || c === "heritage") imgFile = "dest-safari.jpg";
-        else if (c === "hospital") imgFile = "dest-hospital.jpg";
-        else if (nLow.indexOf("delhi") !== -1 || nLow.indexOf("airport") !== -1) imgFile = "dest-airport.jpg";
-      }
-
-      var tripParam = c === "city" ? "oneway" : "sameday";
-      var calc = window.BC_UTIL.calcFare;
-      var roundEst = calc ? calc(d.km || 20, "sameday") : (Math.max(400, (d.km || 20) * 40) + 100);
-      var oneWayEst = calc ? calc(d.km || 20, "oneway") : Math.max(400, roundEst - 100);
-      var tagText = d.tag ? (d.tag + " • " + (d.highlight || "Popular")) : (d.type || "Destination");
-      var descText = d.desc || d.desc_text || "";
-      var mapQ = d.mapQuery || (d.name + ", Rajasthan");
-      var href = "book-cab.html?dest=" + encodeURIComponent(d.name) + "&km=" + encodeURIComponent(d.km || 0) + "&trip=" + tripParam;
-      var SLUG_MAP = {
-        "mehndipur balaji temple": "mehndipur-balaji",
-        "abhaneri chand baori & harshat mata": "abhaneri-chand-baori",
-        "dausa city & district hq": "dausa",
-        "narayani mata temple (alwar)": "narayani-mata",
-        "sariska tiger reserve & pandupol": "sariska-tiger-reserve",
-        "jaipur city & airport (jai)": "jaipur",
-        "ranthambore national park": "ranthambore",
-        "agra taj mahal & fatehpur sikri": "agra",
-        "khatu shyam ji temple": "khatu-shyam-ji",
-        "delhi ncr & igi airport (del)": "delhi-igi-airport",
-        "ajmer sharif & pushkar": "ajmer-pushkar",
-        "salasar balaji temple": "salasar-balaji"
-      };
-      var fallbackSlug = SLUG_MAP[nLow] || (d.name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-      var routeLink = d.routeUrl || ("../routes/bandikui-to-" + fallbackSlug + "-taxi.html");
-      return '<div class="bc-card" style="display:flex;flex-direction:column;justify-content:space-between;padding:18px;">' +
-        '<div>' +
-          '<div class="bc-fleet-photo" style="margin-bottom:14px;"><img src="../assets/img/' + imgFile + '" alt="' + esc(d.name) + '" loading="lazy" /></div>' +
-          '<span class="bc-tag bc-tag-link">' + esc(tagText) + '</span>' +
-          '<h3>' + esc(d.name) + '</h3>' +
-          '<div style="font-size:13px;font-weight:700;color:#16a34a;margin:6px 0 10px;">' + esc(d.km) + ' km' + (d.duration ? ' &bull; ' + esc(d.duration) : '') + ' &bull; Round Trip Rs.' + roundEst.toLocaleString("en-IN") + ' &bull; 1-Way Rs.' + oneWayEst.toLocaleString("en-IN") + '</div>' +
-          '<p style="margin-bottom:16px;">' + esc(descText) + '</p>' +
-        '</div>' +
-        '<div style="display:flex;gap:8px;">' +
-          '<a class="bc-btn bc-btn-volt" href="' + href + '" style="flex:1;padding:10px 12px;font-size:13px;justify-content:center;">Book Cab &rarr;</a>' +
-          '<a class="bc-btn bc-btn-outline" href="' + esc(routeLink) + '" style="flex:1;padding:10px 12px;font-size:13px;justify-content:center;">View Route &rarr;</a>' +
-        '</div>' +
-      '</div>';
-    }).join("");
-    grid.querySelectorAll("[data-map-q]").forEach(function(btn){
-      btn.addEventListener("click", function(){
-        var mq = btn.getAttribute("data-map-q");
-        var mn = btn.getAttribute("data-map-name");
-        var mk = btn.getAttribute("data-map-km");
-        var frame = document.getElementById("dest-map-frame");
-        var title = document.getElementById("dest-map-title");
-        var openA = document.getElementById("dest-map-open");
-        var wrap = document.getElementById("dest-map-wrap");
-        var enc = encodeURIComponent(mq).replace(/%20/g, "+");
-        if (frame) frame.src = "https://www.google.com/maps/embed?origin=mfe&pb=!1m5!4m4!4m1!2sBandikui+Railway+Station,+Rajasthan!4m1!2s" + enc;
-        if (title) title.textContent = "Google Maps Route: Bandikui Station → " + mn + " (" + mk + " km)";
-        if (openA) openA.href = "https://maps.google.com/?saddr=Bandikui+Railway+Station,+Rajasthan&daddr=" + enc;
-        if (wrap) wrap.scrollIntoView({ behavior: "smooth", block: "center" });
-      });
-    });
-  }
-  document.querySelectorAll("#dest-chips .bc-chip-btn").forEach(function(b){
-    b.addEventListener("click", function(){
-      cat = b.getAttribute("data-cat");
-      document.querySelectorAll("#dest-chips .bc-chip-btn").forEach(function(x){ x.classList.toggle("active", x === b); });
-      render();
-    });
-  });
-  var searchInp = document.getElementById("dest-search");
-  var suggBox = document.getElementById("dest-sugg-box");
-  searchInp.addEventListener("input", function(e){
-    q = e.target.value.trim().toLowerCase();
-    render();
-    if (!suggBox) return;
-    if (!q) { suggBox.classList.remove("open"); suggBox.innerHTML = ""; return; }
-    var matches = placesList.filter(function(d){ return (d.name || "").toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
-    if (!matches.length) { suggBox.classList.remove("open"); suggBox.innerHTML = ""; return; }
-    suggBox.innerHTML = matches.map(function(m){
-      return '<div class="bc-sugg-item" data-sugg-name="' + esc(m.name) + '"><span>' + esc(m.name) + '</span><small style="color:#64748b;">' + esc(m.km || 0) + ' km</small></div>';
-    }).join("");
-    suggBox.classList.add("open");
-  });
-  if (suggBox) {
-    suggBox.addEventListener("click", function(e){
-      var item = e.target.closest("[data-sugg-name]");
-      if (!item) return;
-      var val = item.getAttribute("data-sugg-name");
-      searchInp.value = val;
-      q = val.toLowerCase();
-      suggBox.classList.remove("open");
-      render();
-    });
-    document.addEventListener("click", function(e){
-      if (!e.target.closest(".bc-search-box")) suggBox.classList.remove("open");
-    });
-  }
-  render();
-  if (sb) {
-    sb.from("places").select("*").order("name").then(function(res){
-      if (res && !res.error && res.data && res.data.length) {
-        placesList = (window.BC_UTIL && window.BC_UTIL.mergePlaces)
-          ? window.BC_UTIL.mergePlaces(DATA.destinations, res.data)
-          : DATA.destinations.slice();
-        render();
-      }
-    });
-  }
-  }
-  var extraLoaded = false;
-  function bootDest() {
-    if (!window.BC_DATA || !window.BC_UTIL) return;
-    if (extraLoaded) {
-      runPage();
-      return;
-    }
-    fetch("../routes-list.json?v=11.7").then(function (r) { return r.json(); }).then(function (extraRoutes) {
-      extraLoaded = true;
-      if (Array.isArray(extraRoutes) && extraRoutes.length) {
-        var existingNames = {};
-        (window.BC_DATA.destinations || []).forEach(function (d) {
-          existingNames[String(d.name || "").toLowerCase()] = true;
-        });
-        extraRoutes.forEach(function (r) {
-          var nm = String(r.name || "");
-          if (!nm || existingNames[nm.toLowerCase()]) return;
-          var c = String(r.cat || "").toLowerCase();
-          var catKey = c.indexOf("hospital") !== -1 ? "hospital" : c.indexOf("temple") !== -1 ? "temple" : (c.indexOf("nearby") !== -1 || c.indexOf("district") !== -1) ? "town" : (c.indexOf("heritage") !== -1 || c.indexOf("wildlife") !== -1) ? (c.indexOf("wildlife") !== -1 ? "wildlife" : "heritage") : "city";
-          window.BC_DATA.destinations.push({
-            name: nm,
-            km: Number(r.km || 15),
-            category: catKey,
-            type: catKey,
-            desc: r.cat + " (" + r.time + ") — Dedicated route page & 10-min Bandikui pickup.",
-            img: r.img || "",
-            routeUrl: "../routes/bandikui-to-" + r.slug + "-taxi.html"
-          });
-          existingNames[nm.toLowerCase()] = true;
-        });
-      }
-      runPage();
-    }).catch(function () {
-      extraLoaded = true;
-      runPage();
-    });
-  }
-  if (window.BC_DATA && window.BC_UTIL) bootDest();
-  else document.addEventListener("DOMContentLoaded", bootDest);
-})();
+// Destinations initializer handled by global.js initDestinationsPage()
 </script>
+<nav class="bc-mobile-bottom-nav" aria-label="Mobile bottom navigation">
+  <a class="bc-bottom-item" href="../index.html">
+    <i data-lucide="home"></i>
+    <span>Home</span>
+  </a>
+  <a class="bc-bottom-item" href="../p/book-cab.html">
+    <i data-lucide="car"></i>
+    <span>Book</span>
+  </a>
+  <a class="bc-bottom-item" href="../p/track.html">
+    <i data-lucide="map-pin"></i>
+    <span>Track</span>
+  </a>
+  <a class="bc-bottom-item active" href="../p/destinations.html">
+    <i data-lucide="compass"></i>
+    <span>Routes</span>
+  </a>
+  <a class="bc-bottom-item bc-bottom-support" href="../p/support.html">
+    <i data-lucide="life-buoy"></i>
+    <span>Support</span>
+  </a>
+</nav>
 </body>
 </html>
