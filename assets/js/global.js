@@ -2073,7 +2073,7 @@
       grid.innerHTML = list.map(function (d) {
         var c = (d.category || "").toLowerCase();
         var nLow = (d.name || "").toLowerCase();
-        var imgFile = d.img || "dest-village.jpg";
+        var imgFile = String(d.img || "dest-village.jpg").replace(/^(\.\.\/)?(assets\/img\/)?/, "");
         if (!d.img) {
           if (nLow.indexOf("khatu") !== -1) imgFile = "dest-khatu.jpg";
           else if (nLow.indexOf("salasar") !== -1) imgFile = "dest-salasar.jpg";
@@ -2440,6 +2440,7 @@
       var curMain = document.querySelector("main");
       if (!curMain || !entry || !entry.main) return;
       if (curMain !== entry.main) {
+        document.querySelectorAll("body > .bc-page-hero").forEach(function (el) { el.remove(); });
         entry.main.classList.remove("bc-pjax-in");
         curMain.replaceWith(entry.main);
         void entry.main.offsetWidth;
