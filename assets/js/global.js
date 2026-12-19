@@ -2101,6 +2101,7 @@
   }
 
   var destExtraLoaded = false;
+  var destKnownSlugs = {};
   function initDestinationsPage() {
     var grid = document.getElementById("dest-grid");
     if (!grid || !window.BC_DATA || grid.dataset.bcBound === "1") return;
@@ -2146,10 +2147,18 @@
         var href = ROOT + "p/book-cab.html?dest=" + encodeURIComponent(d.name) + "&km=" + encodeURIComponent(d.km || 0) + "&trip=" + tripParam;
         var SLUG_MAP = {
           "mehndipur balaji temple": "mehndipur-balaji",
+          "mehndipur balaji": "mehndipur-balaji",
           "abhaneri chand baori & harshat mata": "abhaneri-chand-baori",
+          "abhaneri chand baori": "abhaneri-chand-baori",
+          "harshat mata temple": "harshat-mata-abhaneri",
+          "bhangarh fort": "bhangarh-fort",
           "dausa city & district hq": "dausa",
+          "dausa fort": "dausa",
+          "geejgarh fort": "geejgarh",
           "narayani mata temple (alwar)": "narayani-mata",
           "sariska tiger reserve & pandupol": "sariska-tiger-reserve",
+          "sariska tiger reserve": "sariska-tiger-reserve",
+          "pandupol hanuman temple": "pandupol-hanuman-ji",
           "jaipur city & airport (jai)": "jaipur",
           "ranthambore national park": "ranthambore",
           "agra taj mahal & fatehpur sikri": "agra",
@@ -2159,11 +2168,16 @@
           "salasar balaji temple": "salasar-balaji"
         };
         var fallbackSlug = SLUG_MAP[nLow] || (d.name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+        var hasRoutePage = Boolean(d.routeUrl || SLUG_MAP[nLow] || destKnownSlugs[fallbackSlug]);
         var routeRaw = d.routeUrl ? d.routeUrl.replace(/^\.\.\//, "") : ("routes/bandikui-to-" + fallbackSlug + "-taxi.html");
         var routeLink = /^https?:/i.test(routeRaw) ? routeRaw : (ROOT + routeRaw);
+        routeLink = routeLink.replace(/\/p\/routes\//g, '/routes/').replace(/\/p\/p\//g, '/p/');
+        var mapFallbackUrl = "https://maps.google.com/?saddr=Bandikui+Railway+Station,+Rajasthan&daddr=" + encodeURIComponent(d.mapQuery || (d.name + ", Rajasthan"));
+        var secondBtn = hasRoutePage
+          ? '<a class="bc-btn bc-btn-outline" href="' + escapeHtml(routeLink) + '" style="flex:1;padding:10px 12px;font-size:13px;justify-content:center;">View Route &rarr;</a>'
+          : '<a class="bc-btn bc-btn-outline" href="' + escapeHtml(mapFallbackUrl) + '" target="_blank" rel="noopener noreferrer" style="flex:1;padding:10px 12px;font-size:13px;justify-content:center;">View Map &nearr;</a>';
         var eager = idx < 6 ? ' fetchpriority="high"' : '';
         var imgSrc = (ROOT + 'assets/img/' + imgFile).replace(/\/p\/assets\//g, '/assets/');
-        routeLink = routeLink.replace(/\/p\/routes\//g, '/routes/').replace(/\/p\/p\//g, '/p/');
         return '<div class="bc-card" style="display:flex;flex-direction:column;justify-content:space-between;padding:18px;">' +
           '<div>' +
             '<div class="bc-fleet-photo" style="margin-bottom:14px;"><img src="' + imgSrc + '" alt="' + escapeHtml(d.name) + '"' + eager + ' onerror="if(!this.dataset.retried){this.dataset.retried=1;this.src=this.src.split(\'?\')[0]+\'?r=1\';}" /></div>' +
@@ -2174,7 +2188,7 @@
           '</div>' +
           '<div style="display:flex;gap:8px;">' +
             '<a class="bc-btn bc-btn-volt" href="' + href + '" style="flex:1;padding:10px 12px;font-size:13px;justify-content:center;">Book Cab &rarr;</a>' +
-            '<a class="bc-btn bc-btn-outline" href="' + escapeHtml(routeLink) + '" style="flex:1;padding:10px 12px;font-size:13px;justify-content:center;">View Route &rarr;</a>' +
+            secondBtn +
           '</div>' +
         '</div>';
       }).join("");
@@ -2245,6 +2259,7 @@
           existingNames[String(d.name || "").toLowerCase()] = true;
         });
         extraRoutes.forEach(function (r) {
+          if (r && r.slug) destKnownSlugs[String(r.slug)] = true;
           var nm = String(r.name || "");
           if (!nm || existingNames[nm.toLowerCase()]) return;
           var c = String(r.cat || "").toLowerCase();
