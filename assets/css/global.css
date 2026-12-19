@@ -2639,6 +2639,10 @@ body.bc-app-book #bc-pwa-banner {
 }
 
 @media (max-width: 1024px) {
+  header.bc-nav .bc-nav-wa {
+    display: none !important;
+  }
+
   body.bc-has-bottom-nav {
     padding-bottom: 74px;
   }
