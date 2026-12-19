@@ -1,4 +1,4 @@
-const CACHE_NAME = "bandikuicabs-v21";
+const CACHE_NAME = "bandikuicabs-v22";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -6,6 +6,7 @@ const CORE_ASSETS = [
   "./assets/css/global.css",
   "./assets/js/data.js",
   "./assets/js/global.js",
+  "./assets/js/supabase-client.js",
   "./p/book-cab.html",
   "./p/track.html",
   "./p/drivers.html",

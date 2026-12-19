@@ -1892,7 +1892,9 @@
             return;
           }
           try {
+            try { localStorage.setItem("bc_last_phone", digits); } catch (e) {}
             var res = await sbLive.from("bookings").select("*").eq("customer_phone", digits).order("created_at", { ascending: false }).limit(10);
+            if (res && res.error) throw new Error(res.error.message || "Connection error");
             var rows = (res && res.data) || [];
             if (!rows.length) {
               trackResults.innerHTML = '<div style="padding:16px;text-align:center;background:#f8fafc;border-radius:12px;color:#64748b;font-size:13px;font-weight:600;">Is number (' + escapeHtml(digits) + ') par koi booking nahi mili.</div>';
@@ -1980,13 +1982,17 @@
         return;
       }
       out.innerHTML = '<div class="trk-item" style="text-align:center;color:#64748b;font-weight:600;">Live booking status check ho raha hai...</div>';
+      try { localStorage.setItem("bc_last_phone", digits); } catch (e) {}
       var sbLive = window.BC_SB;
       if (!sbLive) {
-        out.innerHTML = '<div class="trk-item" style="color:#b91c1c;font-weight:700;">Live server se connect nahi ho paya.</div>';
+        out.innerHTML = '<div class="trk-item" style="color:#b91c1c;font-weight:700;">Live server se connect nahi ho paya. <button type="button" id="trk-retry-btn" class="bc-btn bc-btn-outline" style="margin-left:8px;padding:6px 12px;font-size:12px;">Retry</button></div>';
+        var rb0 = document.getElementById("trk-retry-btn");
+        if (rb0) rb0.addEventListener("click", function () { lookup(digits); });
         return;
       }
       try {
         var res = await sbLive.from("bookings").select("*").eq("customer_phone", digits).order("created_at", { ascending: false }).limit(15);
+        if (res && res.error) throw new Error(res.error.message || "Server error");
         var rows = (res && res.data) || [];
         if (!rows.length) {
           out.innerHTML = '<div class="trk-item" style="text-align:center;color:#64748b;font-weight:600;">Is number (' + escapeHtml(digits) + ') par koi booking nahi mili.</div>';
@@ -2013,7 +2019,9 @@
           );
         }).join("");
       } catch (err) {
-        out.innerHTML = '<div class="trk-item" style="color:#b91c1c;">Error: ' + escapeHtml(err.message || "failed") + '</div>';
+        out.innerHTML = '<div class="trk-item" style="color:#b91c1c;font-weight:600;">Live server se connect nahi ho paya (' + escapeHtml((err && err.message) || "network error") + '). <button type="button" id="trk-retry-btn" class="bc-btn bc-btn-outline" style="margin-left:8px;padding:6px 12px;font-size:12px;">Retry</button></div>';
+        var rb = document.getElementById("trk-retry-btn");
+        if (rb) rb.addEventListener("click", function () { lookup(digits); });
       }
     }
 
