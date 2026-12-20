@@ -1334,8 +1334,6 @@
   var watcherObs = null;
   function tagWatchedElements() {
     var groups = [
-      ".bc-gv-grid .bc-gv-card",
-      ".bc-gd-grid .bc-gd-card",
       ".bc-section-head",
       ".bc-photo-grid .bc-photo-card",
       ".bc-garage-controls",
@@ -1407,6 +1405,16 @@
 
     revealVisibleWatched();
     setTimeout(revealVisibleWatched, 350);
+
+    var watchScrollTick = false;
+    window.addEventListener("scroll", function () {
+      if (watchScrollTick) return;
+      watchScrollTick = true;
+      requestAnimationFrame(function () {
+        watchScrollTick = false;
+        revealVisibleWatched();
+      });
+    }, { passive: true });
   }
 
   function attachSpotlightHover() {

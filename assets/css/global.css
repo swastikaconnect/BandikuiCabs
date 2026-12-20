@@ -1981,9 +1981,12 @@ body.bc-app-book #bc-pwa-banner {
 .bc-gd-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  align-content: start;
   gap: 12px;
   max-height: 440px;
   overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
   padding-right: 2px;
 }
 .bc-gv-card,
@@ -1992,18 +1995,21 @@ body.bc-app-book #bc-pwa-banner {
   flex-direction: column;
   justify-content: space-between;
   gap: 12px;
+  flex-shrink: 0;
   background: #ffffff;
   border: 1.5px solid #cbd5e1;
   border-radius: 18px;
   padding: 14px 16px;
   box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
-  transition: transform 0.2s var(--ease-anim), border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.bc-gv-card:hover,
-.bc-gd-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--volt-deep);
-  box-shadow: 0 12px 26px -10px rgba(15, 23, 42, 0.12);
+@media (hover: hover) {
+  .bc-gv-card:hover,
+  .bc-gd-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--volt-deep);
+    box-shadow: 0 12px 26px -10px rgba(15, 23, 42, 0.12);
+  }
 }
 .bc-gv-top {
   display: flex;
@@ -3120,11 +3126,14 @@ body.bc-app-book #bc-pwa-banner {
   .bc-garage-drivers-shelf { padding: 12px; }
   .bc-gv-grid,
   .bc-gd-grid {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr;
+    align-content: start;
     gap: 10px;
     max-height: 420px;
     overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
     padding-right: 0;
   }
   .bc-gv-card,
