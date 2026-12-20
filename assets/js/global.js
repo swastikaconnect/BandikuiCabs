@@ -1471,17 +1471,23 @@
     startGl();
   }
 
-  // Interactive Snap + Physics Review Carousel Slider + Verified Rider Review Gate
+  // Interactive Snap + Physics Review Carousel Slider + Unified Verified Review Hub
   function createReviewSlideEl(r) {
     var slide = document.createElement("div");
-    slide.className = "bc-card bc-slide";
+    slide.className = "bc-card bc-slide bc-rev-card";
     var stars = "";
     var n = Math.max(1, Math.min(5, Number(r.rating) || 5));
     for (var i = 0; i < n; i++) stars += "&#9733;";
     var initials = String(r.name || "R").trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join("") || "R";
+    slide.setAttribute("data-rating", String(n));
     slide.innerHTML =
-      '<div class="bc-stars">' + stars + '</div>' +
-      '<p class="bc-review-quote">&ldquo;' + escapeHtml(r.comment) + '&rdquo;</p>' +
+      '<div class="bc-rev-card-body">' +
+        '<div class="bc-rev-card-top">' +
+          '<div class="bc-stars" aria-label="' + n + ' out of 5 stars">' + stars + '</div>' +
+          '<span class="bc-rev-trip-tag">Verified Ride</span>' +
+        '</div>' +
+        '<p class="bc-review-quote">&ldquo;' + escapeHtml(r.comment) + '&rdquo;</p>' +
+      '</div>' +
       '<div class="bc-reviewer">' +
         '<div class="bc-avatar">' + escapeHtml(initials) + '</div>' +
         '<div><strong style="display:inline-flex;align-items:center;gap:5px;">' + escapeHtml(r.name) + ' ' + VERIFIED_TICK_SVG + '</strong><small style="color:#64748b;display:block;">' + escapeHtml(r.route || "Verified Rider") + '</small></div>' +
@@ -1511,9 +1517,26 @@
     var slides = wrap.querySelectorAll(".bc-slide");
     if (!slides.length) return;
 
+    var avgEl = document.getElementById("bc-rev-avg-score");
+    var countEl = document.getElementById("bc-rev-count-label");
+    function updateReviewSummary() {
+      slides = wrap.querySelectorAll(".bc-slide");
+      var total = slides.length;
+      var sum = 0;
+      slides.forEach(function (s) {
+        var r = Number(s.getAttribute("data-rating")) || 5;
+        sum += Math.max(1, Math.min(5, r));
+      });
+      var avg = total ? (sum / total).toFixed(1) : "5.0";
+      if (avgEl) avgEl.textContent = avg;
+      if (countEl) countEl.textContent = total + " Verified Rider Reviews \u2022 100% Real Bookings";
+    }
+    updateReviewSummary();
+
     var curIdx = 0;
     var autoTimer = null;
     var paused = false;
+    var isWriting = false;
 
     function perView() {
       if (window.innerWidth <= 640) return 1;
@@ -1584,14 +1607,19 @@
     buildDots();
     if (!prefersReducedMotion()) {
       autoTimer = setInterval(function () {
-        if (paused || document.hidden) return;
+        if (paused || isWriting || document.hidden) return;
         goTo(curIdx >= maxIdx() ? 0 : curIdx + 1);
       }, 5200);
     }
 
-    // Gated Review Composer (revealed only on clicking "Write a Review", then unlocked by booked mobile number)
+    // Unified Segmented Mode Switcher (Read Reviews <-> Write Verified Review)
+    var revTabRead = document.getElementById("bc-rev-tab-read");
+    var revReadPane = document.getElementById("bc-rev-read-pane");
     var revOpenBtn = document.getElementById("bc-rev-open-btn");
     var revVerifyWrap = document.getElementById("bc-rev-verify-wrap");
+    var revCancelBtn = document.getElementById("bc-rev-cancel-btn");
+    var revStep1 = document.getElementById("bc-rev-step-1");
+    var revStep2 = document.getElementById("bc-rev-step-2");
     var revPhone = document.getElementById("bc-rev-phone");
     var revVerifyBtn = document.getElementById("bc-rev-verify-btn");
     var revStatus = document.getElementById("bc-rev-status");
@@ -1599,24 +1627,48 @@
     var revName = document.getElementById("bc-rev-name");
     var revRoute = document.getElementById("bc-rev-route");
     var revText = document.getElementById("bc-rev-text");
+    var revRatingText = document.getElementById("bc-rev-rating-text");
     if (!revPhone || !revVerifyBtn || !revForm) return;
 
-    if (revOpenBtn && revVerifyWrap) {
-      revOpenBtn.addEventListener("click", function () {
-        var isNowOpen = revVerifyWrap.classList.toggle("open");
-        revOpenBtn.textContent = isNowOpen ? "Close" : "Write a Review";
-        if (isNowOpen && revPhone) revPhone.focus();
-      });
+    function setHubMode(mode) {
+      isWriting = (mode === "write");
+      if (revReadPane) revReadPane.classList.toggle("active", !isWriting);
+      if (revVerifyWrap) revVerifyWrap.classList.toggle("open", isWriting);
+      if (revTabRead) {
+        revTabRead.classList.toggle("active", !isWriting);
+        revTabRead.setAttribute("aria-selected", String(!isWriting));
+      }
+      if (revOpenBtn) {
+        revOpenBtn.classList.toggle("active", isWriting);
+        revOpenBtn.setAttribute("aria-selected", String(isWriting));
+      }
+      if (isWriting && revPhone && !verifiedPhone) {
+        setTimeout(function () { revPhone.focus(); }, 60);
+      } else if (!isWriting) {
+        requestAnimationFrame(function () { goTo(curIdx); });
+      }
     }
+
+    if (revTabRead) revTabRead.addEventListener("click", function () { setHubMode("read"); });
+    if (revOpenBtn) revOpenBtn.addEventListener("click", function () { setHubMode("write"); });
+    if (revCancelBtn) revCancelBtn.addEventListener("click", function () { setHubMode("read"); });
 
     var verifiedPhone = null;
     var selectedStars = 5;
+    var STAR_LABELS = {
+      1: "1/5 \u2022 Needs Improvement",
+      2: "2/5 \u2022 Fair",
+      3: "3/5 \u2022 Good Ride",
+      4: "4/5 \u2022 Very Good",
+      5: "5/5 \u2022 Excellent Ride"
+    };
 
     function updateStarButtons(rating) {
       selectedStars = rating;
       document.querySelectorAll("#bc-rev-stars [data-star]").forEach(function (sBtn) {
         sBtn.classList.toggle("lit", Number(sBtn.getAttribute("data-star")) <= rating);
       });
+      if (revRatingText) revRatingText.textContent = STAR_LABELS[rating] || "5/5 \u2022 Excellent Ride";
     }
     document.querySelectorAll("#bc-rev-stars [data-star]").forEach(function (sBtn) {
       sBtn.addEventListener("click", function () {
@@ -1624,11 +1676,24 @@
       });
     });
 
+    function syncStepPills(isVerified) {
+      if (revStep1) {
+        revStep1.classList.toggle("done", isVerified);
+        revStep1.classList.toggle("active", !isVerified);
+        revStep1.textContent = isVerified ? "1. Trip Verified \u2713" : "1. Verify Booked Number";
+      }
+      if (revStep2) {
+        revStep2.classList.toggle("active", isVerified);
+        revStep2.classList.remove("done");
+      }
+    }
+
     revPhone.addEventListener("input", function () {
       var cleanNow = revPhone.value.replace(/\D/g, "").slice(-10);
       if (verifiedPhone && cleanNow !== verifiedPhone) {
         verifiedPhone = null;
         revForm.classList.remove("open");
+        syncStepPills(false);
         if (revStatus) { revStatus.className = "bc-rev-status"; revStatus.textContent = ""; }
       }
     });
@@ -1637,6 +1702,7 @@
       var phone10 = revPhone.value.replace(/\D/g, "").slice(-10);
       verifiedPhone = null;
       revForm.classList.remove("open");
+      syncStepPills(false);
       if (!/^[6-9]\d{9}$/.test(phone10)) {
         revStatus.className = "bc-rev-status err";
         revStatus.textContent = "Please enter a valid 10-digit mobile number first.";
@@ -1680,10 +1746,11 @@
       }
 
       verifiedPhone = phone10;
+      syncStepPills(true);
       revStatus.className = "bc-rev-status ok";
-      revStatus.textContent = "Booking verified for +91 " + phone10 + "! You can write your review below.";
+      revStatus.textContent = "Booking verified for +91 " + phone10 + "! Rate your trip below.";
       if (revName && !revName.value && found.name) revName.value = found.name;
-      if (revRoute && !revRoute.value && found.destination) revRoute.value = "Bandikui → " + found.destination;
+      if (revRoute && !revRoute.value && found.destination) revRoute.value = "Bandikui \u2192 " + found.destination;
       revForm.classList.add("open");
       if (revText) revText.focus();
     });
@@ -1699,7 +1766,7 @@
       var routeVal = (revRoute ? revRoute.value : "").trim().slice(0, 60) || "Verified Rider";
       var commentVal = (revText ? revText.value : "").trim().slice(0, 320);
       if (!nameVal || commentVal.length < 5) {
-        alert("Please write your name and a short review comment.");
+        showToast("Please write your name and a short review comment.", "error");
         return;
       }
 
@@ -1712,15 +1779,15 @@
       } catch (e3) {}
 
       track.insertBefore(createReviewSlideEl(newRev), track.firstChild);
-      slides = wrap.querySelectorAll(".bc-slide");
+      updateReviewSummary();
       buildDots();
-      goTo(0);
       if (revText) revText.value = "";
       revForm.classList.remove("open");
-      if (revVerifyWrap) revVerifyWrap.classList.remove("open");
-      if (revOpenBtn) revOpenBtn.textContent = "Write a Review";
-      revStatus.className = "bc-rev-status ok";
-      revStatus.textContent = "Thank you! Your verified review is now live above.";
+      syncStepPills(false);
+      if (revStatus) { revStatus.className = "bc-rev-status"; revStatus.textContent = ""; }
+      setHubMode("read");
+      goTo(0);
+      showToast("Thank you! Your verified review is now live.", "success");
     });
   }
 

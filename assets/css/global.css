@@ -2330,9 +2330,146 @@ body.bc-app-book #bc-pwa-banner {
 }
 
 /* Interactive Responsive Carousel Slider (Rider Stories) */
-.bc-slider-wrap {
+/* Unified Native Reviews Hub (Read + Verified Review Composer in One Widget) */
+.bc-reviews-hub {
   position: relative;
   margin-bottom: 44px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 24px;
+  box-shadow: 0 18px 42px -12px rgba(15, 23, 42, 0.09), 0 4px 12px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+}
+.bc-rev-hub-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 18px 22px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border-bottom: 1px solid #e2e8f0;
+}
+.bc-rev-score-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.bc-rev-score-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 10px 14px;
+  border-radius: 16px;
+  box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.35);
+  flex-shrink: 0;
+}
+.bc-rev-score-pill strong {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  color: #ffffff;
+}
+.bc-rev-score-pill span {
+  color: #facc15;
+  font-size: 16px;
+  line-height: 1;
+}
+.bc-rev-score-meta {
+  min-width: 0;
+}
+.bc-rev-score-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.bc-rev-stars-inline {
+  color: #eab308;
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  line-height: 1;
+}
+.bc-rev-verified-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  color: #166534;
+  background: #dcfce7;
+  border: 1px solid #bbf7d0;
+  padding: 3px 9px;
+  border-radius: 9999px;
+}
+.bc-rev-verified-chip svg {
+  width: 13px;
+  height: 13px;
+  color: #16a34a;
+}
+.bc-rev-score-meta p {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--txt-3);
+  margin: 4px 0 0;
+}
+.bc-rev-mode-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  padding: 4px;
+  border-radius: 14px;
+}
+.bc-rev-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 15px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #475569;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+.bc-rev-mode-btn:active { transform: scale(0.97); }
+.bc-rev-mode-btn.active {
+  background: #0f172a;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);
+}
+.bc-rev-mode-btn.active svg {
+  color: #facc15;
+}
+.bc-rev-read-pane {
+  display: none;
+  padding: 18px 22px 20px;
+}
+.bc-rev-read-pane.active {
+  display: block;
+  animation: bcRevFadeIn 0.22s var(--ease-anim) both;
+}
+.bc-rev-write-pane {
+  display: none;
+  padding: 20px 22px 22px;
+  background: #ffffff;
+}
+.bc-rev-write-pane.open {
+  display: block;
+  animation: bcRevFadeIn 0.22s var(--ease-anim) both;
+}
+@keyframes bcRevFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 .bc-slider-viewport {
   overflow-x: auto;
@@ -2340,24 +2477,76 @@ body.bc-app-book #bc-pwa-banner {
   scroll-behavior: smooth;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
-  padding: 8px 4px 14px;
+  padding: 2px 2px 10px;
 }
 .bc-slider-viewport::-webkit-scrollbar { display: none; }
 .bc-slider-track {
   display: flex;
-  gap: 18px;
+  align-items: stretch;
+  gap: 16px;
 }
 .bc-slide {
-  flex: 0 0 calc((100% - 36px) / 3);
+  flex: 0 0 calc((100% - 32px) / 3);
   scroll-snap-align: start;
   min-width: 0;
+}
+.bc-rev-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+}
+.bc-rev-card:hover {
+  transform: translateY(-2px);
+  border-color: #cbd5e1;
+  box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.09);
+}
+.bc-rev-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.bc-rev-card-top .bc-stars {
+  margin-bottom: 0;
+  font-size: 14px;
+}
+.bc-rev-trip-tag {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #475569;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  padding: 3px 8px;
+  border-radius: 9999px;
+}
+.bc-rev-card .bc-review-quote {
+  font-style: normal;
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: #1e293b;
+  margin-bottom: 0;
+}
+.bc-rev-card .bc-reviewer {
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
 }
 .bc-slider-controls {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 10px;
+  margin-top: 12px;
+  padding-top: 14px;
+  border-top: 1px solid #f1f5f9;
 }
 .bc-slider-dots {
   display: flex;
@@ -2375,7 +2564,7 @@ body.bc-app-book #bc-pwa-banner {
 }
 .bc-slider-dot.active {
   width: 24px;
-  background: #111827;
+  background: #0f172a;
 }
 .bc-slider-arrows {
   display: flex;
@@ -2385,8 +2574,8 @@ body.bc-app-book #bc-pwa-banner {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  border: 1.5px solid var(--line);
-  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
   color: var(--ink);
   display: inline-flex;
   align-items: center;
@@ -2395,57 +2584,105 @@ body.bc-app-book #bc-pwa-banner {
   transition: transform 0.22s var(--ease-anim), border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 .bc-slider-arrow:hover {
-  background: #111827;
+  background: #0f172a;
   color: var(--volt);
-  border-color: #111827;
+  border-color: #0f172a;
   transform: scale(1.06);
 }
+.bc-slider-arrow:active { transform: scale(0.94); }
 
-/* Verified Rider Review Composer (Booked Phone Gate) */
-.bc-review-composer {
-  margin: 22px auto 36px;
-  background: #fff;
-  border: 1.5px solid var(--line);
-  border-radius: 20px;
-  padding: 20px;
-  box-shadow: var(--sh-sm);
-}
-.bc-rev-head {
+/* Integrated Verified Review Composer Inside Unified Hub */
+.bc-rev-steps-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
   flex-wrap: wrap;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
-.bc-rev-head h3 {
-  font-size: 18px;
+.bc-rev-step-pill {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 5px 11px;
+  border-radius: 9999px;
+  background: #f1f5f9;
+  color: #64748b;
+  border: 1px solid #e2e8f0;
+  transition: all 0.2s ease;
+}
+.bc-rev-step-pill.active {
+  background: #fefce8;
+  color: #854d0e;
+  border-color: #fde047;
+}
+.bc-rev-step-pill.done {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #bbf7d0;
+}
+.bc-rev-step-sep {
+  color: #94a3b8;
+  font-size: 13px;
   font-weight: 700;
-  color: var(--ink);
-  margin: 0;
 }
-.bc-rev-verify-wrap {
-  display: none;
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
+.bc-rev-write-sub {
+  font-size: 13.5px;
+  color: var(--txt-3);
+  margin: 0 0 14px;
 }
-.bc-rev-verify-wrap.open { display: block; }
 .bc-rev-gate {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
+  align-items: stretch;
 }
-.bc-rev-gate .bc-soft-input {
+.bc-rev-phone-field {
   flex: 1;
-  min-width: 210px;
+  min-width: 220px;
+  display: flex;
+  align-items: stretch;
+  background: #f8fafc;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.bc-rev-phone-field:focus-within {
+  border-color: #0f172a;
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
+  background: #ffffff;
+}
+.bc-rev-cc {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0f172a;
+  background: #f1f5f9;
+  border-right: 1px solid var(--line);
+}
+.bc-rev-phone-field .bc-soft-input {
+  border: none;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  flex: 1;
+  min-width: 0;
+}
+.bc-rev-phone-field .bc-soft-input:focus {
+  box-shadow: none;
+}
+.bc-rev-verify-cta {
+  border-radius: 14px;
+  padding: 12px 22px;
+  white-space: nowrap;
 }
 .bc-rev-status {
-  margin-top: 10px;
+  margin-top: 12px;
   font-size: 13px;
   font-weight: 600;
   border-radius: 12px;
-  padding: 9px 12px;
+  padding: 10px 14px;
   display: none;
 }
 .bc-rev-status.ok {
@@ -2462,31 +2699,56 @@ body.bc-app-book #bc-pwa-banner {
 }
 .bc-rev-form {
   display: none;
-  margin-top: 14px;
-  padding-top: 14px;
+  margin-top: 16px;
+  padding-top: 16px;
   border-top: 1px solid var(--line);
 }
-.bc-rev-form.open { display: block; }
+.bc-rev-form.open { display: block; animation: bcRevFadeIn 0.22s var(--ease-anim) both; }
+.bc-rev-rating-row {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
 .bc-rev-stars {
   display: inline-flex;
-  gap: 6px;
-  margin-bottom: 12px;
+  gap: 8px;
 }
 .bc-rev-star {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
   border: 1.5px solid var(--line);
-  background: #f8fafc;
+  background: #ffffff;
   color: #94a3b8;
-  font-size: 17px;
+  font-size: 20px;
   line-height: 1;
   cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
+.bc-rev-star:active { transform: scale(0.92); }
 .bc-rev-star.lit {
   background: #fefce8;
   border-color: #facc15;
   color: #eab308;
+  box-shadow: 0 4px 10px -4px rgba(234, 179, 8, 0.45);
+}
+.bc-rev-rating-text {
+  font-size: 13px;
+  font-weight: 800;
+  color: #0f172a;
+}
+.bc-rev-cancel-btn {
+  border-radius: 14px;
+  padding: 12px 16px;
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+  font-weight: 700;
+}
+.bc-rev-cancel-btn:hover {
+  background: #e2e8f0;
 }
 
 /* Google Maps Route Embed Container */
@@ -2616,6 +2878,15 @@ body.bc-app-book #bc-pwa-banner {
   .bc-radar-hub { font-size: 10.5px; padding: 6px 10px; }
   .bc-radar-node { font-size: 10px; padding: 4px 8px; }
   .bc-slide { flex: 0 0 100%; }
+  .bc-reviews-hub { border-radius: 20px; margin-bottom: 32px; }
+  .bc-rev-hub-header { padding: 14px; gap: 12px; }
+  .bc-rev-mode-tabs { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+  .bc-rev-mode-btn { justify-content: center; padding: 9px 10px; font-size: 13px; }
+  .bc-rev-read-pane { padding: 14px; }
+  .bc-rev-write-pane { padding: 14px; }
+  .bc-rev-card { padding: 15px; border-radius: 16px; }
+  .bc-rev-verify-cta { width: 100%; }
+  .bc-rev-cancel-btn { width: 100%; }
   .bc-photo-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 6px; scrollbar-width: none; -ms-overflow-style: none; }
   .bc-photo-grid::-webkit-scrollbar { display: none; }
   .bc-photo-card { flex: 0 0 82%; scroll-snap-align: start; min-height: 240px; }
