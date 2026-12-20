@@ -3175,7 +3175,21 @@ body.bc-app-book #bc-pwa-banner {
   .bc-hero-book-btn,
   .bc-hero-track-btn { width: 100%; padding: 12px 10px; font-size: 13.5px; text-align: center; justify-content: center; }
   .bc-hero-cta-note { grid-column: 1 / -1; text-align: center; font-size: 12px; }
-  .bc-grid-2, .bc-compare-cols, .bc-footer-grid, .bc-dactions { grid-template-columns: 1fr; }
+  .bc-section { padding: 36px 0; }
+  .bc-section-head { margin-bottom: 22px; }
+  .bc-grid-2, .bc-compare-cols, .bc-dactions { grid-template-columns: 1fr; }
+  .bc-footer { padding: 34px 0 24px; }
+  .bc-footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 14px;
+    margin-bottom: 20px;
+  }
+  .bc-footer-grid > div:first-child,
+  .bc-footer-grid > div:last-child {
+    grid-column: 1 / -1;
+  }
+  .bc-footer h4 { margin-bottom: 10px; font-size: 12px; }
+  .bc-footer li { margin-bottom: 7px; font-size: 13px; }
   .bc-compare-col.us { border-right: none; border-bottom: 1px solid var(--line); }
   .bc-bento-story { padding: 18px 15px; }
   .bc-trust-bar { grid-template-columns: 1fr; gap: 8px; }
