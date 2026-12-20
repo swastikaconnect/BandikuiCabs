@@ -1881,7 +1881,7 @@ body.bc-app-book #bc-pwa-banner {
   align-items: center;
   gap: 4px;
   background: #f1f5f9;
-  border: 1px solid #e2e8f0;
+  border: 1.5px solid #cbd5e1;
   padding: 4px;
   border-radius: 14px;
 }
@@ -1889,31 +1889,26 @@ body.bc-app-book #bc-pwa-banner {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 14px;
+  padding: 9px 15px;
   border: none;
   border-radius: 10px;
   background: transparent;
-  color: #475569;
-  font-size: 13px;
+  color: #334155;
+  font-size: 13.5px;
   font-weight: 700;
   line-height: 1.2;
   transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
 }
 .bc-garage-mode-btn:active { transform: scale(0.97); }
 .bc-garage-mode-btn.active {
-  background: #ffffff;
-  color: #0f172a;
-  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(226, 232, 240, 0.9);
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  color: #ffffff;
+  box-shadow: 0 5px 14px rgba(22, 163, 74, 0.30);
 }
-.bc-garage-mode-btn.active svg { color: #16a34a; }
+.bc-garage-mode-btn.active svg { color: #ffffff; }
 
 .bc-garage-filters-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
   padding: 14px 22px 0;
-  flex-wrap: wrap;
 }
 .bc-garage-tabs-wrap {
   flex: 1;
@@ -2030,96 +2025,31 @@ body.bc-app-book #bc-pwa-banner {
 .bc-garage-switch-link:hover { background: #ffffff; border-color: #16a34a; color: #15803d; }
 .bc-garage-switch-link:active { transform: scale(0.985); }
 
-/* Driver-Wise Window Inside Garage */
+/* Driver-Wise Vertical List Inside Garage */
 .bc-garage-drivers-shelf {
-  background: #f8fafc;
-  margin-top: 16px;
+  background: #f1f5f9;
+  margin-top: 14px;
   border-top: 1px solid #e2e8f0;
-  padding: 18px 22px 22px;
+  padding: 16px 22px 22px;
 }
-.bc-garage-shelf-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 14px;
-}
-.bc-garage-shelf-title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.bc-garage-shelf-title strong {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 15.5px;
-  color: var(--ink);
-}
-.bc-garage-match-pill {
-  font-size: 11.5px;
-  font-weight: 800;
-  color: #166534;
-  background: #dcfce7;
-  border: 1px solid #bbf7d0;
-  padding: 3px 10px;
-  border-radius: 9999px;
-}
-.bc-garage-shelf-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.bc-garage-scope {
-  display: inline-flex;
-  background: #e2e8f0;
-  padding: 3px;
-  border-radius: 12px;
-  gap: 2px;
-}
-.bc-garage-scope-btn {
-  border: none;
-  background: transparent;
-  color: #475569;
-  font-size: 12px;
-  font-weight: 700;
-  padding: 6px 12px;
-  border-radius: 9px;
-  transition: all 0.18s ease;
-}
-.bc-garage-scope-btn.active {
-  background: #ffffff;
-  color: #0f172a;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
-}
-.bc-garage-all-link {
-  font-size: 12.5px;
-  font-weight: 800;
-  color: #b45309;
-  padding: 6px 10px;
-  border-radius: 10px;
-  background: #fefce8;
-  border: 1px solid #fde047;
-  white-space: nowrap;
-}
-.bc-garage-all-link:hover { background: #fef08a; }
-
 .bc-gd-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
   gap: 12px;
+  max-height: 440px;
+  overflow-y: auto;
+  padding-right: 2px;
 }
 .bc-gd-card {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 12px;
+  gap: 11px;
   background: #ffffff;
-  border: 1.5px solid #e2e8f0;
+  border: 1.5px solid #cbd5e1;
   border-radius: 18px;
-  padding: 14px 15px;
-  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+  padding: 14px 16px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
   transition: transform 0.2s var(--ease-anim), border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .bc-gd-card:hover {
@@ -3161,22 +3091,19 @@ body.bc-app-book #bc-pwa-banner {
   .bc-garage-topbar { padding: 13px 14px; }
   .bc-garage-mode-tabs { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
   .bc-garage-mode-btn { justify-content: center; padding: 9px 10px; font-size: 13px; }
-  .bc-garage-filters-bar { padding: 12px 14px 0; gap: 10px; }
+  .bc-garage-filters-bar { padding: 12px 14px 0; }
   .bc-garage-tabs-wrap { width: 100%; padding: 0; }
   .bc-garage-stage { padding: 14px; gap: 16px; }
-  .bc-garage-drivers-shelf { padding: 14px; margin-top: 12px; }
-  .bc-garage-shelf-actions { width: 100%; justify-content: space-between; }
+  .bc-garage-drivers-shelf { padding: 12px; margin-top: 10px; }
   .bc-gd-grid {
     display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    gap: 12px;
-    padding-bottom: 4px;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 410px;
+    overflow-y: auto;
+    padding-right: 0;
   }
-  .bc-gd-grid::-webkit-scrollbar { display: none; }
-  .bc-gd-card { flex: 0 0 84%; scroll-snap-align: start; }
+  .bc-gd-card { width: 100%; }
   .bc-radar-card { padding: 16px; }
   .bc-radar-map { min-height: 240px; }
   .bc-radar-ring { transform: translate(-50%, -50%) scale(0.75); }

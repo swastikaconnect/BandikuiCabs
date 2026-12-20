@@ -23,7 +23,7 @@
   <link rel="dns-prefetch" href="https://nzoylzpbmrskhmrkgwxp.supabase.co" />
   <link rel="preload" as="image" href="assets/img/hero-cab.jpg" fetchpriority="high" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/global.css?v=13.9" />
+  <link rel="stylesheet" href="assets/css/global.css?v=14.0" />
   <script defer src="https://unpkg.com/lucide@latest"></script>
   <script type="application/ld+json">
   {
@@ -407,10 +407,6 @@
             <button type="button" class="bc-garage-tab" data-garage-cab="tempo">Tempo Traveller</button>
           </div>
         </div>
-        <div class="bc-ac-switch" role="group" aria-label="Cabin AC preference">
-          <button type="button" class="bc-ac-opt active" data-garage-ac="ac">With AC</button>
-          <button type="button" class="bc-ac-opt" data-garage-ac="nonac">Non-AC</button>
-        </div>
       </div>
 
       <!-- Window 1: Vehicle-Wise Showcase -->
@@ -422,13 +418,12 @@
           <div class="bc-garage-info">
             <div class="bc-garage-badges">
               <span class="bc-fleet-badge" id="bc-garage-badge">7–8 Guests &bull; 3–4 Bags</span>
-              <span class="bc-garage-ac-chip" id="bc-garage-ac-chip">AC Equipped</span>
             </div>
             <h3 id="bc-garage-title" style="font-size:26px;margin-bottom:8px;">Maruti Eeco / Van (7–8 Seater)</h3>
             <p id="bc-garage-desc" style="color:#475569;font-size:15px;line-height:1.6;margin-bottom:18px;">Budget-friendly 7–8 seater Maruti Eeco &amp; Van rides for Balaji darshan, family trips &amp; station pickups.</p>
 
             <div class="bc-garage-actions">
-              <a class="bc-btn bc-btn-volt bc-btn-shine bc-btn-pulse bc-btn-swap" id="bc-garage-cta" href="p/book-cab.html?cab=other&ac=ac" style="width:100%;padding:14px;">
+              <a class="bc-btn bc-btn-volt bc-btn-shine bc-btn-pulse bc-btn-swap" id="bc-garage-cta" href="p/book-cab.html?cab=other" style="width:100%;padding:14px;">
                 <span class="bc-btn-swap-default">Book Maruti Eeco / Van Now &rarr;</span>
                 <span class="bc-btn-swap-hover">Instant Pickup &rarr;</span>
               </a>
@@ -441,19 +436,11 @@
         </div>
       </div>
 
-      <!-- Window 2: Driver-Wise Live Directory -->
+      <!-- Window 2: Driver-Wise Vertical Live List -->
       <div class="bc-garage-pane" id="bc-garage-view-driver">
         <div class="bc-garage-drivers-shelf">
-          <div class="bc-garage-shelf-head">
-            <div class="bc-garage-shelf-title">
-              <strong id="bc-garage-drivers-title">Verified Drivers &bull; Maruti Eeco / Van</strong>
-              <span class="bc-garage-match-pill" id="bc-garage-match-count">Syncing...</span>
-            </div>
-            <a href="p/drivers.html" class="bc-garage-all-link">Full Directory &rarr;</a>
-          </div>
-
           <div class="bc-gd-grid" id="bc-live-drivers-grid">
-            <a class="bc-gd-card" href="p/book-cab.html?cab=other&ac=ac">
+            <a class="bc-gd-card" href="p/book-cab.html?cab=other">
               <div class="bc-gd-top">
                 <div class="bc-gd-avatar" style="background:#fef08a;color:#0f172a;border:1px solid #eab308;">BC</div>
                 <div style="flex:1;min-width:0;">
@@ -837,6 +824,6 @@
 <script defer src="assets/js/data.js?v=10.0"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script defer src="assets/js/supabase-client.js?v=12.3"></script>
-<script defer src="assets/js/global.js?v=13.9"></script>
+<script defer src="assets/js/global.js?v=14.0"></script>
 </body>
 </html>

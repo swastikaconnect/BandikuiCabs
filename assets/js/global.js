@@ -644,9 +644,8 @@
   var liveDriversGrid = document.getElementById("bc-live-drivers-grid");
   var liveCountBadge = document.getElementById("bc-live-count-badge");
   if (garageImg && DATA.fleet) {
-    var gCabId = "other";       // currently highlighted vehicle tab ("other", "hatchback", "sedan", "suv", "tempo", or "all" in driver mode)
-    var gLastVehicle = "other"; // remembers last concrete vehicle class when returning to By Vehicle window
-    var gAc = true;
+    var gCabId = "other";
+    var gLastVehicle = "other";
     var gMode = "vehicle";      // "vehicle" | "driver"
     var garageVehicles = [];
     var garageStageEl = document.getElementById("bc-garage-stage") || document.querySelector(".bc-garage-stage");
@@ -699,8 +698,6 @@
       if (!liveDriversGrid) return;
       var activeCabId = gCabId === "all" ? gLastVehicle : gCabId;
       var cab = DATA.fleet.find(function (f) { return f.id === activeCabId; }) || DATA.fleet[0];
-      var titleEl = document.getElementById("bc-garage-drivers-title");
-      var matchEl = document.getElementById("bc-garage-match-count");
 
       var classDriversCount = garageVehicles.filter(function (v) { return classifyGarageVehicle(v) === cab.id; }).length;
       if (garageSeeDriversBtn) {
@@ -712,10 +709,7 @@
         }
       }
 
-      if (!garageVehicles.length) {
-        if (titleEl) titleEl.textContent = gCabId === "all" ? "All Verified Drivers" : ("Verified Drivers \u2022 " + cab.shortName);
-        return;
-      }
+      if (!garageVehicles.length) return;
 
       var filtered = garageVehicles.slice();
       if (gCabId !== "all") {
@@ -724,24 +718,9 @@
 
       filtered.sort(function (a, b) {
         if (a.available !== b.available) return a.available ? -1 : 1;
-        var aAcFit = gAc ? Boolean(a.has_ac) : !a.has_ac;
-        var bAcFit = gAc ? Boolean(b.has_ac) : !b.has_ac;
-        if (aAcFit !== bAcFit) return aAcFit ? -1 : 1;
         if ((b.rating || 0) !== (a.rating || 0)) return (b.rating || 0) - (a.rating || 0);
         return (b.trips || 0) - (a.trips || 0);
       });
-
-      if (titleEl) {
-        titleEl.textContent = gCabId === "all"
-          ? "All Verified Drivers"
-          : ("Verified Drivers \u2022 " + cab.shortName);
-      }
-      var onlineMatches = filtered.filter(function (v) { return v.available; }).length;
-      if (matchEl) {
-        matchEl.textContent = filtered.length
-          ? (onlineMatches ? (onlineMatches + " Online") : (filtered.length + " Ready"))
-          : "On Demand";
-      }
 
       if (!filtered.length) {
         liveDriversGrid.innerHTML =
@@ -756,7 +735,7 @@
             '</div>' +
             '<div class="bc-gd-foot">' +
               '<button type="button" class="bc-gd-empty-btn" id="bc-gd-show-all-btn">Show All Drivers</button>' +
-              '<a class="bc-gd-cta" href="' + ROOT + 'p/book-cab.html?cab=' + encodeURIComponent(cab.id) + '&ac=' + (gAc ? 'ac' : 'nonac') + '">Book ' + escapeHtml(cab.shortName) + ' &rarr;</a>' +
+              '<a class="bc-gd-cta" href="' + ROOT + 'p/book-cab.html?cab=' + encodeURIComponent(cab.id) + '">Book ' + escapeHtml(cab.shortName) + ' &rarr;</a>' +
             '</div>' +
           '</div>';
         var showAllBtn = document.getElementById("bc-gd-show-all-btn");
@@ -776,9 +755,9 @@
         var cls = classifyGarageVehicle(v);
         var init = (v.driver || "D").charAt(0).toUpperCase();
         var bg = AVATAR_COLORS[(v.driver || "D").charCodeAt(0) % AVATAR_COLORS.length];
-        var usingAc = gAc && v.has_ac && v.ac_km > 0;
-        var rate = usingAc ? v.ac_km : (v.base_km || cab.nonAcRate || 12);
-        var acParam = usingAc ? "ac" : "nonac";
+        var useAc = Boolean(v.has_ac && v.ac_km > 0);
+        var rate = useAc ? v.ac_km : (v.base_km || cab.nonAcRate || 12);
+        var acParam = useAc ? "ac" : "nonac";
         var bookHref = ROOT + "p/book-cab.html?cab=" + encodeURIComponent(cls) + "&ac=" + acParam + "&driverId=" + encodeURIComponent(v.id);
 
         return (
@@ -793,7 +772,7 @@
                 '<span class="bc-online-pill" style="' + (v.available ? "" : "background:#fefce8;color:#a16207;border-color:#fde047;") + '">' + (v.available ? "\u25cf Online" : "Schedule") + '</span>' +
               '</div>' +
               '<div class="bc-gd-chips" style="margin-top:10px;">' +
-                (gCabId === "all" ? '<span class="bc-gd-chip cls">' + escapeHtml(CLASS_LABELS[cls] || "Cab") + '</span>' : '') +
+                '<span class="bc-gd-chip cls">' + escapeHtml(CLASS_LABELS[cls] || "Cab") + '</span>' +
                 '<span class="bc-gd-chip ' + (v.has_ac ? 'ac' : '') + '">' + (v.has_ac ? 'AC Ready' : 'Non-AC') + '</span>' +
                 '<span class="bc-gd-chip">' + escapeHtml(v.seats || 4) + ' Seats</span>' +
                 '<span class="bc-gd-chip">&#9733; ' + escapeHtml(v.rating || 4.9) + ' (' + escapeHtml(v.trips || 50) + '+)</span>' +
@@ -818,21 +797,14 @@
         garageImg.src = /^https?:/i.test(cab.img) ? cab.img : (ROOT + cab.img.replace(/^\.?\//, ""));
         garageImg.alt = cab.name;
         var badgeEl = document.getElementById("bc-garage-badge");
-        var acChipEl = document.getElementById("bc-garage-ac-chip");
         var titleEl = document.getElementById("bc-garage-title");
         var descEl = document.getElementById("bc-garage-desc");
         if (badgeEl) badgeEl.textContent = cab.seats + " \u2022 " + cab.luggage;
-        if (acChipEl) {
-          acChipEl.textContent = gAc ? "AC Equipped" : "Non-AC Option";
-          acChipEl.style.background = gAc ? "#dcfce7" : "#f1f5f9";
-          acChipEl.style.color = gAc ? "#166534" : "#334155";
-          acChipEl.style.borderColor = gAc ? "#bbf7d0" : "#cbd5e1";
-        }
         if (titleEl) titleEl.textContent = cab.name;
         if (descEl) descEl.textContent = cab.bestFor;
         var ctaEl = document.getElementById("bc-garage-cta");
         if (ctaEl) {
-          ctaEl.href = ROOT + "p/book-cab.html?cab=" + encodeURIComponent(cab.id) + "&ac=" + (gAc ? "ac" : "nonac");
+          ctaEl.href = ROOT + "p/book-cab.html?cab=" + encodeURIComponent(cab.id);
           var defSpan = ctaEl.querySelector(".bc-btn-swap-default");
           if (defSpan) {
             defSpan.innerHTML = "Book " + escapeHtml(cab.shortName) + " Now &rarr;";
@@ -845,9 +817,6 @@
 
       document.querySelectorAll("[data-garage-cab]").forEach(function (t) {
         t.classList.toggle("active", t.getAttribute("data-garage-cab") === gCabId);
-      });
-      document.querySelectorAll("[data-garage-ac]").forEach(function (b) {
-        b.classList.toggle("active", (b.getAttribute("data-garage-ac") === "ac") === gAc);
       });
 
       if (animateSwitch && garageStageEl) {
@@ -865,8 +834,8 @@
     document.querySelectorAll("[data-garage-mode]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var mode = btn.getAttribute("data-garage-mode");
-        if (mode === "driver" && gMode === "vehicle") {
-          // Keep current selected vehicle filter or default to "all" when clicked from topbar? Wait: keep selected cab if already on a vehicle or allow switching with "All Drivers" tab!
+        if (mode === "driver" && gMode !== "driver") {
+          gCabId = "all";
         }
         setGarageMode(mode);
       });
@@ -874,7 +843,7 @@
 
     if (garageSeeDriversBtn) {
       garageSeeDriversBtn.addEventListener("click", function () {
-        if (gCabId === "all") gCabId = gLastVehicle || "other";
+        gCabId = gLastVehicle || "other";
         setGarageMode("driver");
       });
     }
@@ -884,12 +853,6 @@
         var picked = btn.getAttribute("data-garage-cab") || "other";
         gCabId = picked;
         if (picked !== "all") gLastVehicle = picked;
-        renderGarage(gMode === "vehicle");
-      });
-    });
-    document.querySelectorAll("[data-garage-ac]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        gAc = btn.getAttribute("data-garage-ac") === "ac";
         renderGarage(gMode === "vehicle");
       });
     });
