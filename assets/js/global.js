@@ -687,14 +687,23 @@
       }
     }
 
+    var SHORT_VEH_BTN = {
+      other: "Eeco",
+      hatchback: "Hatchback",
+      sedan: "Sedan",
+      suv: "SUV",
+      tempo: "Tempo"
+    };
+
     function renderGarageVehicles() {
       if (!vehiclesGrid) return;
       vehiclesGrid.innerHTML = DATA.fleet.map(function (cab) {
         var imgSrc = /^https?:/i.test(cab.img) ? cab.img : (ROOT + cab.img.replace(/^\.?\//, ""));
         var drvCount = garageVehicles.filter(function (v) { return classifyGarageVehicle(v) === cab.id; }).length;
+        var vBtnName = SHORT_VEH_BTN[cab.id] || cab.shortName;
         var drvLabel = drvCount
-          ? (drvCount + " Driver" + (drvCount === 1 ? "" : "s") + " \u2192")
-          : "See Drivers \u2192";
+          ? ("See " + vBtnName + " Drivers (" + drvCount + ") \u2192")
+          : ("See " + vBtnName + " Drivers \u2192");
         var bookHref = ROOT + "p/book-cab.html?cab=" + encodeURIComponent(cab.id);
 
         return (
