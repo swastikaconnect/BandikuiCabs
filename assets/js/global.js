@@ -2543,7 +2543,8 @@
         var active = (isHome && h.indexOf("index.html") !== -1) ||
           (isTrack && h.indexOf("track") !== -1) ||
           (isDest && h.indexOf("destinations") !== -1) ||
-          (isSupport && h.indexOf("support") !== -1);
+          (isSupport && h.indexOf("support") !== -1) ||
+          (!isHome && p.length > 1 && h.indexOf(p.split("/").pop()) !== -1);
         a.classList.toggle("active", active);
       });
 
@@ -2551,6 +2552,11 @@
       if (drawerEl) drawerEl.classList.remove("open");
       var bdEl = document.getElementById("bc-drawer-backdrop");
       if (bdEl) bdEl.classList.remove("open");
+      var menuBtnEl = document.querySelector(".bc-menu-btn");
+      if (menuBtnEl) {
+        menuBtnEl.classList.remove("is-open");
+        menuBtnEl.setAttribute("aria-expanded", "false");
+      }
     }
 
     function initBlogPage() {
