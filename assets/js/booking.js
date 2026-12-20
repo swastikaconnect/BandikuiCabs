@@ -14,6 +14,7 @@
     tripType: "sameday",
     cabFilter: "all",
     availFilter: "all",
+    preferredDriverId: 0,
     ac: true,
     destKm: 0,
     pkgKm: 0,
@@ -531,7 +532,8 @@
     else if (pax >= 5 && pax <= 8 && (state.cabFilter === "hatchback" || state.cabFilter === "sedan")) state.cabFilter = "other";
 
     saveDraft();
-    goToStep(2);
+    var pref = state.preferredDriverId ? state.vehicles.find(function (v) { return String(v.id) === String(state.preferredDriverId); }) : null;
+    goToStep(pref ? 3 : 2);
   });
 
   document.getElementById("bk-back-1").addEventListener("click", function () { goToStep(1); });
@@ -624,6 +626,11 @@
     });
 
     list.sort(function (a, b) {
+      if (state.preferredDriverId) {
+        var aPref = String(a.id) === String(state.preferredDriverId);
+        var bPref = String(b.id) === String(state.preferredDriverId);
+        if (aPref !== bPref) return aPref ? -1 : 1;
+      }
       if (a.available !== b.available && sort === "rating") return a.available ? -1 : 1;
       var rateA = (state.ac && a.has_ac && a.ac_km > 0) ? a.ac_km : a.base_km;
       var rateB = (state.ac && b.has_ac && b.ac_km > 0) ? b.ac_km : b.base_km;
@@ -641,8 +648,10 @@
       var tickSvg = (window.BC_UTIL && window.BC_UTIL.VERIFIED_TICK_SVG) || '<svg style="width:16px;height:16px;flex-shrink:0;" viewBox="0 0 16 16" fill="none"><path fill="#2563eb" d="M8 0l2 1.3 2.4-.1 1 2.2 2 1.3-.4 2.4 1 2.2-1.6 1.8-.3 2.4-2.3.7-1.5 1.8-2.3-.7-2.3.7-1.5-1.8-2.3-.7-.3-2.4L0 9.3l1-2.2-.4-2.4 2-1.3 1-2.2 2.4.1L8 0z"/><path fill="#fff" d="M10.4 5.2L7.2 8.6 6.1 7.5a.7.7 0 0 0-.9 1l1.5 1.6a.7.7 0 0 0 1 0l3.7-3.9a.7.7 0 0 0-1-1z"/></svg>';
       var verifiedTick = v.badge ? tickSvg : "";
 
+      var isPreferred = state.preferredDriverId && String(v.id) === String(state.preferredDriverId);
       return (
-        '<div class="bc-dcard">' +
+        '<div class="bc-dcard"' + (isPreferred ? ' style="border-color:#16a34a;box-shadow:0 10px 26px -10px rgba(22,163,74,0.28);"' : '') + '>' +
+          (isPreferred ? '<div style="background:#dcfce7;color:#166534;font-size:11px;font-weight:800;padding:4px 10px;border-radius:9999px;width:max-content;margin-bottom:8px;">&#9733; Selected Preferred Driver</div>' : '') +
           '<div class="bc-dtop">' +
             '<div class="bc-davatar" style="background:' + bg + ';">' + esc(initial) + '</div>' +
             '<div style="flex:1;min-width:0;">' +
@@ -1053,6 +1062,8 @@
       elDest.value = match ? match.name : cleaned;
       state.destKm = state.pkgKm > 0 ? state.pkgKm : ((match && match.km) || pPkgKm || 0);
     }
+    var pDriverId = parseInt(params.get("driverId") || "0", 10) || 0;
+    if (pDriverId > 0) state.preferredDriverId = pDriverId;
     var pCab = (params.get("cab") || "").toLowerCase();
     if (pCab === "van" || pCab === "eeco" || pCab === "omni") pCab = "other";
     if (pCab && DATA.fleet.some(function (f) { return f.id === pCab; })) {
@@ -1100,6 +1111,20 @@
       ]);
       if (res[0] && !res[0].error && res[0].data && res[0].data.length) {
         state.vehicles = res[0].data;
+        if (state.preferredDriverId) {
+          var prefV = state.vehicles.find(function (v) { return String(v.id) === String(state.preferredDriverId); });
+          if (prefV) {
+            if (!params.get("cab")) state.cabFilter = mapVehicleToClass(prefV);
+            var step1Btn = document.getElementById("bk-to-step2");
+            if (step1Btn && !document.getElementById("bk-pref-driver-banner")) {
+              var banner = document.createElement("div");
+              banner.id = "bk-pref-driver-banner";
+              banner.style.cssText = "background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;border-radius:12px;padding:10px 12px;font-size:12.5px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;";
+              banner.innerHTML = '<span>&#9733; Preferred Driver: <strong>' + esc(prefV.driver) + '</strong> (' + esc(prefV.model) + ')</span>';
+              step1Btn.parentNode.insertBefore(banner, step1Btn);
+            }
+          }
+        }
         if (state.curStep === 2) renderVehicleGrid();
         if (state.curStep === 3) renderDriverList();
       }

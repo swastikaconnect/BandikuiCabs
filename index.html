@@ -23,7 +23,7 @@
   <link rel="dns-prefetch" href="https://nzoylzpbmrskhmrkgwxp.supabase.co" />
   <link rel="preload" as="image" href="assets/img/hero-cab.jpg" fetchpriority="high" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/global.css?v=13.7" />
+  <link rel="stylesheet" href="assets/css/global.css?v=13.8" />
   <script defer src="https://unpkg.com/lucide@latest"></script>
   <script type="application/ld+json">
   {
@@ -223,33 +223,6 @@
   </div>
 </div>
 
-<!-- Live Drivers Strip (Synced from Supabase vehicles) -->
-<section class="bc-live-strip">
-  <div class="bc-container">
-    <div class="bc-live-widget-box">
-      <div class="bc-live-strip-head">
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-          <span class="bc-dot-live"></span>
-          <strong style="font-family:'Space Grotesk',sans-serif;font-size:17px;color:#111827;">Verified Drivers Live Now</strong>
-          <span class="bc-online-pill" id="bc-live-count-badge">Syncing Fleet...</span>
-        </div>
-      </div>
-      <div class="bc-live-drivers-grid" id="bc-live-drivers-grid">
-        <a class="bc-mini-driver" href="p/book-cab.html?cab=other">
-          <div class="bc-mini-left">
-            <div class="bc-mini-avatar" style="background:#fef08a;color:#0f172a;border:1px solid #eab308;">BC</div>
-            <div><div class="bc-mini-name">Bandikui Station Dispatch <svg style="width:16px;height:16px;flex-shrink:0;vertical-align:-2px;" viewBox="0 0 16 16" fill="none" aria-label="Verified"><path fill="#2563eb" d="M8 0l2 1.3 2.4-.1 1 2.2 2 1.3-.4 2.4 1 2.2-1.6 1.8-.3 2.4-2.3.7-1.5 1.8-2.3-.7-2.3.7-1.5-1.8-2.3-.7-.3-2.4L0 9.3l1-2.2-.4-2.4 2-1.3 1-2.2 2.4.1L8 0z"/><path fill="#fff" d="M10.4 5.2L7.2 8.6 6.1 7.5a.7.7 0 0 0-.9 1l1.5 1.6a.7.7 0 0 0 1 0l3.7-3.9a.7.7 0 0 0-1-1z"/></svg></div><div class="bc-mini-meta">Eeco / Sedan / SUV &bull; 10-Min Dispatch</div></div>
-          </div>
-          <span class="bc-online-pill">10-Min Ready</span>
-        </a>
-      </div>
-      <div class="bc-live-widget-foot">
-        <a href="p/drivers.html" class="bc-btn bc-btn-volt" style="padding:10px 22px;border-radius:9999px;font-size:13.5px;font-weight:800;">View All Drivers &rarr;</a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- Visual Destinations + Interactive Route Radar + Supabase Packages (Warm Section) -->
 <section class="bc-section bc-section-warm">
   <div class="bc-container">
@@ -395,61 +368,104 @@
   </div>
 </section>
 
-<!-- Interactive Fleet Garage Showcase (Canvas Backdrop) -->
-<section class="bc-section bc-section-canvas">
+<!-- Unified Interactive Fleet Garage & Verified Drivers Hub -->
+<section class="bc-section bc-section-canvas" id="bc-garage-section">
   <div class="bc-container">
-    <div class="bc-section-head" style="margin-bottom:28px;">
-      <span class="bc-eyebrow">Interactive Garage</span>
-      <h2>Choose Your Ride Class</h2>
-      <p>Switch between vehicles &amp; AC preferences to compare live fares before booking.</p>
+    <div class="bc-section-head" style="margin-bottom:24px;">
+      <span class="bc-eyebrow">Interactive Garage &amp; Live Fleet</span>
+      <h2>Choose Your Ride or Preferred Driver</h2>
+      <p>Switch between vehicles &amp; AC preferences to compare live fares, or pick any verified driver directly.</p>
     </div>
 
-    <div class="bc-garage-controls">
-      <div class="bc-garage-tabs">
-        <button type="button" class="bc-garage-tab active" data-garage-cab="other">Maruti Eeco / Van</button>
-        <button type="button" class="bc-garage-tab" data-garage-cab="hatchback">Hatchback</button>
-        <button type="button" class="bc-garage-tab" data-garage-cab="sedan">Comfort Sedan</button>
-        <button type="button" class="bc-garage-tab" data-garage-cab="suv">Family SUV (7 Seat)</button>
-        <button type="button" class="bc-garage-tab" data-garage-cab="tempo">Tempo Traveller</button>
+    <div class="bc-garage-hub">
+      <div class="bc-garage-topbar">
+        <div class="bc-garage-live-meta">
+          <span class="bc-dot-live"></span>
+          <strong>Verified Fleet</strong>
+          <span class="bc-online-pill" id="bc-live-count-badge">Syncing Fleet...</span>
+        </div>
+        <div class="bc-ac-switch" role="group" aria-label="Cabin AC preference">
+          <button type="button" class="bc-ac-opt active" data-garage-ac="ac">With AC</button>
+          <button type="button" class="bc-ac-opt" data-garage-ac="nonac">Non-AC</button>
+        </div>
       </div>
-      <div class="bc-ac-switch">
-        <button type="button" class="bc-ac-opt active" data-garage-ac="ac">With AC</button>
-        <button type="button" class="bc-ac-opt" data-garage-ac="nonac">Non-AC Economy</button>
-      </div>
-    </div>
 
-    <div class="bc-garage-stage">
-      <div class="bc-garage-photo">
-        <img id="bc-garage-img" src="assets/img/fleet-eeco.jpg" alt="BandikuiCabs Maruti Eeco Van" loading="lazy" decoding="async" />
+      <div class="bc-garage-tabs-wrap">
+        <div class="bc-garage-tabs" role="tablist" aria-label="Vehicle classes">
+          <button type="button" class="bc-garage-tab active" data-garage-cab="other">Maruti Eeco / Van</button>
+          <button type="button" class="bc-garage-tab" data-garage-cab="hatchback">Hatchback</button>
+          <button type="button" class="bc-garage-tab" data-garage-cab="sedan">Comfort Sedan</button>
+          <button type="button" class="bc-garage-tab" data-garage-cab="suv">Family SUV (7 Seat)</button>
+          <button type="button" class="bc-garage-tab" data-garage-cab="tempo">Tempo Traveller</button>
+        </div>
       </div>
-      <div>
-        <span class="bc-fleet-badge" id="bc-garage-badge" style="margin-bottom:10px;display:inline-block;">7–8 Guests &bull; 3–4 Bags</span>
-        <h3 id="bc-garage-title" style="font-size:28px;margin-bottom:8px;">Maruti Eeco / Van (7–8 Seater)</h3>
-        <p id="bc-garage-desc" style="color:#475569;font-size:15px;">Budget-friendly 7–8 seater Maruti Eeco &amp; Van rides for Balaji darshan, family trips &amp; station pickups.</p>
 
-        <div class="bc-garage-rates">
-          <div class="bc-garage-stat">
-            <small>Cabin Comfort</small>
-            <strong id="bc-garage-rate">AC Equipped</strong>
+      <div class="bc-garage-stage" id="bc-garage-stage">
+        <div class="bc-garage-photo">
+          <img id="bc-garage-img" src="assets/img/fleet-eeco.jpg" alt="BandikuiCabs Maruti Eeco Van" loading="lazy" decoding="async" />
+        </div>
+        <div>
+          <span class="bc-fleet-badge" id="bc-garage-badge" style="margin-bottom:10px;display:inline-block;">7–8 Guests &bull; 3–4 Bags</span>
+          <h3 id="bc-garage-title" style="font-size:26px;margin-bottom:8px;">Maruti Eeco / Van (7–8 Seater)</h3>
+          <p id="bc-garage-desc" style="color:#475569;font-size:14.5px;">Budget-friendly 7–8 seater Maruti Eeco &amp; Van rides for Balaji darshan, family trips &amp; station pickups.</p>
+
+          <div class="bc-garage-rates">
+            <div class="bc-garage-stat">
+              <small>Cabin Comfort</small>
+              <strong id="bc-garage-rate">AC Equipped</strong>
+            </div>
+            <div class="bc-garage-stat">
+              <small>Balaji Return (35 km)</small>
+              <strong id="bc-garage-balaji" style="color:#16a34a;">Rs.1,500</strong>
+            </div>
+            <div class="bc-garage-stat">
+              <small>Jaipur Drop (90 km)</small>
+              <strong id="bc-garage-jaipur">Rs.3,600</strong>
+            </div>
+            <div class="bc-garage-stat">
+              <small>Advance Needed</small>
+              <strong style="color:#2563eb;">Rs.0</strong>
+            </div>
           </div>
-          <div class="bc-garage-stat">
-            <small>Balaji Return (35 km)</small>
-            <strong id="bc-garage-balaji" style="color:#16a34a;">Rs.1,500</strong>
+
+          <a class="bc-btn bc-btn-volt bc-btn-shine bc-btn-pulse bc-btn-swap" id="bc-garage-cta" href="p/book-cab.html?cab=other&ac=ac" style="width:100%;padding:14px;">
+            <span class="bc-btn-swap-default">Book Maruti Eeco / Van Now &rarr;</span>
+            <span class="bc-btn-swap-hover">Book With 0% Advance &rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="bc-garage-drivers-shelf">
+        <div class="bc-garage-shelf-head">
+          <div class="bc-garage-shelf-title">
+            <strong id="bc-garage-drivers-title">Verified Drivers &bull; Maruti Eeco / Van</strong>
+            <span class="bc-garage-match-pill" id="bc-garage-match-count">Syncing...</span>
           </div>
-          <div class="bc-garage-stat">
-            <small>Jaipur Drop (90 km)</small>
-            <strong id="bc-garage-jaipur">Rs.3,600</strong>
-          </div>
-          <div class="bc-garage-stat">
-            <small>Advance Needed</small>
-            <strong style="color:#2563eb;">Rs.0</strong>
+          <div class="bc-garage-shelf-actions">
+            <div class="bc-garage-scope" role="tablist" aria-label="Driver list scope">
+              <button type="button" class="bc-garage-scope-btn active" data-garage-scope="vehicle" aria-selected="true">This Vehicle</button>
+              <button type="button" class="bc-garage-scope-btn" data-garage-scope="all" aria-selected="false">All Drivers</button>
+            </div>
+            <a href="p/drivers.html" class="bc-garage-all-link">Directory &rarr;</a>
           </div>
         </div>
 
-        <a class="bc-btn bc-btn-volt bc-btn-shine bc-btn-pulse bc-btn-swap" id="bc-garage-cta" href="p/book-cab.html?cab=other&ac=ac" style="width:100%;padding:14px;">
-          <span class="bc-btn-swap-default">Select Maruti Eeco / Van &amp; See Drivers &rarr;</span>
-          <span class="bc-btn-swap-hover">Book With 0% Advance &rarr;</span>
-        </a>
+        <div class="bc-gd-grid" id="bc-live-drivers-grid">
+          <a class="bc-gd-card" href="p/book-cab.html?cab=other&ac=ac">
+            <div class="bc-gd-top">
+              <div class="bc-gd-avatar" style="background:#fef08a;color:#0f172a;border:1px solid #eab308;">BC</div>
+              <div style="flex:1;min-width:0;">
+                <div class="bc-gd-name">Bandikui Station Dispatch <svg style="width:15px;height:15px;flex-shrink:0;" viewBox="0 0 16 16" fill="none" aria-label="Verified"><path fill="#2563eb" d="M8 0l2 1.3 2.4-.1 1 2.2 2 1.3-.4 2.4 1 2.2-1.6 1.8-.3 2.4-2.3.7-1.5 1.8-2.3-.7-2.3.7-1.5-1.8-2.3-.7-.3-2.4L0 9.3l1-2.2-.4-2.4 2-1.3 1-2.2 2.4.1L8 0z"/><path fill="#fff" d="M10.4 5.2L7.2 8.6 6.1 7.5a.7.7 0 0 0-.9 1l1.5 1.6a.7.7 0 0 0 1 0l3.7-3.9a.7.7 0 0 0-1-1z"/></svg></div>
+                <div class="bc-gd-model">Eeco / Sedan / SUV &bull; Station Gate PF 1</div>
+              </div>
+              <span class="bc-online-pill">10-Min Ready</span>
+            </div>
+            <div class="bc-gd-foot">
+              <span class="bc-gd-rate">0% Advance &bull; Verified</span>
+              <span class="bc-gd-cta">Book Ride &rarr;</span>
+            </div>
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -818,6 +834,6 @@
 <script defer src="assets/js/data.js?v=10.0"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script defer src="assets/js/supabase-client.js?v=12.3"></script>
-<script defer src="assets/js/global.js?v=13.6"></script>
+<script defer src="assets/js/global.js?v=13.8"></script>
 </body>
 </html>

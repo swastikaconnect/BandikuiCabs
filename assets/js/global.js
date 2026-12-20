@@ -639,13 +639,143 @@
     });
   }
 
-  // Interactive Fleet Garage Spotlight (Maruti Eeco 1st + Crisp Switch)
+  // Unified Interactive Fleet Garage + Verified Live Drivers Hub
   var garageImg = document.getElementById("bc-garage-img");
+  var liveDriversGrid = document.getElementById("bc-live-drivers-grid");
+  var liveCountBadge = document.getElementById("bc-live-count-badge");
   if (garageImg && DATA.fleet) {
     var gCabId = "other";
     var gAc = true;
-    var garageStageEl = document.querySelector(".bc-garage-stage");
+    var gDriverScope = "vehicle"; // "vehicle" | "all"
+    var garageVehicles = [];
+    var garageStageEl = document.getElementById("bc-garage-stage") || document.querySelector(".bc-garage-stage");
     var garageTimer = null;
+    var AVATAR_COLORS = ["#2563eb", "#16a34a", "#f59e0b", "#7c3aed", "#e11d48", "#0891b2"];
+    var CLASS_LABELS = {
+      other: "Eeco / Van",
+      hatchback: "Hatchback",
+      sedan: "Sedan",
+      suv: "SUV",
+      tempo: "Tempo"
+    };
+
+    function classifyGarageVehicle(v) {
+      var txt = ((v.type || "") + " " + (v.model || "")).toLowerCase();
+      if (txt.indexOf("van") !== -1 || txt.indexOf("eeco") !== -1 || txt.indexOf("omni") !== -1 || txt.indexOf("other") !== -1) return "other";
+      if (txt.indexOf("tempo") !== -1 || txt.indexOf("traveller") !== -1 || (v.seats || 0) >= 10) return "tempo";
+      if (txt.indexOf("suv") !== -1 || txt.indexOf("ertiga") !== -1 || txt.indexOf("innova") !== -1 || (v.seats || 0) >= 6) return "suv";
+      if (txt.indexOf("hatch") !== -1 || txt.indexOf("swift") !== -1 || txt.indexOf("wagon") !== -1 || txt.indexOf("alto") !== -1) return "hatchback";
+      return "sedan";
+    }
+
+    function renderGarageDrivers() {
+      if (!liveDriversGrid) return;
+      var cab = DATA.fleet.find(function (f) { return f.id === gCabId; }) || DATA.fleet[0];
+      var titleEl = document.getElementById("bc-garage-drivers-title");
+      var matchEl = document.getElementById("bc-garage-match-count");
+
+      document.querySelectorAll("[data-garage-scope]").forEach(function (btn) {
+        var active = btn.getAttribute("data-garage-scope") === gDriverScope;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", String(active));
+      });
+
+      if (!garageVehicles.length) {
+        if (titleEl) titleEl.textContent = gDriverScope === "all" ? "All Verified Drivers" : ("Verified Drivers \u2022 " + cab.shortName);
+        return;
+      }
+
+      var filtered = garageVehicles.slice();
+      if (gDriverScope === "vehicle") {
+        filtered = filtered.filter(function (v) { return classifyGarageVehicle(v) === gCabId; });
+      }
+
+      filtered.sort(function (a, b) {
+        if (a.available !== b.available) return a.available ? -1 : 1;
+        if (gDriverScope === "vehicle") {
+          var aAcFit = gAc ? Boolean(a.has_ac) : !a.has_ac;
+          var bAcFit = gAc ? Boolean(b.has_ac) : !b.has_ac;
+          if (aAcFit !== bAcFit) return aAcFit ? -1 : 1;
+        }
+        if ((b.rating || 0) !== (a.rating || 0)) return (b.rating || 0) - (a.rating || 0);
+        return (b.trips || 0) - (a.trips || 0);
+      });
+
+      if (titleEl) {
+        titleEl.textContent = gDriverScope === "all"
+          ? "All Verified Drivers"
+          : ("Verified Drivers \u2022 " + cab.shortName);
+      }
+      var onlineMatches = filtered.filter(function (v) { return v.available; }).length;
+      if (matchEl) {
+        matchEl.textContent = filtered.length
+          ? (onlineMatches ? (onlineMatches + " Online") : (filtered.length + " Ready"))
+          : "On Demand";
+      }
+
+      if (!filtered.length) {
+        liveDriversGrid.innerHTML =
+          '<div class="bc-gd-card" style="grid-column:1 / -1;">' +
+            '<div class="bc-gd-top">' +
+              '<div class="bc-gd-avatar" style="background:#fef08a;color:#0f172a;border:1px solid #eab308;">BC</div>' +
+              '<div style="flex:1;min-width:0;">' +
+                '<div class="bc-gd-name">Instant Dispatch &bull; ' + escapeHtml(cab.shortName) + ' ' + VERIFIED_TICK_SVG + '</div>' +
+                '<div class="bc-gd-model">Nearest verified ' + escapeHtml(cab.shortName) + ' assigned within 10 mins of booking.</div>' +
+              '</div>' +
+              '<span class="bc-online-pill">10-Min Ready</span>' +
+            '</div>' +
+            '<div class="bc-gd-foot">' +
+              '<button type="button" class="bc-gd-empty-btn" id="bc-gd-show-all-btn">Browse All Online Drivers</button>' +
+              '<a class="bc-gd-cta" href="' + ROOT + 'p/book-cab.html?cab=' + encodeURIComponent(cab.id) + '&ac=' + (gAc ? 'ac' : 'nonac') + '">Book ' + escapeHtml(cab.shortName) + ' &rarr;</a>' +
+            '</div>' +
+          '</div>';
+        var showAllBtn = document.getElementById("bc-gd-show-all-btn");
+        if (showAllBtn) {
+          showAllBtn.addEventListener("click", function () {
+            gDriverScope = "all";
+            renderGarageDrivers();
+          });
+        }
+        return;
+      }
+
+      liveDriversGrid.innerHTML = filtered.map(function (v) {
+        var cls = classifyGarageVehicle(v);
+        var init = (v.driver || "D").charAt(0).toUpperCase();
+        var bg = AVATAR_COLORS[(v.driver || "D").charCodeAt(0) % AVATAR_COLORS.length];
+        var usingAc = gAc && v.has_ac && v.ac_km > 0;
+        var rate = usingAc ? v.ac_km : (v.base_km || cab.nonAcRate || 12);
+        var acParam = usingAc ? "ac" : "nonac";
+        var bookHref = ROOT + "p/book-cab.html?cab=" + encodeURIComponent(cls) + "&ac=" + acParam + "&driverId=" + encodeURIComponent(v.id);
+
+        return (
+          '<a class="bc-gd-card" href="' + bookHref + '" data-driver-id="' + escapeHtml(v.id) + '">' +
+            '<div>' +
+              '<div class="bc-gd-top">' +
+                '<div class="bc-gd-avatar" style="background:' + bg + ';">' + escapeHtml(init) + '</div>' +
+                '<div style="flex:1;min-width:0;">' +
+                  '<div class="bc-gd-name">' + escapeHtml(v.driver) + (v.badge ? ' ' + VERIFIED_TICK_SVG : '') + '</div>' +
+                  '<div class="bc-gd-model">' + escapeHtml(v.model) + (v.year ? ' (' + escapeHtml(v.year) + ')' : '') + '</div>' +
+                '</div>' +
+                '<span class="bc-online-pill" style="' + (v.available ? "" : "background:#fefce8;color:#a16207;border-color:#fde047;") + '">' + (v.available ? "\u25cf Online" : "Schedule") + '</span>' +
+              '</div>' +
+              '<div class="bc-gd-chips" style="margin-top:10px;">' +
+                (gDriverScope === "all" ? '<span class="bc-gd-chip cls">' + escapeHtml(CLASS_LABELS[cls] || "Cab") + '</span>' : '') +
+                '<span class="bc-gd-chip ' + (v.has_ac ? 'ac' : '') + '">' + (v.has_ac ? 'AC Ready' : 'Non-AC') + '</span>' +
+                '<span class="bc-gd-chip">' + escapeHtml(v.seats || 4) + ' Seats</span>' +
+                '<span class="bc-gd-chip">&#9733; ' + escapeHtml(v.rating || 4.9) + ' (' + escapeHtml(v.trips || 50) + '+)</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="bc-gd-foot">' +
+              '<span class="bc-gd-rate">Rs.' + escapeHtml(rate) + '/km</span>' +
+              '<span class="bc-gd-cta">Book Driver &rarr;</span>' +
+            '</div>' +
+          '</a>'
+        );
+      }).join("");
+
+      if (window.BC_ANIM_REFRESH) window.BC_ANIM_REFRESH();
+    }
 
     function renderGarage(animateSwitch) {
       var cab = DATA.fleet.find(function (f) { return f.id === gCabId; }) || DATA.fleet[0];
@@ -666,11 +796,12 @@
           ctaEl.href = ROOT + "p/book-cab.html?cab=" + encodeURIComponent(cab.id) + "&ac=" + (gAc ? "ac" : "nonac");
           var defSpan = ctaEl.querySelector(".bc-btn-swap-default");
           if (defSpan) {
-            defSpan.innerHTML = "Select " + escapeHtml(cab.shortName) + " &amp; See Drivers &rarr;";
+            defSpan.innerHTML = "Book " + escapeHtml(cab.shortName) + " Now &rarr;";
           } else {
-            ctaEl.innerHTML = "Select " + escapeHtml(cab.shortName) + " &amp; See Drivers &rarr;";
+            ctaEl.innerHTML = "Book " + escapeHtml(cab.shortName) + " Now &rarr;";
           }
         }
+        renderGarageDrivers();
       }
 
       document.querySelectorAll("[data-garage-cab]").forEach(function (t) {
@@ -695,6 +826,7 @@
     document.querySelectorAll("[data-garage-cab]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         gCabId = btn.getAttribute("data-garage-cab");
+        gDriverScope = "vehicle";
         renderGarage(true);
       });
     });
@@ -704,7 +836,31 @@
         renderGarage(true);
       });
     });
+    document.querySelectorAll("[data-garage-scope]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        gDriverScope = btn.getAttribute("data-garage-scope") || "vehicle";
+        renderGarageDrivers();
+      });
+    });
     renderGarage(false);
+
+    if (sb) {
+      sb.from("vehicles")
+        .select("id,driver,model,year,type,has_ac,seats,base_km,ac_km,available,rating,trips,badge")
+        .then(function (res) {
+          if (res.error || !res.data || !res.data.length) return;
+          garageVehicles = res.data.slice().sort(function (a, b) {
+            if (a.available !== b.available) return a.available ? -1 : 1;
+            return (b.rating || 0) - (a.rating || 0);
+          });
+          var onlineCnt = garageVehicles.filter(function (v) { return v.available; }).length;
+          if (liveCountBadge) {
+            liveCountBadge.textContent = onlineCnt + " Driver" + (onlineCnt === 1 ? "" : "s") + " Online Now";
+          }
+          renderGarageDrivers();
+        })
+        .catch(function () {});
+    }
   }
 
   // Interactive Corridor Route Radar
@@ -730,51 +886,6 @@
       n.addEventListener("click", function () { selectRadarNode(n); });
     });
     selectRadarNode(radarNodes[0]);
-  }
-
-  // Homepage Live Online Drivers Strip (Supabase vehicles)
-  var liveDriversGrid = document.getElementById("bc-live-drivers-grid");
-  var liveCountBadge = document.getElementById("bc-live-count-badge");
-  if (liveDriversGrid && sb) {
-    var AVATAR_COLORS = ["#2563eb", "#16a34a", "#f59e0b", "#7c3aed", "#e11d48", "#0891b2"];
-    sb.from("vehicles")
-      .select("id,driver,model,year,type,has_ac,seats,base_km,ac_km,available,rating,trips,badge")
-      .then(function (res) {
-        if (res.error || !res.data || !res.data.length) return;
-        var list = res.data.slice().sort(function (a, b) {
-          if (a.available !== b.available) return a.available ? -1 : 1;
-          return (b.rating || 0) - (a.rating || 0);
-        });
-        var onlineCnt = list.filter(function (v) { return v.available; }).length;
-        if (liveCountBadge) {
-          liveCountBadge.textContent = onlineCnt + " Driver" + (onlineCnt === 1 ? "" : "s") + " Online Now";
-        }
-        liveDriversGrid.innerHTML = list.slice(0, 4).map(function (v) {
-          var init = (v.driver || "D").charAt(0).toUpperCase();
-          var bg = AVATAR_COLORS[(v.driver || "D").charCodeAt(0) % AVATAR_COLORS.length];
-          var cls = "sedan";
-          var txt = ((v.type || "") + " " + (v.model || "")).toLowerCase();
-          if (txt.indexOf("van") !== -1 || txt.indexOf("eeco") !== -1 || txt.indexOf("omni") !== -1 || txt.indexOf("other") !== -1) cls = "other";
-          else if (txt.indexOf("tempo") !== -1 || (v.seats || 0) >= 10) cls = "tempo";
-          else if (txt.indexOf("suv") !== -1 || txt.indexOf("ertiga") !== -1 || txt.indexOf("innova") !== -1 || (v.seats || 0) >= 6) cls = "suv";
-          else if (txt.indexOf("hatch") !== -1 || txt.indexOf("swift") !== -1 || txt.indexOf("wagon") !== -1) cls = "hatchback";
-
-          return (
-            '<a class="bc-mini-driver" href="' + ROOT + 'p/book-cab.html?cab=' + encodeURIComponent(cls) + '">' +
-              '<div class="bc-mini-left">' +
-                '<div class="bc-mini-avatar" style="background:' + bg + ';">' + escapeHtml(init) + '</div>' +
-                '<div style="min-width:0;">' +
-                  '<div class="bc-mini-name">' + escapeHtml(v.driver) + (v.badge ? ' ' + VERIFIED_TICK_SVG : '') + '</div>' +
-                  '<div class="bc-mini-meta">' + escapeHtml(v.model) + ' &bull; ' + escapeHtml(v.seats || 4) + ' Seats &bull; ' + (v.has_ac ? 'AC' : 'Non-AC') + '</div>' +
-                '</div>' +
-              '</div>' +
-              '<span class="bc-online-pill" style="' + (v.available ? "" : "background:#fefce8;color:#a16207;border-color:#fde047;") + '">' + (v.available ? "Online" : "Book") + '</span>' +
-            '</a>'
-          );
-        }).join("");
-        if (window.BC_ANIM_REFRESH) window.BC_ANIM_REFRESH();
-      })
-      .catch(function () {});
   }
   }
   initHomeMain();
@@ -1232,7 +1343,7 @@
   var watcherObs = null;
   function tagWatchedElements() {
     var groups = [
-      ".bc-live-drivers-grid .bc-mini-driver",
+      ".bc-gd-grid .bc-gd-card",
       ".bc-section-head",
       ".bc-photo-grid .bc-photo-card",
       ".bc-garage-controls",
