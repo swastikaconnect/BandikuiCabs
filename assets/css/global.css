@@ -2363,11 +2363,11 @@ body.bc-app-book #bc-pwa-banner {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  background: #0f172a;
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
   color: #ffffff;
   padding: 10px 14px;
   border-radius: 16px;
-  box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.35);
+  box-shadow: 0 8px 18px -6px rgba(22, 163, 74, 0.36);
   flex-shrink: 0;
 }
 .bc-rev-score-pill strong {
@@ -2378,7 +2378,7 @@ body.bc-app-book #bc-pwa-banner {
   color: #ffffff;
 }
 .bc-rev-score-pill span {
-  color: #facc15;
+  color: #fde047;
   font-size: 16px;
   line-height: 1;
 }
@@ -2446,12 +2446,12 @@ body.bc-app-book #bc-pwa-banner {
 }
 .bc-rev-mode-btn:active { transform: scale(0.97); }
 .bc-rev-mode-btn.active {
-  background: #0f172a;
-  color: #ffffff;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(226, 232, 240, 0.9);
 }
 .bc-rev-mode-btn.active svg {
-  color: #facc15;
+  color: #16a34a;
 }
 .bc-rev-read-pane {
   display: none;
@@ -2567,7 +2567,7 @@ body.bc-app-book #bc-pwa-banner {
 }
 .bc-slider-dot.active {
   width: 24px;
-  background: #0f172a;
+  background: #16a34a;
 }
 .bc-slider-arrows {
   display: flex;
@@ -2587,9 +2587,9 @@ body.bc-app-book #bc-pwa-banner {
   transition: transform 0.22s var(--ease-anim), border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 .bc-slider-arrow:hover {
-  background: #0f172a;
-  color: var(--volt);
-  border-color: #0f172a;
+  background: #16a34a;
+  color: #ffffff;
+  border-color: #16a34a;
   transform: scale(1.06);
 }
 .bc-slider-arrow:active { transform: scale(0.94); }
