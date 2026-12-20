@@ -979,10 +979,14 @@
     });
   }
 
+  function isHomePath(pathname) {
+    var p = String(pathname || "").toLowerCase().replace(/\/+$/, "");
+    return p === "" || p === "/index.html" || p.endsWith("/bandikuicabs") || p.endsWith("/bandikuicabs/index.html");
+  }
+
   function isHomePage() {
     if (isBookingAppPage()) return false;
-    var p = (window.location.pathname || "").toLowerCase();
-    return Boolean(document.getElementById("qc-cab")) || p === "/" || p.endsWith("/index.html") || p.endsWith("/bandikuicabs/");
+    return Boolean(document.getElementById("qc-cab")) || isHomePath(window.location.pathname);
   }
 
   // PWA Install Banner (Shown briefly on Homepage only; never blocks subpages)
@@ -2789,7 +2793,7 @@
     }
 
     function isNoFooterPath(pathname) {
-      return /\/(track|destinations|drivers)|\/routes\/|\/p\/bandikui-to-/i.test(pathname || "");
+      return !isHomePath(pathname);
     }
 
     // Normalize all relative URLs on the shell (header, drawer, main, footer, bottom nav)
@@ -2831,6 +2835,7 @@
       document.title = entry.title || document.title;
       document.body.classList.toggle("bc-support-page", Boolean(entry.isSupport));
       document.body.classList.toggle("trk-body", Boolean(entry.isTrack));
+      document.body.classList.toggle("bc-home-page", !entry.noFooter);
       document.body.classList.toggle("bc-no-footer", Boolean(entry.noFooter));
       if (!isHomePage()) hidePwaBanner();
       if (push) history.pushState({ bcPjax: true }, "", url.href);
@@ -3014,9 +3019,9 @@
   }
 
   function initAllPages() {
-    if (/\/(track|destinations|drivers)|\/routes\/|\/p\/bandikui-to-/i.test(window.location.pathname || "")) {
-      document.body.classList.add("bc-no-footer");
-    }
+    var onHome = isHomePath(window.location.pathname) || Boolean(document.getElementById("bc-hero-quick-form"));
+    document.body.classList.toggle("bc-home-page", onHome);
+    document.body.classList.toggle("bc-no-footer", !onHome);
     if ((window.location.pathname || "").toLowerCase().indexOf("/routes/") !== -1) {
       var rHero = document.querySelector("body > .bc-page-hero");
       if (rHero && !rHero.querySelector(".bc-route-back-pill")) {

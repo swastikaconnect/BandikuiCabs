@@ -3186,7 +3186,8 @@ body.bc-support-page #bc-wa-widget {
   padding: 16px;
 }
 
-/* Dedicated Track Page Styles */
+/* Hide full marketing footer on all non-home pages for native app feel */
+body:not(.bc-home-page) .bc-footer,
 body.trk-body .bc-footer,
 body.bc-no-footer .bc-footer { display: none !important; }
 .trk-wrap { max-width: 680px; margin: 0 auto; padding: 26px 16px 60px; }
