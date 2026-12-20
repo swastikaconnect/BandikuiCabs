@@ -2340,6 +2340,9 @@ body.bc-app-book #bc-pwa-banner {
   box-shadow: 0 18px 42px -12px rgba(15, 23, 42, 0.09), 0 4px 12px rgba(15, 23, 42, 0.04);
   overflow: hidden;
 }
+.bc-reviews-hub:last-child {
+  margin-bottom: 0;
+}
 .bc-rev-hub-header {
   display: flex;
   align-items: center;
