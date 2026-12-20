@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/css/global.css?v=13.2" />
+  <link rel="stylesheet" href="../assets/css/global.css?v=13.3" />
   <script defer src="https://unpkg.com/lucide@latest"></script>
   
 </head>
@@ -135,70 +135,9 @@
 <script defer src="../assets/js/data.js?v=10.0"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script defer src="../assets/js/supabase-client.js?v=12.3"></script>
-<script defer src="../assets/js/global.js?v=13.2"></script>
+<script defer src="../assets/js/global.js?v=13.3"></script>
 <script>
-(function(){
-  function runPage(){
-  var guides = (window.BC_DATA.guides || []).slice();
-  var sb = window.BC_SB;
-  var esc = window.BC_UTIL.escapeHtml;
-  var cat = "All", q = "";
-  var grid = document.getElementById("blog-grid");
-  function render(){
-    var list = guides.filter(function(g){
-      if (cat !== "All" && g.category !== cat) return false;
-      if (q && !(g.title + " " + g.excerpt + " " + g.category).toLowerCase().includes(q)) return false;
-      return true;
-    });
-    if (!list.length){
-      grid.innerHTML = '<div class="bc-card" style="grid-column:1/-1;text-align:center;">No guides match your search.</div>';
-      return;
-    }
-    grid.innerHTML = list.map(function(g){
-      var href = g.externalLink ? g.externalLink : ("../posts/" + encodeURIComponent(g.slug));
-      return '<article class="bc-card" style="display:flex;flex-direction:column;justify-content:space-between;">' +
-        '<div>' +
-          '<span class="bc-tag">' + esc(g.category) + ' &bull; ' + esc(g.readTime || "Guide") + '</span>' +
-          '<h3 style="margin-bottom:8px;"><a href="' + href + '">' + esc(g.title) + '</a></h3>' +
-          '<p style="margin-bottom:16px;">' + esc(g.excerpt) + '</p>' +
-        '</div>' +
-        '<a class="bc-btn bc-btn-ink" href="' + href + '" style="width:100%;padding:10px;">Read Guide &rarr;</a>' +
-      '</article>';
-    }).join("");
-  }
-  document.querySelectorAll("#blog-chips .bc-chip-btn").forEach(function(b){
-    b.addEventListener("click", function(){
-      cat = b.getAttribute("data-cat");
-      document.querySelectorAll("#blog-chips .bc-chip-btn").forEach(function(x){ x.classList.toggle("active", x === b); });
-      render();
-    });
-  });
-  document.getElementById("blog-search").addEventListener("input", function(e){
-    q = e.target.value.trim().toLowerCase();
-    render();
-  });
-  render();
-  if (sb) {
-    sb.from("manual_posts").select("*").order("created_at", { ascending: false }).then(function(res){
-      if (res && !res.error && res.data && res.data.length) {
-        res.data.forEach(function(p){
-          guides.unshift({
-            slug: "",
-            externalLink: p.link || "#",
-            title: p.title,
-            category: Array.isArray(p.category) ? p.category[0] : (p.category || "Travel Tips"),
-            readTime: p.post_date || "New",
-            excerpt: p.snippet || ""
-          });
-        });
-        render();
-      }
-    });
-  }
-  }
-  if (window.BC_DATA && window.BC_UTIL) runPage();
-  else document.addEventListener("DOMContentLoaded", runPage);
-})();
+// Blog initializer handled by global.js initBlogPage()
 </script>
 </body>
 </html>

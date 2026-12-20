@@ -235,8 +235,16 @@
         '<line class="line line--middle" x1="2" y1="10" x2="22" y2="10"></line>' +
         '<line class="line line--bottom" x1="2" y1="17" x2="22" y2="17"></line>' +
       '</svg>';
+    var backdrop = document.getElementById("bc-drawer-backdrop");
+    if (!backdrop) {
+      backdrop = document.createElement("div");
+      backdrop.id = "bc-drawer-backdrop";
+      document.body.appendChild(backdrop);
+      backdrop.addEventListener("click", function () { setDrawerState(false); });
+    }
     function setDrawerState(open) {
       drawer.classList.toggle("open", open);
+      backdrop.classList.toggle("open", open);
       menuBtn.classList.toggle("is-open", open);
       menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
     }
@@ -1787,7 +1795,7 @@
   function isPjaxShellUrl(url) {
     if (!url || url.origin !== window.location.origin) return false;
     var p = (url.pathname || "").toLowerCase();
-    if (/\/p\/(book-cab|book|admin|drivers|blog|delete-account)(?:\.html)?$/i.test(p)) return false;
+    if (/\/p\/(book-cab|book|admin|delete-account)(?:\.html)?$/i.test(p)) return false;
     return p === "/" || p.endsWith("/index.html") || p.endsWith("/bandikuicabs/") ||
       /\/(p|routes|posts)\/[^/]+\.html$/i.test(p);
   }
@@ -2084,6 +2092,9 @@
         var hasActive = rows.some(function (b) {
           var s = String(b.status || "pending").toLowerCase();
           return s === "pending" || s === "confirmed";
+        });
+        document.querySelectorAll('.bc-mobile-bottom-nav .bc-bottom-item[href*="track"]').forEach(function (el) {
+          el.classList.toggle("has-active-ride", hasActive);
         });
         var liveHeader = hasActive ? '<div class="trk-live-pill"><span class="trk-live-dot"></span>Live &bull; Auto-updating every 15s</div>' : '';
         out.innerHTML = liveHeader + rows.map(function (b) {
@@ -2538,7 +2549,148 @@
 
       var drawerEl = document.getElementById("bc-mobile-drawer");
       if (drawerEl) drawerEl.classList.remove("open");
+      var bdEl = document.getElementById("bc-drawer-backdrop");
+      if (bdEl) bdEl.classList.remove("open");
     }
+
+    function initBlogPage() {
+      var grid = document.getElementById("blog-grid");
+      if (!grid || !window.BC_DATA || grid.dataset.bcBound === "1") return;
+      grid.dataset.bcBound = "1";
+      var ROOT_BLOG = getSiteRoot();
+      var guides = (window.BC_DATA.guides || []).slice();
+      var sbBlog = window.BC_SB;
+      var cat = "All", q = "";
+
+      function renderBlog() {
+        var list = guides.filter(function (g) {
+          if (cat !== "All" && g.category !== cat) return false;
+          if (q && !(g.title + " " + g.excerpt + " " + g.category).toLowerCase().includes(q)) return false;
+          return true;
+        });
+        if (!list.length) {
+          grid.innerHTML = '<div class="bc-card" style="grid-column:1/-1;text-align:center;">No guides match your search.</div>';
+          return;
+        }
+        grid.innerHTML = list.map(function (g) {
+          var href = g.externalLink ? g.externalLink : (ROOT_BLOG + "posts/" + encodeURIComponent(g.slug));
+          return '<article class="bc-card" style="display:flex;flex-direction:column;justify-content:space-between;">' +
+            '<div>' +
+              '<span class="bc-tag">' + escapeHtml(g.category) + ' &bull; ' + escapeHtml(g.readTime || "Guide") + '</span>' +
+              '<h3 style="margin-bottom:8px;"><a href="' + href + '">' + escapeHtml(g.title) + '</a></h3>' +
+              '<p style="margin-bottom:16px;">' + escapeHtml(g.excerpt) + '</p>' +
+            '</div>' +
+            '<a class="bc-btn bc-btn-ink" href="' + href + '" style="width:100%;padding:10px;">Read Guide &rarr;</a>' +
+          '</article>';
+        }).join("");
+      }
+
+      document.querySelectorAll("#blog-chips .bc-chip-btn").forEach(function (b) {
+        b.addEventListener("click", function () {
+          cat = b.getAttribute("data-cat");
+          document.querySelectorAll("#blog-chips .bc-chip-btn").forEach(function (x) { x.classList.toggle("active", x === b); });
+          renderBlog();
+        });
+      });
+      var bSearch = document.getElementById("blog-search");
+      if (bSearch) {
+        bSearch.addEventListener("input", function (e) {
+          q = e.target.value.trim().toLowerCase();
+          renderBlog();
+        });
+      }
+      renderBlog();
+      if (sbBlog) {
+        sbBlog.from("manual_posts").select("*").order("created_at", { ascending: false }).then(function (res) {
+          if (res && !res.error && res.data && res.data.length) {
+            res.data.forEach(function (p) {
+              guides.unshift({
+                slug: "",
+                externalLink: p.link || "#",
+                title: p.title,
+                category: Array.isArray(p.category) ? p.category[0] : (p.category || "Travel Tips"),
+                readTime: p.post_date || "New",
+                excerpt: p.snippet || ""
+              });
+            });
+            renderBlog();
+          }
+        }).catch(function () {});
+      }
+    }
+
+    function initDriversPage() {
+      var grid = document.getElementById("drv-grid");
+      if (!grid || grid.dataset.bcBound === "1") return;
+      grid.dataset.bcBound = "1";
+      var ROOT_DRV = getSiteRoot();
+      var allDrivers = [];
+      var filter = "all";
+
+      function renderDrv() {
+        var rows = allDrivers.filter(function (d) {
+          var on = d.available !== false;
+          if (filter === "online") return on;
+          if (filter === "offline") return !on;
+          return true;
+        });
+        if (!rows.length) {
+          grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:36px;background:#fff;border:1px dashed #cbd5e1;border-radius:18px;color:#64748b;font-weight:600;">Is filter me koi driver nahi mila.</div>';
+          return;
+        }
+        grid.innerHTML = rows.map(function (d) {
+          var on = d.available !== false;
+          var verified = d.badge === true || /verified|true/i.test(String(d.badge || ""));
+          var initials = String(d.driver || "BC").trim().split(/\s+/).map(function (w) { return w[0]; }).join("").slice(0, 2).toUpperCase();
+          var typeSlug = String(d.type || "other").toLowerCase();
+          var bookUrl = ROOT_DRV + "p/book-cab.html?driverId=" + encodeURIComponent(d.id) + "&cab=" + encodeURIComponent(typeSlug);
+          return (
+            '<div class="drv-card">' +
+              '<div class="drv-top">' +
+                '<div style="display:flex;align-items:center;gap:12px;">' +
+                  '<div class="drv-avatar">' + escapeHtml(initials) + '</div>' +
+                  '<div>' +
+                    '<div style="font-weight:800;font-size:15.5px;display:flex;align-items:center;gap:5px;">' + escapeHtml(d.driver || "Driver") + (verified ? " " + VERIFIED_TICK_SVG : "") + '</div>' +
+                    '<div style="font-size:12.5px;color:#64748b;font-weight:600;">' + escapeHtml(d.model || "Cab") + (d.year ? " (" + escapeHtml(d.year) + ")" : "") + '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<span class="drv-pill ' + (on ? "drv-on" : "drv-off") + '">' + (on ? "Online" : "Offline") + '</span>' +
+              '</div>' +
+              '<div class="drv-meta">' +
+                '<span class="drv-tag">' + escapeHtml(d.seats || 4) + ' Seats</span>' +
+                '<span class="drv-tag">' + (d.has_ac !== false ? "AC Cab" : "Non-AC") + '</span>' +
+                '<span class="drv-tag">&#9733; ' + escapeHtml(d.rating || "5.0") + '</span>' +
+                '<span class="drv-tag">' + escapeHtml(d.trips || 0) + '+ Trips</span>' +
+              '</div>' +
+              '<a href="' + bookUrl + '" class="bc-btn ' + (on ? "bc-btn-volt" : "bc-btn-outline") + '" style="width:100%;padding:11px;border-radius:9999px;font-weight:800;font-size:13.5px;text-align:center;justify-content:center;">' +
+                (on ? "Book This Driver &rarr;" : "Request This Driver &rarr;") +
+              '</a>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      document.querySelectorAll("[data-drv-filter]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          filter = btn.getAttribute("data-drv-filter");
+          document.querySelectorAll("[data-drv-filter]").forEach(function (b) { b.classList.toggle("active", b === btn); });
+          renderDrv();
+        });
+      });
+
+      var sbDrv = window.BC_SB;
+      if (sbDrv) {
+        sbDrv.from("vehicles").select("id,driver,model,year,type,has_ac,seats,available,rating,trips,badge").order("available", { ascending: false }).order("trips", { ascending: false }).then(function (res) {
+          allDrivers = (res && res.data) || [];
+          renderDrv();
+        }).catch(function () {});
+      }
+    }
+
+    window.BC_INIT_BLOG_DRV = function () {
+      initBlogPage();
+      initDriversPage();
+    };
 
     function initRouteBackPill() {
       if ((window.location.pathname || "").toLowerCase().indexOf("/routes/") === -1) return;
@@ -2557,19 +2709,20 @@
       initTrackPage();
       initDestinationsPage();
       initSupportPage();
+      if (window.BC_INIT_BLOG_DRV) window.BC_INIT_BLOG_DRV();
       initRouteBackPill();
       if (typeof lucide !== "undefined") lucide.createIcons();
       if (window.BC_ANIM_REFRESH) window.BC_ANIM_REFRESH();
+    }
+
+    function isNoFooterPath(pathname) {
+      return /\/(track|destinations|drivers)|\/routes\/|\/p\/bandikui-to-/i.test(pathname || "");
     }
 
     // Normalize all relative URLs on the shell (header, drawer, main, footer, bottom nav)
     // using document.baseURI so <base> (e.g. on 404.html) is respected before pushState.
     var shellBase = document.baseURI || window.location.href;
     resolveRelativeUrls(document.body, shellBase);
-
-    function isNoFooterPath(pathname) {
-      return /\/(track|destinations)|\/routes\/|\/p\/bandikui-to-/i.test(pathname || "");
-    }
 
     // Store initial view in DOM cache
     var initialMain = document.querySelector("main");
@@ -2707,8 +2860,88 @@
     }, 250);
   }
 
+  function checkActiveRideBadge() {
+    if (isBookingAppPage() || !window.BC_SB) return;
+    try {
+      var saved = (localStorage.getItem("bc_last_phone") || "").replace(/\D/g, "").slice(-10);
+      if (saved.length !== 10) return;
+      window.BC_SB.from("bookings").select("id,status").eq("customer_phone", saved).order("created_at", { ascending: false }).limit(5).then(function (res) {
+        var rows = (res && res.data) || [];
+        var active = rows.some(function (b) {
+          var s = String(b.status || "pending").toLowerCase();
+          return s === "pending" || s === "confirmed";
+        });
+        document.querySelectorAll('.bc-mobile-bottom-nav .bc-bottom-item[href*="track"]').forEach(function (el) {
+          el.classList.toggle("has-active-ride", active);
+        });
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  function initPullToRefresh() {
+    if (isBookingAppPage()) return;
+    var startY = 0;
+    var pulling = false;
+    var triggered = false;
+    var pill = null;
+
+    function canPtr() {
+      var p = (window.location.pathname || "").toLowerCase();
+      return (window.scrollY || 0) <= 2 && (p.indexOf("track") !== -1 || p.indexOf("destinations") !== -1);
+    }
+
+    document.addEventListener("touchstart", function (e) {
+      if (!canPtr() || !e.touches || e.touches.length !== 1) return;
+      startY = e.touches[0].clientY;
+      pulling = true;
+      triggered = false;
+    }, { passive: true });
+
+    document.addEventListener("touchmove", function (e) {
+      if (!pulling || !e.touches || !e.touches.length) return;
+      var dy = e.touches[0].clientY - startY;
+      if (dy < 16 || (window.scrollY || 0) > 2) {
+        if (pill) pill.classList.remove("is-visible");
+        return;
+      }
+      if (!pill) {
+        pill = document.getElementById("bc-ptr-pill");
+        if (!pill) {
+          pill = document.createElement("div");
+          pill.id = "bc-ptr-pill";
+          document.body.appendChild(pill);
+        }
+      }
+      var ready = dy > 70;
+      triggered = ready;
+      pill.textContent = ready ? "\u21BB Release to refresh" : "\u2193 Pull to refresh";
+      pill.style.transform = "translate(-50%, " + Math.min(28, Math.round(dy * 0.3)) + "px)";
+      pill.classList.add("is-visible");
+    }, { passive: true });
+
+    document.addEventListener("touchend", function () {
+      if (!pulling) return;
+      pulling = false;
+      if (pill) pill.classList.remove("is-visible");
+      if (!triggered) return;
+      triggered = false;
+      var p = (window.location.pathname || "").toLowerCase();
+      if (p.indexOf("track") !== -1) {
+        var rb = document.getElementById("trk-refresh-btn");
+        if (rb) rb.click();
+      } else if (p.indexOf("destinations") !== -1) {
+        var grid = document.getElementById("dest-grid");
+        if (grid) {
+          grid.dataset.bcBound = "0";
+          initDestinationsPage();
+          showToast("Routes refreshed", "success");
+        }
+      }
+    }, { passive: true });
+  }
+
   function initAllPages() {
-    if (/\/(track|destinations)|\/routes\/|\/p\/bandikui-to-/i.test(window.location.pathname || "")) {
+    if (/\/(track|destinations|drivers)|\/routes\/|\/p\/bandikui-to-/i.test(window.location.pathname || "")) {
       document.body.classList.add("bc-no-footer");
     }
     if ((window.location.pathname || "").toLowerCase().indexOf("/routes/") !== -1) {
@@ -2744,6 +2977,9 @@
     initMobileBottomNav();
     bootAnimmaster();
     initPjaxNavigation();
+    if (window.BC_INIT_BLOG_DRV) window.BC_INIT_BLOG_DRV();
+    checkActiveRideBadge();
+    initPullToRefresh();
 
     document.addEventListener("gesturestart", function (e) { e.preventDefault(); });
     window.addEventListener("offline", function () { showToast("You are offline — cached pages active", "error"); });
