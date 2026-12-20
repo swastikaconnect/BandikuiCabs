@@ -2662,6 +2662,7 @@
     var ROOT = getSiteRoot();
     var viewCache = {};
     var htmlCache = {};
+    var inflightHtml = {};
     var scrollCache = {};
 
     function cacheKey(urlStr) {
@@ -2772,6 +2773,11 @@
           cat = b.getAttribute("data-cat");
           document.querySelectorAll("#blog-chips .bc-chip-btn").forEach(function (x) { x.classList.toggle("active", x === b); });
           renderBlog();
+      if (window.BC_PREFETCH_URLS) {
+        window.BC_PREFETCH_URLS(guides.slice(0, 8).map(function (g) {
+          return g.externalLink ? null : (ROOT_BLOG + "posts/" + encodeURIComponent(g.slug));
+        }).filter(Boolean));
+      }
         });
       });
       var bSearch = document.getElementById("blog-search");
@@ -2779,9 +2785,19 @@
         bSearch.addEventListener("input", function (e) {
           q = e.target.value.trim().toLowerCase();
           renderBlog();
+      if (window.BC_PREFETCH_URLS) {
+        window.BC_PREFETCH_URLS(guides.slice(0, 8).map(function (g) {
+          return g.externalLink ? null : (ROOT_BLOG + "posts/" + encodeURIComponent(g.slug));
+        }).filter(Boolean));
+      }
         });
       }
       renderBlog();
+      if (window.BC_PREFETCH_URLS) {
+        window.BC_PREFETCH_URLS(guides.slice(0, 8).map(function (g) {
+          return g.externalLink ? null : (ROOT_BLOG + "posts/" + encodeURIComponent(g.slug));
+        }).filter(Boolean));
+      }
       if (sbBlog) {
         sbBlog.from("manual_posts").select("*").order("created_at", { ascending: false }).then(function (res) {
           if (res && !res.error && res.data && res.data.length) {
@@ -2796,6 +2812,11 @@
               });
             });
             renderBlog();
+      if (window.BC_PREFETCH_URLS) {
+        window.BC_PREFETCH_URLS(guides.slice(0, 8).map(function (g) {
+          return g.externalLink ? null : (ROOT_BLOG + "posts/" + encodeURIComponent(g.slug));
+        }).filter(Boolean));
+      }
           }
         }).catch(function () {});
       }
@@ -2953,16 +2974,45 @@
     function fetchHtml(urlHref) {
       var key = cacheKey(urlHref);
       if (htmlCache[key]) return Promise.resolve(htmlCache[key]);
-      return fetch(urlHref, { credentials: "same-origin" })
-        .then(function (r) {
+      if (inflightHtml[key]) return inflightHtml[key];
+
+      function attempt(useReload) {
+        return fetch(urlHref, {
+          credentials: "same-origin",
+          cache: useReload ? "reload" : "default"
+        }).then(function (r) {
           if (!r.ok) throw new Error("HTTP " + r.status);
           return r.text();
-        })
-        .then(function (txt) {
-          htmlCache[key] = txt;
-          return txt;
         });
+      }
+
+      var p = attempt(false).catch(function () {
+        return new Promise(function (resolve, reject) {
+          setTimeout(function () {
+            attempt(true).then(resolve, reject);
+          }, 220);
+        });
+      }).then(function (txt) {
+        delete inflightHtml[key];
+        htmlCache[key] = txt;
+        return txt;
+      }, function (err) {
+        delete inflightHtml[key];
+        throw err;
+      });
+
+      inflightHtml[key] = p;
+      return p;
     }
+
+    window.BC_PREFETCH_URLS = function (urls) {
+      if (!Array.isArray(urls)) return;
+      urls.forEach(function (u) {
+        if (u && cacheKey(u) !== cacheKey(window.location.href)) {
+          fetchHtml(u).catch(function () {});
+        }
+      });
+    };
 
     function navigatePjax(url, push) {
       var key = cacheKey(url.href);
@@ -2999,7 +3049,6 @@
         applyView(entry, url, push);
       }).catch(function () {
         hideTopLoader();
-        showToast("Network slow — opening page...", "error");
         window.location.href = url.href;
       });
     }
@@ -3028,9 +3077,23 @@
       if (isPjaxShellUrl(u)) navigatePjax(u, false);
     });
 
-    // Background prefetch all bottom-nav shell tabs + key route thumbnails so switching is 0ms instant
+    // Instant touch/hover prefetch for internal PJAX links (zero-lag opening)
+    document.addEventListener("pointerdown", function (e) {
+      var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+      if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+      var raw = a.getAttribute("href");
+      if (!raw || raw.charAt(0) === "#" || /^(mailto:|tel:|javascript:)/i.test(raw)) return;
+      try {
+        var u = new URL(raw, window.location.href);
+        if (isPjaxShellUrl(u) && !viewCache[cacheKey(u.href)]) {
+          fetchHtml(u.href).catch(function () {});
+        }
+      } catch (err) {}
+    }, { passive: true });
+
+    // Background prefetch all bottom-nav shell tabs + travel guides + route thumbnails so switching is 0ms instant
     setTimeout(function () {
-      ["index.html", "p/track.html", "p/destinations.html", "p/support.html"].forEach(function (rel) {
+      ["index.html", "p/track.html", "p/destinations.html", "p/support.html", "p/blog.html"].forEach(function (rel) {
         var target = ROOT + rel;
         if (cacheKey(target) !== cacheKey(window.location.href)) {
           fetchHtml(target).catch(function () {});

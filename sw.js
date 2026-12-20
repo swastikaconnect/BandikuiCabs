@@ -1,4 +1,4 @@
-const CACHE_NAME = "bandikuicabs-v48";
+const CACHE_NAME = "bandikuicabs-v49";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -23,7 +23,22 @@ const CORE_ASSETS = [
   "./p/track.html",
   "./p/drivers.html",
   "./p/destinations.html",
-  "./p/support.html"
+  "./p/support.html",
+  "./p/blog.html",
+  "./posts/mehndipur-balaji-cab-guide.html",
+  "./posts/abhaneri-bhangarh-day-tour.html",
+  "./posts/khatu-shyam-ji-yatra-from-bandikui.html",
+  "./posts/salasar-balaji-khatu-shyam-combo.html",
+  "./posts/narayani-mata-temple-cab-guide.html",
+  "./posts/sariska-wildlife-cab-tips.html",
+  "./posts/jaipur-delhi-airport-transfers.html",
+  "./posts/jaipur-pink-city-day-tour.html",
+  "./posts/agra-taj-mahal-fatehpur-sikri-tour.html",
+  "./posts/ranthambore-national-park-cab.html",
+  "./posts/ajmer-sharif-pushkar-taxi-guide.html",
+  "./posts/dausa-bandikui-local-station-cabs.html",
+  "./posts/bandikui-wedding-group-tempo-traveller.html",
+  "./posts/local-cabs-vs-ride-apps.html"
 ];
 
 self.addEventListener("install", (event) => {
@@ -63,12 +78,12 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Network-first with fast 2.5s timeout fallback for HTML/JSON/CSS/JS
+  // Network-first with fast 2.5s timeout fallback and ignoreSearch cache recovery for HTML/JSON/CSS/JS
   event.respondWith(
     new Promise((resolve) => {
       let settled = false;
       const timer = setTimeout(() => {
-        caches.match(event.request).then((cached) => {
+        caches.match(event.request, { ignoreSearch: true }).then((cached) => {
           if (!settled && cached) {
             settled = true;
             resolve(cached);
@@ -83,6 +98,14 @@ self.addEventListener("fetch", (event) => {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
           }
+          if (res && !res.ok) {
+            return caches.match(event.request, { ignoreSearch: true }).then((cached) => {
+              if (!settled) {
+                settled = true;
+                resolve(cached || res);
+              }
+            });
+          }
           if (!settled) {
             settled = true;
             resolve(res);
@@ -90,7 +113,7 @@ self.addEventListener("fetch", (event) => {
         })
         .catch(() => {
           clearTimeout(timer);
-          caches.match(event.request).then((cached) => {
+          caches.match(event.request, { ignoreSearch: true }).then((cached) => {
             if (!settled) {
               settled = true;
               resolve(cached || new Response("Offline", { status: 503 }));
