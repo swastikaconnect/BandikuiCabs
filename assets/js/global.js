@@ -13,11 +13,27 @@
   }
 
   var DEFAULT_PICKUP = "Bandikui Railway Station (Exit Gate, Platform 1)";
+  function normalizeSiteUrl(url) {
+    if (!url || url.origin !== window.location.origin) return url;
+    var p = url.pathname || "/";
+    if (/\/p\/(posts|routes|assets)\//i.test(p)) {
+      p = p.replace(/\/p\/(posts|routes|assets)\//gi, "/$1/");
+    }
+    if (/\/p\/p\//i.test(p)) {
+      p = p.replace(/\/p\/p\//gi, "/p/");
+    }
+    if (/\/(posts|routes)\/\1\//i.test(p)) {
+      p = p.replace(/\/(posts|routes)\/\1\//gi, "/$1/");
+    }
+    url.pathname = p;
+    return url;
+  }
+
   function getSiteRoot() {
     var sc = document.querySelector('script[src*="assets/js/global.js"]');
     if (sc && sc.src) {
       var cut = sc.src.indexOf("assets/js/global.js");
-      if (cut !== -1) return sc.src.slice(0, cut);
+      if (cut !== -1) return sc.src.slice(0, cut).replace(/\/(p|posts|routes)\/?$/i, "/");
     }
     var p = window.location.pathname || "/";
     if (p.indexOf("/BandikuiCabs/") === 0 || p === "/BandikuiCabs") {
@@ -2056,9 +2072,8 @@
       if (!href || href.charAt(0) === "#" || a.target === "_blank" || a.hasAttribute("download")) return;
       if (/^(mailto:|tel:|javascript:)/i.test(href)) return;
       try {
-        var url = new URL(href, window.location.href);
+        var url = normalizeSiteUrl(new URL(href, window.location.href));
         if (url.origin !== window.location.origin) return;
-        if (url.pathname.indexOf("/p/p/") !== -1) url.pathname = url.pathname.replace(/\/p\/p\//g, "/p/");
         if (url.pathname === window.location.pathname && url.hash) return;
         if (isPjaxShellUrl(url) && !isBookingAppPage()) return;
         e.preventDefault();
@@ -2681,19 +2696,19 @@
       rootEl.querySelectorAll("img[src], source[src]").forEach(function (el) {
         var val = el.getAttribute("src");
         if (val && !/^(data:|https?:|blob:)/i.test(val)) {
-          try { el.setAttribute("src", new URL(val, baseUrl).href); } catch (e) {}
+          try { el.setAttribute("src", normalizeSiteUrl(new URL(val, baseUrl)).href); } catch (e) {}
         }
       });
       rootEl.querySelectorAll("a[href]").forEach(function (el) {
         var val = el.getAttribute("href");
         if (val && val.charAt(0) !== "#" && !/^(mailto:|tel:|javascript:|https?:)/i.test(val)) {
-          try { el.setAttribute("href", new URL(val, baseUrl).href); } catch (e) {}
+          try { el.setAttribute("href", normalizeSiteUrl(new URL(val, baseUrl)).href); } catch (e) {}
         }
       });
       rootEl.querySelectorAll("form[data-book-url]").forEach(function (el) {
         var val = el.getAttribute("data-book-url");
         if (val && !/^https?:/i.test(val)) {
-          try { el.setAttribute("data-book-url", new URL(val, baseUrl).href); } catch (e) {}
+          try { el.setAttribute("data-book-url", normalizeSiteUrl(new URL(val, baseUrl)).href); } catch (e) {}
         }
       });
     }
@@ -2740,10 +2755,16 @@
       var grid = document.getElementById("blog-grid");
       if (!grid || !window.BC_DATA || grid.dataset.bcBound === "1") return;
       grid.dataset.bcBound = "1";
-      var ROOT_BLOG = getSiteRoot();
+      var ROOT_BLOG = getSiteRoot().replace(/\/(p|posts|routes)\/?$/i, "/");
       var guides = (window.BC_DATA.guides || []).slice();
       var sbBlog = window.BC_SB;
       var cat = "All", q = "";
+
+      function guideHref(g) {
+        if (g.externalLink) return g.externalLink;
+        var cleanSlug = String(g.slug || "").replace(/^(\.\.\/)*posts\//i, "").replace(/^\/+/, "");
+        return ROOT_BLOG + "posts/" + encodeURIComponent(cleanSlug);
+      }
 
       function renderBlog() {
         var list = guides.filter(function (g) {
@@ -2756,7 +2777,7 @@
           return;
         }
         grid.innerHTML = list.map(function (g) {
-          var href = g.externalLink ? g.externalLink : (ROOT_BLOG + "posts/" + encodeURIComponent(g.slug));
+          var href = guideHref(g);
           return '<article class="bc-card" style="display:flex;flex-direction:column;justify-content:space-between;">' +
             '<div>' +
               '<span class="bc-tag">' + escapeHtml(g.category) + ' &bull; ' + escapeHtml(g.readTime || "Guide") + '</span>' +
@@ -2766,6 +2787,11 @@
             '<a class="bc-btn bc-btn-ink" href="' + href + '" style="width:100%;padding:10px;">Read Guide &rarr;</a>' +
           '</article>';
         }).join("");
+        if (window.BC_PREFETCH_URLS) {
+          window.BC_PREFETCH_URLS(list.slice(0, 8).map(function (g) {
+            return g.externalLink ? null : guideHref(g);
+          }).filter(Boolean));
+        }
       }
 
       document.querySelectorAll("#blog-chips .bc-chip-btn").forEach(function (b) {
@@ -2773,11 +2799,6 @@
           cat = b.getAttribute("data-cat");
           document.querySelectorAll("#blog-chips .bc-chip-btn").forEach(function (x) { x.classList.toggle("active", x === b); });
           renderBlog();
-      if (window.BC_PREFETCH_URLS) {
-        window.BC_PREFETCH_URLS(guides.slice(0, 8).map(function (g) {
-          return g.externalLink ? null : (ROOT_BLOG + "posts/" + encodeURIComponent(g.slug));
-        }).filter(Boolean));
-      }
         });
       });
       var bSearch = document.getElementById("blog-search");
@@ -2785,19 +2806,9 @@
         bSearch.addEventListener("input", function (e) {
           q = e.target.value.trim().toLowerCase();
           renderBlog();
-      if (window.BC_PREFETCH_URLS) {
-        window.BC_PREFETCH_URLS(guides.slice(0, 8).map(function (g) {
-          return g.externalLink ? null : (ROOT_BLOG + "posts/" + encodeURIComponent(g.slug));
-        }).filter(Boolean));
-      }
         });
       }
       renderBlog();
-      if (window.BC_PREFETCH_URLS) {
-        window.BC_PREFETCH_URLS(guides.slice(0, 8).map(function (g) {
-          return g.externalLink ? null : (ROOT_BLOG + "posts/" + encodeURIComponent(g.slug));
-        }).filter(Boolean));
-      }
       if (sbBlog) {
         sbBlog.from("manual_posts").select("*").order("created_at", { ascending: false }).then(function (res) {
           if (res && !res.error && res.data && res.data.length) {
@@ -2812,11 +2823,6 @@
               });
             });
             renderBlog();
-      if (window.BC_PREFETCH_URLS) {
-        window.BC_PREFETCH_URLS(guides.slice(0, 8).map(function (g) {
-          return g.externalLink ? null : (ROOT_BLOG + "posts/" + encodeURIComponent(g.slug));
-        }).filter(Boolean));
-      }
           }
         }).catch(function () {});
       }
@@ -3060,8 +3066,7 @@
       var raw = a.getAttribute("href");
       if (!raw || raw.charAt(0) === "#" || /^(mailto:|tel:|javascript:)/i.test(raw)) return;
       try {
-        var url = new URL(raw, window.location.href);
-        if (url.pathname.indexOf("/p/p/") !== -1) url.pathname = url.pathname.replace(/\/p\/p\//g, "/p/");
+        var url = normalizeSiteUrl(new URL(raw, window.location.href));
         if (!isPjaxShellUrl(url)) return;
         e.preventDefault();
         if (cacheKey(url.href) === cacheKey(window.location.href)) {
@@ -3073,7 +3078,7 @@
     });
 
     window.addEventListener("popstate", function () {
-      var u = new URL(window.location.href);
+      var u = normalizeSiteUrl(new URL(window.location.href));
       if (isPjaxShellUrl(u)) navigatePjax(u, false);
     });
 
@@ -3084,7 +3089,7 @@
       var raw = a.getAttribute("href");
       if (!raw || raw.charAt(0) === "#" || /^(mailto:|tel:|javascript:)/i.test(raw)) return;
       try {
-        var u = new URL(raw, window.location.href);
+        var u = normalizeSiteUrl(new URL(raw, window.location.href));
         if (isPjaxShellUrl(u) && !viewCache[cacheKey(u.href)]) {
           fetchHtml(u.href).catch(function () {});
         }
@@ -3241,7 +3246,9 @@
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
       var swPath = location.pathname.indexOf("/p/") !== -1 || location.pathname.indexOf("/posts/") !== -1 || location.pathname.indexOf("/routes/") !== -1 ? "../sw.js" : "./sw.js";
-      navigator.serviceWorker.register(swPath).catch(function () {});
+      navigator.serviceWorker.register(swPath, { updateViaCache: "none" }).then(function (reg) {
+        if (reg && reg.update) reg.update().catch(function () {});
+      }).catch(function () {});
     });
   }
 })();

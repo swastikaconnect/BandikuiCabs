@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <script>(function(){var b=document.createElement("base");b.href=location.pathname.indexOf("/BandikuiCabs/")===0?"/BandikuiCabs/":"/";document.head.appendChild(b);})();</script>
+  <script>(function(){var p=location.pathname||"/",fixed=p.replace(/^\/bandikuicabs(?=\/|$)/i,"/BandikuiCabs").replace(/\/p\/(posts|routes|assets)\//gi,"/$1/").replace(/\/p\/p\//gi,"/p/").replace(/\/(posts|routes)\/\1\//gi,"/$1/");if(fixed!==p){location.replace(fixed+location.search+location.hash);return;}var b=document.createElement("base");b.href=p.indexOf("/BandikuiCabs/")===0?"/BandikuiCabs/":"/";document.head.appendChild(b);})();</script>
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.google.com https://maps.google.com; connect-src 'self' https://nzoylzpbmrskhmrkgwxp.supabase.co; base-uri 'self';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="theme-color" content="#ffffff" />
@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/css/global.css?v=13.6" />
+  <link rel="stylesheet" href="./assets/css/global.css?v=14.8" />
   <script defer src="https://unpkg.com/lucide@latest"></script>
   
 </head>
@@ -65,7 +65,7 @@
 <section class="bc-section"><div class="bc-container" style="max-width:560px;text-align:center;"><div class="bc-card" style="padding:44px 24px;"><h1 style="font-size:48px;margin-bottom:10px;">404</h1><p style="margin-bottom:20px;">Page not found on BandikuiCabs.</p><a class="bc-btn bc-btn-volt" href="./index.html">Go to Home</a></div></div></section>
 </main>
 <script defer src="./assets/js/data.js?v=10.0"></script>
-<script defer src="./assets/js/global.js?v=13.6"></script>
+<script defer src="./assets/js/global.js?v=14.8"></script>
 
 </body>
 </html>
