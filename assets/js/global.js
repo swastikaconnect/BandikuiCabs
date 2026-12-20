@@ -977,10 +977,33 @@
     return Boolean(document.getElementById("qc-cab")) || p === "/" || p.endsWith("/index.html") || p.endsWith("/bandikuicabs/");
   }
 
-  // PWA Install Banner (Always shown promptly on Homepage; disabled on focused booking page)
+  // PWA Install Banner (Shown briefly on Homepage only; never blocks subpages)
   var deferredPrompt = null;
+  var pwaAutoHideTimer = null;
+  function hidePwaBanner() {
+    clearTimeout(pwaAutoHideTimer);
+    var b = document.getElementById("bc-pwa-banner");
+    if (b) b.remove();
+  }
+  function triggerPwaInstall(subEl) {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function (choice) {
+        if (choice && choice.outcome === "accepted") {
+          hidePwaBanner();
+          try { sessionStorage.setItem("bc_pwa_sess_hide", "1"); } catch (err) {}
+        }
+        deferredPrompt = null;
+      });
+    } else if (subEl) {
+      subEl.textContent = "Tap browser menu (\u22EE) \u2192 Add to Home screen / Install App";
+      subEl.style.color = "#111827";
+    } else {
+      showToast("Browser menu (\u22EE) \u2192 Install App / Add to Home screen");
+    }
+  }
   function showPwaBanner() {
-    if (isBookingAppPage()) return;
+    if (isBookingAppPage() || !isHomePage()) return;
     if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return;
     if (window.navigator && window.navigator.standalone) return;
     try { if (sessionStorage.getItem("bc_pwa_sess_hide") === "1") return; } catch (err) {}
@@ -988,48 +1011,55 @@
 
     var banner = document.createElement("div");
     banner.id = "bc-pwa-banner";
-    banner.style.cssText = "position:fixed;bottom:14px;left:12px;right:78px;z-index:980;background:#fff;border:1.5px solid #e2e8f0;border-radius:16px;padding:10px 12px;box-shadow:0 14px 32px rgba(17,24,39,.16);display:flex;align-items:center;gap:10px;max-width:340px;";
+    banner.style.cssText = "position:fixed;bottom:14px;left:12px;right:12px;margin:0 auto;z-index:980;background:#fff;border:1.5px solid #e2e8f0;border-radius:14px;padding:8px 11px;box-shadow:0 12px 28px rgba(17,24,39,.15);display:flex;align-items:center;gap:9px;max-width:340px;";
     banner.innerHTML =
-      '<div style="width:38px;height:38px;border-radius:10px;background:#111827;color:#facc15;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">BC</div>' +
-      '<div style="flex:1;min-width:0;"><strong style="display:block;font-size:13.5px;color:#111827;">BandikuiCabs App</strong><span id="bc-pwa-sub" style="display:block;font-size:11.5px;color:#64748b;">Install for 1-tap booking</span></div>' +
-      '<button type="button" id="bc-pwa-install" style="background:#facc15;color:#111827;border:none;padding:7px 13px;border-radius:9999px;font-size:12px;font-weight:800;flex-shrink:0;">Install</button>' +
-      '<button type="button" id="bc-pwa-close" aria-label="Dismiss" style="background:none;border:none;color:#94a3b8;font-size:16px;padding:2px;flex-shrink:0;">&#10005;</button>';
+      '<div style="width:34px;height:34px;border-radius:9px;background:#111827;color:#facc15;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">BC</div>' +
+      '<div style="flex:1;min-width:0;"><strong style="display:block;font-size:13px;color:#111827;">BandikuiCabs App</strong><span id="bc-pwa-sub" style="display:block;font-size:11px;color:#64748b;">Install for 1-tap booking</span></div>' +
+      '<button type="button" id="bc-pwa-install" style="background:#facc15;color:#111827;border:none;padding:6px 12px;border-radius:9999px;font-size:11.5px;font-weight:800;flex-shrink:0;">Install</button>' +
+      '<button type="button" id="bc-pwa-close" aria-label="Dismiss" style="background:none;border:none;color:#94a3b8;font-size:15px;padding:2px;flex-shrink:0;">&#10005;</button>';
     document.body.appendChild(banner);
 
     document.getElementById("bc-pwa-install").addEventListener("click", function () {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        deferredPrompt.userChoice.then(function (choice) {
-          if (choice && choice.outcome === "accepted") {
-            banner.remove();
-            try { sessionStorage.setItem("bc_pwa_sess_hide", "1"); } catch (err) {}
-          }
-          deferredPrompt = null;
-        });
-      } else {
-        var sub = document.getElementById("bc-pwa-sub");
-        if (sub) {
-          sub.textContent = "Tap browser menu (\u22EE) \u2192 Add to Home screen / Install App";
-          sub.style.color = "#111827";
-        }
-      }
+      triggerPwaInstall(document.getElementById("bc-pwa-sub"));
     });
     document.getElementById("bc-pwa-close").addEventListener("click", function () {
-      banner.remove();
+      hidePwaBanner();
       try { sessionStorage.setItem("bc_pwa_sess_hide", "1"); } catch (err) {}
     });
+    clearTimeout(pwaAutoHideTimer);
+    pwaAutoHideTimer = setTimeout(hidePwaBanner, 8000);
+  }
+
+  function injectDrawerInstallBtn() {
+    var drawerEl = document.getElementById("bc-mobile-drawer");
+    if (!drawerEl || document.getElementById("bc-drawer-install-btn")) return;
+    if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return;
+    if (window.navigator && window.navigator.standalone) return;
+    var btn = document.createElement("a");
+    btn.id = "bc-drawer-install-btn";
+    btn.href = "#install-app";
+    btn.textContent = "Install BandikuiCabs App";
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      drawerEl.classList.remove("open");
+      triggerPwaInstall(null);
+    });
+    var cta = drawerEl.querySelector(".bc-mobile-cta");
+    if (cta) drawerEl.insertBefore(btn, cta);
+    else drawerEl.appendChild(btn);
   }
 
   window.addEventListener("beforeinstallprompt", function (e) {
     e.preventDefault();
     if (isBookingAppPage()) return;
     deferredPrompt = e;
-    setTimeout(showPwaBanner, 900);
+    if (isHomePage()) setTimeout(showPwaBanner, 900);
   });
 
   if (isHomePage()) {
     setTimeout(showPwaBanner, 1500);
   }
+  injectDrawerInstallBtn();
 
   // =========================================================================
   // Animmaster Motion System: 3D SplitText Hero, Rotating Header CTA,
@@ -2016,6 +2046,7 @@
     }
   }
 
+  var trkAutoTimer = null;
   function initTrackPage() {
     var form = document.getElementById("trk-form");
     var inp = document.getElementById("trk-phone");
@@ -2023,20 +2054,22 @@
     if (!form || !inp || !out || form.dataset.bcBound === "1") return;
     form.dataset.bcBound = "1";
 
-    async function lookup(digits) {
+    async function lookup(digits, silent) {
       if (digits.length !== 10) {
         out.innerHTML = '<div class="trk-item" style="background:#fef2f2;border-color:#fecaca;color:#b91c1c;font-weight:700;">Kripya 10-digit valid mobile number enter karein.</div>';
         return;
       }
-      out.innerHTML =
-        '<div class="bc-skel-card"><div class="bc-skel-line w-60"></div><div class="bc-skel-line w-85"></div><div class="bc-skel-line w-40"></div></div>' +
-        '<div class="bc-skel-card"><div class="bc-skel-line w-60"></div><div class="bc-skel-line w-85"></div><div class="bc-skel-line w-40"></div></div>';
+      if (!silent) {
+        out.innerHTML =
+          '<div class="bc-skel-card"><div class="bc-skel-line w-60"></div><div class="bc-skel-line w-85"></div><div class="bc-skel-line w-40"></div></div>' +
+          '<div class="bc-skel-card"><div class="bc-skel-line w-60"></div><div class="bc-skel-line w-85"></div><div class="bc-skel-line w-40"></div></div>';
+      }
       try { localStorage.setItem("bc_last_phone", digits); } catch (e) {}
       var sbLive = window.BC_SB;
       if (!sbLive) {
         out.innerHTML = '<div class="trk-item" style="color:#b91c1c;font-weight:700;">Live server se connect nahi ho paya. <button type="button" id="trk-retry-btn" class="bc-btn bc-btn-outline" style="margin-left:8px;padding:6px 12px;font-size:12px;">Retry</button></div>';
         var rb0 = document.getElementById("trk-retry-btn");
-        if (rb0) rb0.addEventListener("click", function () { lookup(digits); });
+        if (rb0) rb0.addEventListener("click", function () { lookup(digits, false); });
         return;
       }
       try {
@@ -2044,10 +2077,16 @@
         if (res && res.error) throw new Error(res.error.message || "Server error");
         var rows = (res && res.data) || [];
         if (!rows.length) {
+          clearInterval(trkAutoTimer);
           out.innerHTML = '<div class="trk-item" style="text-align:center;color:#64748b;font-weight:600;">Is number (' + escapeHtml(digits) + ') par koi booking nahi mili.</div>';
           return;
         }
-        out.innerHTML = rows.map(function (b) {
+        var hasActive = rows.some(function (b) {
+          var s = String(b.status || "pending").toLowerCase();
+          return s === "pending" || s === "confirmed";
+        });
+        var liveHeader = hasActive ? '<div class="trk-live-pill"><span class="trk-live-dot"></span>Live &bull; Auto-updating every 15s</div>' : '';
+        out.innerHTML = liveHeader + rows.map(function (b) {
           var st = String(b.status || "pending").toLowerCase();
           var bg = st === "completed" ? "#dcfce7;color:#15803d" : st === "confirmed" ? "#dbeafe;color:#1d4ed8" : st === "cancelled" ? "#fee2e2;color:#b91c1c" : "#fef9c3;color:#a16207";
           var fare = b.final_fare || b.fare || b.estimated_fare || "";
@@ -2067,10 +2106,24 @@
             '</div>'
           );
         }).join("");
+
+        clearInterval(trkAutoTimer);
+        if (hasActive) {
+          trkAutoTimer = setInterval(function () {
+            var curOut = document.getElementById("trk-results");
+            if (!curOut || !document.body.contains(curOut)) {
+              clearInterval(trkAutoTimer);
+              return;
+            }
+            if (document.visibilityState === "visible") lookup(digits, true);
+          }, 15000);
+        }
       } catch (err) {
-        out.innerHTML = '<div class="trk-item" style="color:#b91c1c;font-weight:600;">Live server se connect nahi ho paya (' + escapeHtml((err && err.message) || "network error") + '). <button type="button" id="trk-retry-btn" class="bc-btn bc-btn-outline" style="margin-left:8px;padding:6px 12px;font-size:12px;">Retry</button></div>';
-        var rb = document.getElementById("trk-retry-btn");
-        if (rb) rb.addEventListener("click", function () { lookup(digits); });
+        if (!silent) {
+          out.innerHTML = '<div class="trk-item" style="color:#b91c1c;font-weight:600;">Live server se connect nahi ho paya (' + escapeHtml((err && err.message) || "network error") + '). <button type="button" id="trk-retry-btn" class="bc-btn bc-btn-outline" style="margin-left:8px;padding:6px 12px;font-size:12px;">Retry</button></div>';
+          var rb = document.getElementById("trk-retry-btn");
+          if (rb) rb.addEventListener("click", function () { lookup(digits, false); });
+        }
       }
     }
 
@@ -2487,12 +2540,24 @@
       if (drawerEl) drawerEl.classList.remove("open");
     }
 
+    function initRouteBackPill() {
+      if ((window.location.pathname || "").toLowerCase().indexOf("/routes/") === -1) return;
+      var hero = document.querySelector("body > .bc-page-hero");
+      if (!hero || hero.querySelector(".bc-route-back-pill")) return;
+      var pill = document.createElement("a");
+      pill.className = "bc-route-back-pill";
+      pill.href = ROOT + "p/destinations.html";
+      pill.innerHTML = "&larr; Back to Routes";
+      hero.insertBefore(pill, hero.firstChild);
+    }
+
     function runViewInitializers() {
       initHomeMain();
       initHomeEffects();
       initTrackPage();
       initDestinationsPage();
       initSupportPage();
+      initRouteBackPill();
       if (typeof lucide !== "undefined") lucide.createIcons();
       if (window.BC_ANIM_REFRESH) window.BC_ANIM_REFRESH();
     }
@@ -2541,6 +2606,7 @@
       document.body.classList.toggle("bc-support-page", Boolean(entry.isSupport));
       document.body.classList.toggle("trk-body", Boolean(entry.isTrack));
       document.body.classList.toggle("bc-no-footer", Boolean(entry.noFooter));
+      if (!isHomePage()) hidePwaBanner();
       if (push) history.pushState({ bcPjax: true }, "", url.href);
       syncActiveNav(url);
       var targetY = scrollCache[cacheKey(url.href)] || 0;
@@ -2645,6 +2711,33 @@
     if (/\/(track|destinations)|\/routes\/|\/p\/bandikui-to-/i.test(window.location.pathname || "")) {
       document.body.classList.add("bc-no-footer");
     }
+    if ((window.location.pathname || "").toLowerCase().indexOf("/routes/") !== -1) {
+      var rHero = document.querySelector("body > .bc-page-hero");
+      if (rHero && !rHero.querySelector(".bc-route-back-pill")) {
+        var rPill = document.createElement("a");
+        rPill.className = "bc-route-back-pill";
+        rPill.href = getSiteRoot() + "p/destinations.html";
+        rPill.innerHTML = "&larr; Back to Routes";
+        rHero.insertBefore(rPill, rHero.firstChild);
+      }
+    }
+    var bookBack = document.getElementById("bc-book-back-btn");
+    if (bookBack) {
+      bookBack.addEventListener("click", function (e) {
+        try {
+          if (document.referrer && new URL(document.referrer).origin === window.location.origin && window.history.length > 1) {
+            e.preventDefault();
+            window.history.back();
+          }
+        } catch (err) {}
+      });
+    }
+    document.addEventListener("click", function (e) {
+      if (e.target.closest(".bc-mobile-bottom-nav .bc-bottom-item, .bc-btn, .bc-chip-btn, .bc-support-tabs button, .bc-support-lang button")) {
+        try { if (navigator.vibrate) navigator.vibrate(8); } catch (err) {}
+      }
+    }, { passive: true });
+
     initTrackPage();
     initDestinationsPage();
     initSupportPage();
