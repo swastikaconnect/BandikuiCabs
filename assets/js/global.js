@@ -639,16 +639,21 @@
     });
   }
 
-  // Unified Interactive Fleet Garage + Verified Live Drivers Hub
+  // Unified 2-Window Interactive Fleet Garage + Verified Live Drivers Hub
   var garageImg = document.getElementById("bc-garage-img");
   var liveDriversGrid = document.getElementById("bc-live-drivers-grid");
   var liveCountBadge = document.getElementById("bc-live-count-badge");
   if (garageImg && DATA.fleet) {
-    var gCabId = "other";
+    var gCabId = "other";       // currently highlighted vehicle tab ("other", "hatchback", "sedan", "suv", "tempo", or "all" in driver mode)
+    var gLastVehicle = "other"; // remembers last concrete vehicle class when returning to By Vehicle window
     var gAc = true;
-    var gDriverScope = "vehicle"; // "vehicle" | "all"
+    var gMode = "vehicle";      // "vehicle" | "driver"
     var garageVehicles = [];
     var garageStageEl = document.getElementById("bc-garage-stage") || document.querySelector(".bc-garage-stage");
+    var garageViewVehicle = document.getElementById("bc-garage-view-vehicle");
+    var garageViewDriver = document.getElementById("bc-garage-view-driver");
+    var garageAllTab = document.getElementById("bc-garage-all-tab");
+    var garageSeeDriversBtn = document.getElementById("bc-garage-see-drivers-btn");
     var garageTimer = null;
     var AVATAR_COLORS = ["#2563eb", "#16a34a", "#f59e0b", "#7c3aed", "#e11d48", "#0891b2"];
     var CLASS_LABELS = {
@@ -668,41 +673,66 @@
       return "sedan";
     }
 
+    function setGarageMode(mode) {
+      gMode = mode === "driver" ? "driver" : "vehicle";
+      document.querySelectorAll("[data-garage-mode]").forEach(function (b) {
+        var active = b.getAttribute("data-garage-mode") === gMode;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+      if (garageViewVehicle) garageViewVehicle.classList.toggle("active", gMode === "vehicle");
+      if (garageViewDriver) garageViewDriver.classList.toggle("active", gMode === "driver");
+      if (garageAllTab) garageAllTab.style.display = gMode === "driver" ? "inline-flex" : "none";
+
+      if (gMode === "vehicle" && gCabId === "all") {
+        gCabId = gLastVehicle || "other";
+        renderGarage(false);
+      } else {
+        document.querySelectorAll("[data-garage-cab]").forEach(function (t) {
+          t.classList.toggle("active", t.getAttribute("data-garage-cab") === gCabId);
+        });
+        renderGarageDrivers();
+      }
+    }
+
     function renderGarageDrivers() {
       if (!liveDriversGrid) return;
-      var cab = DATA.fleet.find(function (f) { return f.id === gCabId; }) || DATA.fleet[0];
+      var activeCabId = gCabId === "all" ? gLastVehicle : gCabId;
+      var cab = DATA.fleet.find(function (f) { return f.id === activeCabId; }) || DATA.fleet[0];
       var titleEl = document.getElementById("bc-garage-drivers-title");
       var matchEl = document.getElementById("bc-garage-match-count");
 
-      document.querySelectorAll("[data-garage-scope]").forEach(function (btn) {
-        var active = btn.getAttribute("data-garage-scope") === gDriverScope;
-        btn.classList.toggle("active", active);
-        btn.setAttribute("aria-selected", String(active));
-      });
+      var classDriversCount = garageVehicles.filter(function (v) { return classifyGarageVehicle(v) === cab.id; }).length;
+      if (garageSeeDriversBtn) {
+        var labelSpan = garageSeeDriversBtn.querySelector("span");
+        if (labelSpan) {
+          labelSpan.textContent = classDriversCount
+            ? ("View " + classDriversCount + " Verified " + cab.shortName + " Driver" + (classDriversCount === 1 ? "" : "s"))
+            : ("View Verified Drivers for " + cab.shortName);
+        }
+      }
 
       if (!garageVehicles.length) {
-        if (titleEl) titleEl.textContent = gDriverScope === "all" ? "All Verified Drivers" : ("Verified Drivers \u2022 " + cab.shortName);
+        if (titleEl) titleEl.textContent = gCabId === "all" ? "All Verified Drivers" : ("Verified Drivers \u2022 " + cab.shortName);
         return;
       }
 
       var filtered = garageVehicles.slice();
-      if (gDriverScope === "vehicle") {
+      if (gCabId !== "all") {
         filtered = filtered.filter(function (v) { return classifyGarageVehicle(v) === gCabId; });
       }
 
       filtered.sort(function (a, b) {
         if (a.available !== b.available) return a.available ? -1 : 1;
-        if (gDriverScope === "vehicle") {
-          var aAcFit = gAc ? Boolean(a.has_ac) : !a.has_ac;
-          var bAcFit = gAc ? Boolean(b.has_ac) : !b.has_ac;
-          if (aAcFit !== bAcFit) return aAcFit ? -1 : 1;
-        }
+        var aAcFit = gAc ? Boolean(a.has_ac) : !a.has_ac;
+        var bAcFit = gAc ? Boolean(b.has_ac) : !b.has_ac;
+        if (aAcFit !== bAcFit) return aAcFit ? -1 : 1;
         if ((b.rating || 0) !== (a.rating || 0)) return (b.rating || 0) - (a.rating || 0);
         return (b.trips || 0) - (a.trips || 0);
       });
 
       if (titleEl) {
-        titleEl.textContent = gDriverScope === "all"
+        titleEl.textContent = gCabId === "all"
           ? "All Verified Drivers"
           : ("Verified Drivers \u2022 " + cab.shortName);
       }
@@ -725,14 +755,17 @@
               '<span class="bc-online-pill">10-Min Ready</span>' +
             '</div>' +
             '<div class="bc-gd-foot">' +
-              '<button type="button" class="bc-gd-empty-btn" id="bc-gd-show-all-btn">Browse All Online Drivers</button>' +
+              '<button type="button" class="bc-gd-empty-btn" id="bc-gd-show-all-btn">Show All Drivers</button>' +
               '<a class="bc-gd-cta" href="' + ROOT + 'p/book-cab.html?cab=' + encodeURIComponent(cab.id) + '&ac=' + (gAc ? 'ac' : 'nonac') + '">Book ' + escapeHtml(cab.shortName) + ' &rarr;</a>' +
             '</div>' +
           '</div>';
         var showAllBtn = document.getElementById("bc-gd-show-all-btn");
         if (showAllBtn) {
           showAllBtn.addEventListener("click", function () {
-            gDriverScope = "all";
+            gCabId = "all";
+            document.querySelectorAll("[data-garage-cab]").forEach(function (t) {
+              t.classList.toggle("active", t.getAttribute("data-garage-cab") === "all");
+            });
             renderGarageDrivers();
           });
         }
@@ -760,7 +793,7 @@
                 '<span class="bc-online-pill" style="' + (v.available ? "" : "background:#fefce8;color:#a16207;border-color:#fde047;") + '">' + (v.available ? "\u25cf Online" : "Schedule") + '</span>' +
               '</div>' +
               '<div class="bc-gd-chips" style="margin-top:10px;">' +
-                (gDriverScope === "all" ? '<span class="bc-gd-chip cls">' + escapeHtml(CLASS_LABELS[cls] || "Cab") + '</span>' : '') +
+                (gCabId === "all" ? '<span class="bc-gd-chip cls">' + escapeHtml(CLASS_LABELS[cls] || "Cab") + '</span>' : '') +
                 '<span class="bc-gd-chip ' + (v.has_ac ? 'ac' : '') + '">' + (v.has_ac ? 'AC Ready' : 'Non-AC') + '</span>' +
                 '<span class="bc-gd-chip">' + escapeHtml(v.seats || 4) + ' Seats</span>' +
                 '<span class="bc-gd-chip">&#9733; ' + escapeHtml(v.rating || 4.9) + ' (' + escapeHtml(v.trips || 50) + '+)</span>' +
@@ -778,19 +811,25 @@
     }
 
     function renderGarage(animateSwitch) {
-      var cab = DATA.fleet.find(function (f) { return f.id === gCabId; }) || DATA.fleet[0];
-      var balajiEst = calcFare(35, "sameday");
-      var jaipurEst = calcFare(90, "oneway");
+      var activeCabId = gCabId === "all" ? gLastVehicle : gCabId;
+      var cab = DATA.fleet.find(function (f) { return f.id === activeCabId; }) || DATA.fleet[0];
 
       function applyGarageValues() {
         garageImg.src = /^https?:/i.test(cab.img) ? cab.img : (ROOT + cab.img.replace(/^\.?\//, ""));
         garageImg.alt = cab.name;
-        document.getElementById("bc-garage-badge").textContent = cab.seats + " • " + cab.luggage;
-        document.getElementById("bc-garage-title").textContent = cab.name;
-        document.getElementById("bc-garage-desc").textContent = cab.bestFor;
-        document.getElementById("bc-garage-rate").textContent = gAc ? "AC Equipped" : "Non-AC Standard";
-        document.getElementById("bc-garage-balaji").textContent = "Rs." + balajiEst.toLocaleString("en-IN");
-        document.getElementById("bc-garage-jaipur").textContent = "Rs." + jaipurEst.toLocaleString("en-IN");
+        var badgeEl = document.getElementById("bc-garage-badge");
+        var acChipEl = document.getElementById("bc-garage-ac-chip");
+        var titleEl = document.getElementById("bc-garage-title");
+        var descEl = document.getElementById("bc-garage-desc");
+        if (badgeEl) badgeEl.textContent = cab.seats + " \u2022 " + cab.luggage;
+        if (acChipEl) {
+          acChipEl.textContent = gAc ? "AC Equipped" : "Non-AC Option";
+          acChipEl.style.background = gAc ? "#dcfce7" : "#f1f5f9";
+          acChipEl.style.color = gAc ? "#166534" : "#334155";
+          acChipEl.style.borderColor = gAc ? "#bbf7d0" : "#cbd5e1";
+        }
+        if (titleEl) titleEl.textContent = cab.name;
+        if (descEl) descEl.textContent = cab.bestFor;
         var ctaEl = document.getElementById("bc-garage-cta");
         if (ctaEl) {
           ctaEl.href = ROOT + "p/book-cab.html?cab=" + encodeURIComponent(cab.id) + "&ac=" + (gAc ? "ac" : "nonac");
@@ -823,26 +862,40 @@
       }
     }
 
+    document.querySelectorAll("[data-garage-mode]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var mode = btn.getAttribute("data-garage-mode");
+        if (mode === "driver" && gMode === "vehicle") {
+          // Keep current selected vehicle filter or default to "all" when clicked from topbar? Wait: keep selected cab if already on a vehicle or allow switching with "All Drivers" tab!
+        }
+        setGarageMode(mode);
+      });
+    });
+
+    if (garageSeeDriversBtn) {
+      garageSeeDriversBtn.addEventListener("click", function () {
+        if (gCabId === "all") gCabId = gLastVehicle || "other";
+        setGarageMode("driver");
+      });
+    }
+
     document.querySelectorAll("[data-garage-cab]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        gCabId = btn.getAttribute("data-garage-cab");
-        gDriverScope = "vehicle";
-        renderGarage(true);
+        var picked = btn.getAttribute("data-garage-cab") || "other";
+        gCabId = picked;
+        if (picked !== "all") gLastVehicle = picked;
+        renderGarage(gMode === "vehicle");
       });
     });
     document.querySelectorAll("[data-garage-ac]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         gAc = btn.getAttribute("data-garage-ac") === "ac";
-        renderGarage(true);
+        renderGarage(gMode === "vehicle");
       });
     });
-    document.querySelectorAll("[data-garage-scope]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        gDriverScope = btn.getAttribute("data-garage-scope") || "vehicle";
-        renderGarageDrivers();
-      });
-    });
+
     renderGarage(false);
+    setGarageMode("vehicle");
 
     if (sb) {
       sb.from("vehicles")
@@ -2189,21 +2242,6 @@
       }
     }
 
-    var liveGrid = document.getElementById("bc-live-drivers-grid");
-    if (liveGrid && liveGrid.dataset.bcBound !== "1") {
-      liveGrid.dataset.bcBound = "1";
-      var livePaused = false;
-      liveGrid.addEventListener("mouseenter", function () { livePaused = true; });
-      liveGrid.addEventListener("mouseleave", function () { livePaused = false; });
-      liveGrid.addEventListener("touchstart", function () { livePaused = true; }, { passive: true });
-      liveGrid.addEventListener("touchend", function () { setTimeout(function () { livePaused = false; }, 3000); }, { passive: true });
-      setInterval(function () {
-        if (livePaused || liveGrid.scrollWidth <= liveGrid.clientWidth + 10) return;
-        var nextLeft = liveGrid.scrollLeft + liveGrid.clientWidth;
-        if (nextLeft >= liveGrid.scrollWidth - 10) nextLeft = 0;
-        liveGrid.scrollTo({ left: nextLeft, behavior: "smooth" });
-      }, 3500);
-    }
   }
 
   function bootAnimmaster() {
